@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>中津東高校 SNS投稿リスト（GitHub公開用）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef1f5;
+    --surface:#ffffff;
+    --surface-2:#f4f6f9;
+    --ink:#16222f;
+    --ink-2:#43536a;
+    --muted:#71809a;
+    --line:#d7dee8;
+    --line-strong:#b9c5d6;
+    --navy:#173a5e;
+    --navy-ink:#ffffff;
+    --accent:#0e7a6d;
+    --up:#0e7a6d;
+    --down:#b23a2a;
+    --ig:#b02a6e;
+    --ig-bg:#fbeef5;
+    --tt:#111418;
+    --tt-bg:#e9ecef;
+    --focus:#2f7fd1;
+    --shadow:0 1px 2px rgba(22,34,47,.06), 0 8px 24px rgba(22,34,47,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1319;
+      --surface:#151e29;
+      --surface-2:#1a2534;
+      --ink:#e9eef5;
+      --ink-2:#b3c0d2;
+      --muted:#7f90a8;
+      --line:#2a3748;
+      --line-strong:#3b4c64;
+      --navy:#8fb8dd;
+      --navy-ink:#0d1319;
+      --accent:#3ec9b6;
+      --up:#3ec9b6;
+      --down:#f0977f;
+      --ig:#f08bbd;
+      --ig-bg:#33202c;
+      --tt:#e9eef5;
+      --tt-bg:#242e3d;
+      --focus:#6db3f2;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box;}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size:15px; line-height:1.6;
+  }
+  button, select, input{font:inherit; min-height:44px;}
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px;}
+
+  .wrap{max-width:1280px; margin:0 auto; padding:20px 16px 56px; display:flex; gap:22px; align-items:flex-start;}
+  section[hidden]{display:none;}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    flex:0 0 198px; position:sticky; top:20px;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:12px;
+  }
+  .side-label{font-size:12px; color:var(--muted); font-weight:700; padding:2px 8px 8px; letter-spacing:.06em;}
+  .side-nav{display:flex; flex-direction:column; gap:6px;}
+  .side-btn{
+    appearance:none; display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    border:1.5px solid transparent; background:transparent; color:var(--ink);
+    border-radius:9px; padding:10px 12px; cursor:pointer; font-weight:700; font-size:15px;
+  }
+  .side-btn svg{width:19px; height:19px; stroke:currentColor; flex:none;}
+  .side-btn:hover{background:var(--surface-2);}
+  .side-btn[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:var(--navy-ink);}
+  @media (prefers-color-scheme: dark){
+    .side-btn[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#08231f;}
+  }
+  .main{flex:1; min-width:0;}
+
+  /* ---------- hamburger + drawer backdrop (mobile only) ---------- */
+  .menu-btn{
+    display:none; appearance:none; cursor:pointer;
+    align-items:center; justify-content:center;
+    width:48px; height:48px; min-height:48px; padding:0;
+    background:var(--surface); color:var(--ink);
+    border:1.5px solid var(--line-strong); border-radius:12px;
+    box-shadow:var(--shadow);
+  }
+  .menu-btn .bars{position:relative; display:block; width:22px; height:16px;}
+  .menu-btn .bars span{
+    position:absolute; left:0; width:22px; height:2.5px; border-radius:2px;
+    background:currentColor; transition:transform .22s ease, opacity .18s ease, top .22s ease;
+  }
+  .menu-btn .bars span:nth-child(1){top:0;}
+  .menu-btn .bars span:nth-child(2){top:7px;}
+  .menu-btn .bars span:nth-child(3){top:14px;}
+  .menu-btn[aria-expanded="true"] .bars span:nth-child(1){top:7px; transform:rotate(45deg);}
+  .menu-btn[aria-expanded="true"] .bars span:nth-child(2){opacity:0;}
+  .menu-btn[aria-expanded="true"] .bars span:nth-child(3){top:7px; transform:rotate(-45deg);}
+  .drawer-backdrop{
+    display:none; position:fixed; inset:0; z-index:74;
+    background:rgba(10,18,28,.48); border:none; padding:0; margin:0; cursor:pointer;
+    opacity:0; pointer-events:none; transition:opacity .24s ease;
+  }
+  @media (max-width:820px){
+    .wrap{flex-direction:column; padding-top:14px; gap:14px;}
+    .menu-btn{
+      display:flex; position:fixed; z-index:80;
+      top:calc(env(safe-area-inset-top, 0px) + 12px);
+      right:calc(env(safe-area-inset-right, 0px) + 12px);
+    }
+    .sidebar{
+      position:fixed; z-index:76;
+      top:0; bottom:0; left:0;
+      width:min(282px, 84vw); flex:none;
+      height:100dvh; overflow-y:auto; overscroll-behavior:contain;
+      border-radius:0 14px 14px 0; border-left:none;
+      padding:18px 14px;
+      transform:translateX(-106%);
+      transition:transform .26s ease, visibility 0s linear .26s;
+      visibility:hidden;
+    }
+    body.drawer-open .sidebar{
+      transform:translateX(0); visibility:visible;
+      box-shadow:0 0 0 1px var(--line), 18px 0 44px rgba(10,18,28,.28);
+      transition:transform .26s ease, visibility 0s;
+    }
+    .side-nav{flex-direction:column;}
+    .drawer-backdrop{display:block;}
+    body.drawer-open .drawer-backdrop{opacity:1; pointer-events:auto;}
+    body.drawer-open{overflow:hidden;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sidebar, .drawer-backdrop, .menu-btn .bars span{transition:none;}
+  }
+
+  /* ---------- header ---------- */
+  header.top{
+    background:var(--navy); color:var(--navy-ink);
+    margin:0; padding:26px 20px 22px; border-radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    header.top{background:#101c2b; color:#e9eef5; border-bottom:3px solid var(--accent);}
+  }
+  @media (max-width:820px){
+    /* ハンバーガーボタン（右上固定）と見出しが重ならないよう右余白を確保 */
+    header.top{padding-right:74px;}
+  }
+  .top-inner{max-width:1120px; margin:0 auto;}
+  h1{
+    margin:0; font-size:clamp(24px, 5.4vw, 36px); font-weight:900; letter-spacing:.01em; line-height:1.25;
+  }
+  .accounts{margin:8px 0 0; font-size:14px; opacity:.88; display:flex; flex-wrap:wrap; gap:4px 18px;}
+  .accounts b{font-weight:700;}
+  .accounts .handle{font-family:"Archivo","Noto Sans JP",sans-serif; letter-spacing:.02em;}
+  .followers{margin:12px 0 0; display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center;}
+  .follower-chip{
+    display:inline-flex; align-items:baseline; gap:6px;
+    border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 12px;
+    font-size:13.5px; line-height:1.5;
+  }
+  @media (prefers-color-scheme: dark){
+    .follower-chip{border-color:rgba(233,238,245,.35);}
+  }
+  .follower-chip .f-num{font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:16px; font-variant-numeric:tabular-nums;}
+  .followers .asof{font-size:12px; opacity:.75;}
+
+  /* ---------- summary strip ---------- */
+  .summary{
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    margin-top:20px; box-shadow:var(--shadow);
+  }
+  .stat{background:var(--surface); padding:14px 16px 12px;}
+  .stat .num{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800;
+    font-size:clamp(22px,4.6vw,30px); line-height:1.1; font-variant-numeric:tabular-nums;
+  }
+  .stat .num small{font-size:14px; font-weight:700; margin-left:2px;}
+  .stat .lbl{font-size:12.5px; color:var(--ink-2); margin-top:3px; line-height:1.45;}
+  @media (max-width:640px){ .summary{grid-template-columns:1fr 1fr;} }
+
+  /* ---------- controls ---------- */
+  .controls{
+    background:var(--bg); padding:16px 0 12px;
+  }
+  .tabs{display:flex; gap:8px; flex-wrap:wrap;}
+  .tab{
+    appearance:none; border:1.5px solid var(--line-strong); background:var(--surface);
+    color:var(--ink); border-radius:999px; padding:8px 18px; cursor:pointer;
+    font-weight:700; font-size:15px; display:inline-flex; align-items:center; gap:8px;
+  }
+  .tab .cnt{
+    font-family:"Archivo",sans-serif; font-weight:800; font-size:13px;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:0 8px; line-height:22px;
+    font-variant-numeric:tabular-nums;
+  }
+  .tab[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:var(--navy-ink);}
+  .tab[aria-selected="true"] .cnt{background:rgba(255,255,255,.16); border-color:transparent; color:inherit;}
+  @media (prefers-color-scheme: dark){
+    .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#08231f;}
+  }
+  .control-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:stretch;}
+  .search{flex:1 1 220px; position:relative;}
+  .search input{
+    width:100%; padding:10px 14px 10px 40px; border:1.5px solid var(--line-strong);
+    border-radius:8px; background:var(--surface); color:var(--ink);
+  }
+  .search svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:17px; height:17px; stroke:var(--muted); pointer-events:none;}
+  .sortbox{display:flex; gap:8px; flex-wrap:wrap;}
+  .sortbox label{font-size:13px; color:var(--ink-2); align-self:center; font-weight:700;}
+  select{
+    padding:8px 34px 8px 12px; border:1.5px solid var(--line-strong); border-radius:8px;
+    background:var(--surface); color:var(--ink); cursor:pointer; max-width:100%;
+  }
+  .dirbtn{
+    border:1.5px solid var(--line-strong); background:var(--surface); color:var(--ink);
+    border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:700; white-space:nowrap;
+  }
+  .result-line{margin:12px 2px 0; font-size:13.5px; color:var(--ink-2);}
+  .result-line b{color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  /* ---------- table (desktop) ---------- */
+  .table-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow);
+    overflow-x:auto; overflow-y:visible;
+  }
+  table{width:100%; border-collapse:collapse;}
+  thead th{
+    background:var(--surface-2); text-align:left; font-size:12.5px; color:var(--ink-2);
+    padding:11px 14px; border-bottom:2px solid var(--line-strong); white-space:nowrap; font-weight:700;
+  }
+  td.no-cell{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:16px;
+    color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums; width:52px;
+  }
+  td.tile-cell{width:78px;}
+  .text-tile{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    width:62px; min-height:68px; border-radius:6px; padding:6px 2px; text-align:center;
+    border:1.5px solid var(--line-strong); background:var(--surface-2); color:var(--ink-2);
+  }
+  .text-tile .tt-pf{font-size:10.5px; font-weight:700; line-height:1.35; letter-spacing:.02em;}
+  .text-tile .tt-no{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:14px;
+    color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums;
+  }
+  .text-tile.ig{border-color:var(--ig); background:var(--ig-bg); color:var(--ig);}
+  .text-tile.ig .tt-no{color:var(--ig);}
+  thead th.num, tbody td.num{text-align:right;}
+  th.sortable{cursor:pointer; user-select:none;}
+  th.sortable:hover{color:var(--ink);}
+  th .arrow{font-size:11px; margin-left:3px;}
+  tbody td{padding:13px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--surface-2);}
+  td.date{white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:500;}
+  td.num{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:600; font-size:16px;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  td.num .dash{color:var(--muted); font-weight:400;}
+  .title-cell{max-width:430px;}
+  .title-cell .t{display:block; font-weight:500; line-height:1.55; overflow-wrap:anywhere;}
+  .title-cell .t.none{color:var(--muted); font-weight:400;}
+  .badges{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+  .badge{
+    font-size:11.5px; font-weight:700; border-radius:5px; padding:1px 8px; line-height:20px; white-space:nowrap;
+  }
+  .badge.ig{background:var(--ig-bg); color:var(--ig);}
+  .badge.tt{background:var(--tt-bg); color:var(--tt);}
+  .badge.type{background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line);}
+  .badge.no{background:var(--navy); color:var(--navy-ink); font-family:"Archivo","Noto Sans JP",sans-serif; font-variant-numeric:tabular-nums;}
+  .open-link{
+    display:inline-flex; align-items:center; gap:5px; font-weight:700; font-size:13.5px;
+    color:var(--focus); text-decoration:none; white-space:nowrap; padding:10px 6px; margin:-10px -6px;
+  }
+  .open-link:hover{text-decoration:underline;}
+  .open-link svg{width:13px; height:13px; stroke:currentColor; flex:none;}
+
+  /* ---------- excluded (対象外) ---------- */
+  th.exclude-head{text-align:center;}
+  td.exclude-cell{text-align:center; vertical-align:middle; width:64px;}
+  .exclude-check{
+    width:24px; height:24px; min-height:24px; margin:0; cursor:pointer;
+    accent-color:#b02a2a; vertical-align:middle;
+  }
+  .exclude-label{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    font-size:13.5px; font-weight:700; color:var(--ink-2); padding:6px 4px; min-height:44px;
+  }
+  tbody tr.excluded{background:var(--surface-2);}
+  tbody tr.excluded td{color:var(--muted);}
+  tbody tr.excluded td.num, tbody tr.excluded td.date, tbody tr.excluded td.no-cell{color:var(--muted);}
+  tbody tr.excluded .title-cell .t{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px;}
+  tbody tr.excluded .text-tile{opacity:.45;}
+  tbody tr.excluded .badge{opacity:.55;}
+  tbody tr.excluded .open-link{opacity:.6;}
+  .card.excluded{background:var(--surface-2);}
+  .card.excluded h2{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px;}
+  .card.excluded .text-tile{opacity:.45;}
+  .card.excluded .metrics, .card.excluded .badges .badge, .card.excluded .date{opacity:.55;}
+  .card .exclude-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-strong);
+  }
+  .card .exclude-row .excluded-tag{
+    font-size:12px; font-weight:700; color:#b02a2a; visibility:hidden;
+  }
+  .card.excluded .exclude-row .excluded-tag{visibility:visible;}
+
+  /* ---------- cards (mobile) ---------- */
+  .cards{display:none;}
+  @media (max-width:760px){
+    .table-card{display:none;}
+    .cards{display:flex; flex-direction:column; gap:12px;}
+  }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    box-shadow:var(--shadow); padding:15px 16px 13px;
+  }
+  .card .badges{margin:0 0 8px;}
+  .card .date{margin-left:auto; font-size:13px; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .card .badges{display:flex; align-items:center;}
+  .card h2{font-size:15.5px; font-weight:700; margin:0 0 12px; line-height:1.55; overflow-wrap:anywhere;}
+  .card h2.none{color:var(--muted); font-weight:400;}
+  .metrics{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); padding-top:11px; gap:6px;}
+  .metric .v{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:17px; line-height:1.2;
+    font-variant-numeric:tabular-nums;
+  }
+  .metric .v .dash{color:var(--muted); font-weight:400;}
+  .metric .k{font-size:11.5px; color:var(--muted); margin-top:2px;}
+  .card-head{display:flex; gap:13px; align-items:flex-start;}
+  .card-head .text-tile{width:58px; min-height:76px; flex:none;}
+  .card-head .main{flex:1; min-width:0;}
+  .card .foot{margin-top:10px; text-align:right;}
+  .card .open-link{padding:10px 8px; margin:-4px -8px -6px 0;}
+
+  .empty{
+    background:var(--surface); border:1px dashed var(--line-strong); border-radius:10px;
+    padding:36px 20px; text-align:center; color:var(--ink-2);
+  }
+  .empty[hidden]{display:none;}
+
+  /* ---------- dashboard ---------- */
+  .dash-head{margin:22px 0 0;}
+  .dash-head h2{margin:0; font-size:22px; font-weight:900;}
+  .dash-head p{margin:4px 0 0; font-size:13.5px; color:var(--ink-2);}
+  .period-menu{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;}
+  .period-btn{
+    appearance:none; border:1.5px solid var(--line-strong); background:var(--surface);
+    color:var(--ink); border-radius:999px; padding:8px 18px; cursor:pointer;
+    font-weight:700; font-size:15px;
+  }
+  .period-btn[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:var(--navy-ink);}
+  @media (prefers-color-scheme: dark){
+    .period-btn[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#08231f;}
+  }
+  .dash-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;}
+  @media (max-width:820px){ .dash-grid{grid-template-columns:1fr;} }
+  .dash-panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:18px 18px 16px;
+  }
+  .dash-panel h3{margin:0 0 14px; font-size:16px; font-weight:900; display:flex; align-items:center; gap:8px;}
+  .dash-panel h3 .dot{width:11px; height:11px; border-radius:3px; flex:none;}
+  .dash-panel h3 .dot.ig{background:var(--ig);}
+  .dash-panel h3 .dot.tt{background:var(--focus);}
+  .dash-metrics{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px;}
+  .dash-metric .v{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:24px; line-height:1.15;
+    font-variant-numeric:tabular-nums;
+  }
+  .dash-metric .v small{font-size:13px; font-weight:700; margin-left:2px;}
+  .dash-metric .k{font-size:12.5px; color:var(--ink-2); margin-top:2px;}
+  .dash-metric .delta{font-size:12px; margin-top:3px; color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.5;}
+  .dash-metric .delta .sg{font-weight:700;}
+  .dash-metric .delta.up .sg{color:var(--up);}
+  .dash-metric .delta.down .sg{color:var(--down);}
+  .top-post{
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--line-strong);
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .top-post .text-tile{width:54px; min-height:60px; flex:none;}
+  .top-post .tp-k{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em;}
+  .top-post .tp-t{font-weight:700; line-height:1.5; margin-top:2px; overflow-wrap:anywhere;}
+  .top-post .tp-v{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:17px;
+    font-variant-numeric:tabular-nums; margin-top:3px;
+  }
+  .top-post .tp-v small{font-size:12px; font-weight:700; color:var(--ink-2);}
+  .chart-panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:18px; margin-top:16px;
+  }
+  .chart-panel h3{margin:0 0 6px; font-size:16px; font-weight:900;}
+  .chart-legend{display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--ink-2); margin-bottom:8px;}
+  .chart-legend .li{display:inline-flex; align-items:center; gap:6px;}
+  .chart-legend .sw{width:12px; height:12px; border-radius:3px; display:inline-block;}
+  .chart-scroll{overflow-x:auto;}
+  .chart-scroll svg{display:block; min-width:520px; width:100%; height:auto;}
+  .dash-empty{
+    background:var(--surface); border:1px dashed var(--line-strong); border-radius:12px;
+    padding:30px 20px; text-align:center; color:var(--ink-2); margin-top:18px;
+  }
+
+  /* ---------- category charts ---------- */
+  .pie-wrap{display:flex; gap:26px; align-items:center; flex-wrap:wrap;}
+  .pie-wrap svg{flex:none; max-width:100%; height:auto;}
+  .cat-legend{display:flex; flex-direction:column; gap:12px; flex:1 1 210px;}
+  .cat-legend .li{display:flex; align-items:center; gap:9px; font-size:14.5px;}
+  .cat-legend .sw{width:14px; height:14px; border-radius:4px; flex:none;}
+  .cat-legend .nm{font-weight:700;}
+  .cat-legend .vl{
+    margin-left:auto; font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .hbar-row{display:grid; grid-template-columns:92px 1fr 58px; gap:12px; align-items:center; margin-top:14px;}
+  .hbar-label{font-weight:700; font-size:14.5px; display:flex; align-items:center; gap:7px; white-space:nowrap;}
+  .hbar-label .sw{width:11px; height:11px; border-radius:3px; flex:none;}
+  .hbar-track{background:var(--surface-2); border:1px solid var(--line); border-radius:6px; height:26px; overflow:hidden;}
+  .hbar-fill{height:100%;}
+  .hbar-val{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:16px;
+    font-variant-numeric:tabular-nums; text-align:right;
+  }
+  @media (max-width:480px){
+    .hbar-row{grid-template-columns:84px 1fr 50px; gap:8px;}
+  }
+
+  /* ---------- category select (posts) ---------- */
+  .cat-select{padding:6px 28px 6px 10px; min-height:40px; font-size:14px; font-weight:700; max-width:150px;}
+  td.cat-na{color:var(--muted);}
+  .card .cat-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;
+  }
+  .card .cat-row .cat-row-label{font-size:13.5px; font-weight:700; color:var(--ink-2);}
+  .card .cat-row .cat-na{color:var(--muted); font-size:13.5px;}
+
+  /* ---------- monthly post list (dashboard) ---------- */
+  .dash-list{margin-top:16px;}
+  .dash-list h3{margin:0 0 10px; font-size:16px; font-weight:900;}
+  .dash-list .table-card{max-height:none;}
+  .cat-cell{display:inline-flex; align-items:center; gap:7px; white-space:nowrap; font-weight:700;}
+  .cat-cell .sw{width:11px; height:11px; border-radius:3px; flex:none;}
+  .metrics.two{grid-template-columns:1fr 1fr;}
+
+  /* ---------- funnel ---------- */
+  .funnel{display:flex; flex-direction:column; gap:6px; margin-top:8px;}
+  .f-stage{
+    margin:0 auto; padding:12px 20px 11px; text-align:center; color:#22355e;
+    clip-path:polygon(0 0, 100% 0, calc(100% - 16px) 100%, 16px 100%);
+  }
+  .f-stage.s1{width:100%; background:#edf0f9;}
+  .f-stage.s2{width:84%; background:#d2daf0;}
+  .f-stage.s3{width:68%; background:#a9b8de;}
+  .f-stage.s4{width:52%; background:#22355e; color:#ffffff;}
+  .f-main{display:flex; align-items:baseline; justify-content:center; gap:8px 14px; flex-wrap:wrap;}
+  .f-name{font-size:19px; font-weight:900; letter-spacing:.05em;}
+  .f-num{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:26px; line-height:1.1;
+    font-variant-numeric:tabular-nums;
+  }
+  .f-num small{font-size:13px; font-weight:700; margin-left:2px;}
+  .f-sub{font-size:12.5px; opacity:.88; margin-top:3px; line-height:1.55;}
+  .f-sub .f-pct{font-weight:700;}
+  .f-note{font-size:12.5px; color:var(--muted); margin:12px 2px 0; line-height:1.7;}
+  @media (max-width:560px){
+    .f-stage{padding:11px 14px 10px;}
+    .f-stage.s2{width:89%;}
+    .f-stage.s3{width:78%;}
+    .f-stage.s4{width:67%;}
+    .f-name{font-size:17px;}
+    .f-num{font-size:22px;}
+  }
+
+  /* ---------- view toggle / works view ---------- */
+  .view-toggle{
+    display:inline-flex; border:1.5px solid var(--line-strong); border-radius:999px;
+    overflow:hidden; background:var(--surface); margin-bottom:12px;
+  }
+  .vt-btn{
+    appearance:none; border:none; background:transparent; color:var(--ink-2);
+    padding:8px 18px; cursor:pointer; font-weight:700; font-size:14.5px;
+  }
+  .vt-btn[aria-selected="true"]{background:var(--navy); color:var(--navy-ink);}
+  @media (prefers-color-scheme: dark){
+    .vt-btn[aria-selected="true"]{background:var(--accent); color:#08231f;}
+  }
+  .table-card[hidden], .cards[hidden]{display:none;}
+  td.pf-cell{min-width:138px;}
+  .pf-date{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .pf-num{font-size:13.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; margin-top:2px; white-space:nowrap;}
+  .pf-num b{color:var(--ink); font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:700;}
+  .pf-cell .open-link{margin-top:4px;}
+  .pf-none{color:var(--muted); font-size:16px;}
+  td.rep-date{white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:500;}
+  .work-pf{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    border-top:1px solid var(--line); padding-top:10px; margin-top:10px;
+  }
+  .work-pf .pf-name{font-weight:800; font-size:13px; padding:2px 9px; border-radius:5px; white-space:nowrap;}
+  .work-pf .pf-name.ig{background:var(--ig-bg); color:var(--ig);}
+  .work-pf .pf-name.tt{background:var(--tt-bg); color:var(--tt);}
+  .work-pf .pf-info{font-size:13.5px; color:var(--ink-2); font-variant-numeric:tabular-nums;}
+  .work-pf .pf-info b{color:var(--ink);}
+  .work-pf .open-link{margin-left:auto;}
+
+  /* ---------- works count (dashboard) ---------- */
+  .works-count{display:flex; align-items:baseline; gap:8px 16px; flex-wrap:wrap;}
+  .works-count .wc-num{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:34px; line-height:1.1;
+    font-variant-numeric:tabular-nums;
+  }
+  .works-count .wc-num small{font-size:15px; font-weight:700; margin-left:3px;}
+  .works-count .delta{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .works-count .delta .sg{font-weight:700;}
+  .works-count .delta.up .sg{color:var(--up);}
+  .works-count .delta.down .sg{color:var(--down);}
+  .works-panel .wc-note{margin:8px 0 0; font-size:13px; color:var(--ink-2); line-height:1.65;}
+
+  footer.note{margin-top:22px; font-size:13px; color:var(--muted); line-height:1.7;}
+  footer.note p{margin:4px 0;}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="メニューを開く">
+  <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<div class="wrap">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">メニュー</div>
+    <nav class="side-nav" aria-label="画面切替">
+      <button class="side-btn" type="button" data-view="posts" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>
+        投稿管理
+      </button>
+      <button class="side-btn" type="button" data-view="dashboard" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        ダッシュボード
+      </button>
+    </nav>
+  </aside>
+
+  <div class="main">
+
+  <header class="top">
+    <div class="top-inner">
+      <h1>中津東高校 SNS投稿リスト</h1>
+      <p class="accounts">
+        <span>Instagram <b class="handle">@nakatsu_higashi</b></span>
+        <span>TikTok <b class="handle">@user803840144506</b></span>
+        <span>全 <b>73</b> 件</span>
+      </p>
+      <p class="followers" aria-label="フォロワー数">
+        <span class="follower-chip">Instagram フォロワー <span class="f-num">176</span>人</span>
+        <span class="follower-chip">TikTok フォロワー <span class="f-num">286</span>人</span>
+        <span class="asof">2026年11月30日時点</span>
+      </p>
+    </div>
+  </header>
+
+  <section id="viewPosts">
+  <section class="summary" aria-label="投稿数の概要">
+    <div class="stat"><div class="num">60<small>件</small></div><div class="lbl">Instagram の投稿<br>（リール46・カルーセル11・写真3）</div></div>
+    <div class="stat"><div class="num">13<small>件</small></div><div class="lbl">TikTok の投稿<br>（動画13）</div></div>
+    <div class="stat"><div class="num">49,503<small>回</small></div><div class="lbl">Instagram リールの<br>再生数 合計</div></div>
+    <div class="stat"><div class="num">107,192<small>回</small></div><div class="lbl">TikTok の<br>再生数 合計</div></div>
+    <div class="stat"><div class="num">2,238<small>件</small></div><div class="lbl">いいね数 合計<br>（Instagramリール 1,008 ＋ TikTok 1,230）</div></div>
+  </section>
+
+  <div class="controls">
+    <div class="view-toggle" role="tablist" aria-label="表示単位切替">
+      <button class="vt-btn" type="button" role="tab" data-vmode="platform" aria-selected="true">プラットフォーム別</button>
+      <button class="vt-btn" type="button" role="tab" data-vmode="works" aria-selected="false">作品別</button>
+    </div>
+    <div class="tabs" id="platformTabs" role="tablist" aria-label="プラットフォーム切替">
+      <button class="tab" role="tab" data-platform="all" aria-selected="true">すべて <span class="cnt">73</span></button>
+      <button class="tab" role="tab" data-platform="Instagram" aria-selected="false">Instagram <span class="cnt">60</span></button>
+      <button class="tab" role="tab" data-platform="TikTok" aria-selected="false">TikTok <span class="cnt">13</span></button>
+    </div>
+    <div class="control-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="q" placeholder="タイトルで検索" aria-label="タイトルで検索" />
+      </div>
+      <div class="sortbox">
+        <label for="typeSel">種別</label>
+        <select id="typeSel" aria-label="種別で絞り込み">
+          <option value="all">すべて</option>
+          <option value="リール">リール</option>
+          <option value="動画">動画</option>
+          <option value="カルーセル">カルーセル</option>
+          <option value="写真">写真</option>
+        </select>
+        <label for="sortSel">並び替え</label>
+        <select id="sortSel" aria-label="並び替えの項目">
+          <option value="no" selected>No.（投稿順）</option>
+          <option value="date">投稿日</option>
+          <option value="views">再生数</option>
+          <option value="likes">いいね数</option>
+          <option value="comments">コメント数</option>
+        </select>
+        <button class="dirbtn" id="dirBtn" type="button" aria-label="並び順を切り替え">降順 ↓</button>
+      </div>
+    </div>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+  </div>
+
+  <div class="table-card" id="tableCard">
+    <table>
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="no" scope="col">No.<span class="arrow" data-arrow="no"></span></th>
+          <th scope="col">区分</th>
+          <th class="sortable" data-sort="date" scope="col">投稿日<span class="arrow" data-arrow="date"></span></th>
+          <th scope="col">タイトル</th>
+          <th scope="col">カテゴリ</th>
+          <th class="num sortable" data-sort="views" scope="col">再生数<span class="arrow" data-arrow="views"></span></th>
+          <th class="num sortable" data-sort="likes" scope="col">いいね<span class="arrow" data-arrow="likes"></span></th>
+          <th class="num sortable" data-sort="comments" scope="col">コメント<span class="arrow" data-arrow="comments"></span></th>
+          <th class="num" scope="col">保存数</th>
+          <th class="exclude-head" scope="col">対象外</th>
+          <th scope="col"><span class="sr-only">リンク</span></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="table-card" id="worksTableCard" hidden>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">区分</th>
+          <th scope="col">タイトル</th>
+          <th scope="col">カテゴリ</th>
+          <th scope="col">代表日</th>
+          <th scope="col">Instagram</th>
+          <th scope="col">TikTok</th>
+        </tr>
+      </thead>
+      <tbody id="worksTbody"></tbody>
+    </table>
+  </div>
+  <div class="cards" id="worksCards" hidden></div>
+
+  <div class="empty" id="empty" hidden>条件に合う投稿がありません。検索語や絞り込みを変えてみてください。</div>
+
+  <footer class="note">
+    <p>「—」は、公開情報から取得できなかった数値です（Instagram の写真・カルーセル投稿の再生数、TikTok のコメント数など）。保存数は、Instagram・TikTok ともに公開情報から取得できません。</p>
+    <p>TikTok の再生数のうち 12,000・15,000・14,000 は、アプリ画面の「1.2万」「1.5万」「1.4万」という丸め表示から読み取った概数です。</p>
+  </footer>
+  </section>
+
+  <section id="viewDashboard" hidden>
+    <div class="dash-head">
+      <h2>ダッシュボード</h2>
+      <p>集計対象はリールのみ（Instagram リール＋TikTok 動画）。「対象外」の投稿は除いて計算しています。</p>
+    </div>
+    <div class="period-menu" id="periodMenu" role="tablist" aria-label="期間切替"></div>
+    <div id="dashBody"></div>
+  </section>
+
+  </div>
+</div>
+
+<script>
+var POSTS = [{"no": 60, "platform": "Instagram", "type": "リール", "date": "2026-11-26", "title": "先生30秒チャレンジ【第3弾】スタート！⏱️🔥 今回の主役は、商業科の美しい佐藤先生✨ 「厳しいけど", "views": 426, "likes": 20, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DgMslPeIRjd/", "category": "挑戦", "work": 7}, {"no": 59, "platform": "Instagram", "type": "リール", "date": "2026-11-18", "title": "【先生への30秒チャレンジ 第2弾！⏱️✨】 大好評企画の第2弾がやってきました👏 今回チャレンジし", "views": 537, "likes": 24, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Df4Oftooigl/", "category": "挑戦", "work": 8}, {"no": 58, "platform": "Instagram", "type": "リール", "date": "2026-11-10", "title": "＼ 中津東高校クイズ🎓 ／ 【問題】 中津東高校には『工業科4つ・商業科2つ』がある。 ⭕️マルか❌", "views": 523, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfkIlipIqcs/", "category": "挑戦", "work": 9}, {"no": 57, "platform": "Instagram", "type": "リール", "date": "2026-11-08", "title": "【突撃インタビュー🎤】 大分県立中津東高校 野球部キャプテン、マネージャーに直撃⚾️ 野球部の魅力や", "views": 585, "likes": 17, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfeqTQ5IJWx/", "category": "学校紹介", "work": 4}, {"no": 56, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️ 今回は、いつもお世話になっている先生に「30秒で何問質問に答", "views": 965, "likes": 55, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfW7QUKos-I/", "category": "挑戦", "work": 3}, {"no": 55, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "【食育出前講座を開催しました！】 中津市の食文化を学び、栄養バランスを実践する食育講座を開催！ 漁協", "views": 729, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfWRwikIXXU/", "category": "学校紹介", "work": 10}, {"no": 54, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "最近行われた部活動の大会やコンテストなど、日頃の努力の成果を発揮し、素晴らしい成績を収めました！ 文", "views": 841, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfV1AGizqFe/", "category": "学校紹介", "work": 11}, {"no": 52, "platform": "Instagram", "type": "リール", "date": "2026-10-30", "title": "またまたクイズです🫡 中津東高校の校訓はどれでしょう😳", "views": 672, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfHjzYMzicn/", "category": "挑戦", "work": 6}, {"no": 51, "platform": "Instagram", "type": "リール", "date": "2026-10-28", "title": "またまたクイズです‼️ 中津東高等学校として開校した年はいつでしょうか😊 ぜひ答えてみてください‼️", "views": 510, "likes": 15, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfCT3kOoewq/", "category": "挑戦", "work": 5}, {"no": 50, "platform": "Instagram", "type": "リール", "date": "2026-10-27", "title": "中津東高校の教室紹介！✨️ 今日は多目的教室を紹介します！ ⁡", "views": 623, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De_qmv8TJjO/", "category": "学校紹介", "work": 12}, {"no": 49, "platform": "Instagram", "type": "リール", "date": "2026-10-26", "title": "中津東高校の教室紹介！✨️ 今日は総合実践室を紹介します！ ⁡", "views": 618, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De9HYjRIiEP/", "category": "学校紹介", "work": 13}, {"no": 48, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "今日はからフェスなのでからあげクイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 590, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De6QOIOIEpV/", "category": "挑戦", "work": 14}, {"no": 47, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "中津東高校クイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 704, "likes": 15, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De5uQ7gIq90/", "category": "挑戦", "work": 15}, {"no": 46, "platform": "Instagram", "type": "リール", "date": "2026-10-21", "title": "今回は中津東高校のソフトテニス部に突撃インタビューしてみました‼️ ソフトテニス部は日々努力して多く", "views": 762, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DewQcqToPjP/", "category": "学校紹介", "work": 16}, {"no": 45, "platform": "Instagram", "type": "リール", "date": "2026-10-17", "title": "✨中津東高校オリジナルキャラクター✨ こんにちは‼️ 中津東高校マーケティング部です😊 オリジナルキ", "views": 729, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DelzKEqIgCZ/", "category": "挑戦", "work": 17}, {"no": 44, "platform": "Instagram", "type": "リール", "date": "2026-10-14", "title": "📣✨中津東高校オリジナルキャラクター総選挙✨ こんにちは‼️ 中津東高校マーケティング部です😊 8月", "views": 1237, "likes": 8, "comments": 2, "saves": null, "url": "https://www.instagram.com/reel/Ded3c-soPGd/", "category": "挑戦", "work": 18}, {"no": 43, "platform": "Instagram", "type": "リール", "date": "2026-10-10", "title": "本日10月10日(土)、中津東高校の「中学生体験入学」を実施しました！ 秋晴れの心地よい気候の中、本", "views": 1082, "likes": 25, "comments": 2, "saves": null, "url": "https://www.instagram.com/reel/DeTCwH7zd0C/", "category": "学校紹介", "work": 19}, {"no": 42, "platform": "Instagram", "type": "リール", "date": "2026-10-08", "title": "こんにちは‼️ ⁡ 中津東高校では8月からオリジナルキャラクターの 制作をおこなっています✨️ ⁡ ", "views": 1389, "likes": 18, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeOcQpiTxe_/", "category": "挑戦", "work": 2}, {"no": 41, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "中津東高校クイズ😊当たってた人はぜひいいね👍してください🙋‍♀️", "views": 752, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeMSXz6z0lp/", "category": "挑戦", "work": 20}, {"no": 40, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "体育祭は終わってしまいましたが、放課後の演舞の様子も生徒が作成してくれました😳😳 当日はどの学科も素", "views": 1047, "likes": 33, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeMRJV-zpDF/", "category": "エンタメ", "work": 21}, {"no": 39, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "機械科演舞⚜️", "views": 1405, "likes": 27, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeJsOlzTuNl/", "category": "エンタメ", "work": 22}, {"no": 38, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "電気が演舞⚜️", "views": 1243, "likes": 34, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeJlXrBTfIk/", "category": "エンタメ", "work": 23}, {"no": 37, "platform": "Instagram", "type": "リール", "date": "2026-10-04", "title": "土木科演舞⚜️", "views": 1394, "likes": 37, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeEQcBSzpzx/", "category": "エンタメ", "work": 24}, {"no": 36, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス会計科演舞⚜️", "views": 1538, "likes": 31, "comments": 1, "saves": null, "url": "https://www.instagram.com/reel/DeC9HvPTTIR/", "category": "エンタメ", "work": 25}, {"no": 35, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "生産システム科演舞⚜️", "views": 1273, "likes": 30, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeBopw6Tkha/", "category": "エンタメ", "work": 26}, {"no": 34, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス情報科演舞⚜️", "views": 1327, "likes": 27, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeAk0JuzTzG/", "category": "エンタメ", "work": 27}, {"no": 33, "platform": "Instagram", "type": "リール", "date": "2026-10-02", "title": "一瞬の静寂からのスタートダッシュ。 これまでの練習の成果をぶつける、生徒たちの真剣な表情が最高にカッ", "views": 1477, "likes": 30, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dd-LKWYzbBm/", "category": "学校紹介", "work": 28}, {"no": 32, "platform": "Instagram", "type": "リール", "date": "2026-09-28", "title": "いよいよ今週末‼️中津東高校体育大会 放課後も一生懸命応援団が演舞の練習をしています😳 6学科の迫力", "views": 1237, "likes": 24, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dd0_uKJz2qH/", "category": "エンタメ", "work": 29}, {"no": 31, "platform": "Instagram", "type": "リール", "date": "2026-09-26", "title": "🎤中津東高校の魅力、生徒に直撃インタビュー！ 普段の学校生活や中津東ならではの「良いところ」を、生徒", "views": 1405, "likes": 34, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Ddu2An2Tl4A/", "category": "学校紹介", "work": 30}, {"no": 30, "platform": "Instagram", "type": "リール", "date": "2026-09-24", "title": "大分県立中津東高等学校の部活動は、運動部、文化部のほか、専門高校（工業科・商業科）の特性を活かした工", "views": 1025, "likes": 12, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdqYU8MTE0e/", "category": "学校紹介", "work": 31}, {"no": 29, "platform": "Instagram", "type": "リール", "date": "2026-09-20", "title": "ローカル・インパクト発掘事業報告会に参加しました！ 中津青年会議所主催の報告会で、本校生徒が地域の方", "views": 830, "likes": 9, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdfyCPlz35Z/", "category": "学校紹介", "work": 32}, {"no": 28, "platform": "Instagram", "type": "リール", "date": "2026-09-18", "title": "本日、体育大会の勝利を誓う「学科別結団式」が行われました！各学科のリーダーたちによる熱い決意表明のあ", "views": 1766, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdavMAPzu-r/", "category": "学校紹介", "work": 33}, {"no": 27, "platform": "Instagram", "type": "リール", "date": "2026-09-09", "title": "撮影の裏側公開！（ダンス撮影の裏側）", "views": 1436, "likes": 26, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdFXX6-ztfT/", "category": "エンタメ", "work": 34}, {"no": 26, "platform": "Instagram", "type": "リール", "date": "2026-09-07", "title": "現在、中津東高校のキャラクター作成にマーケティング部が頑張ってくれています💪 ⁡ 講座で学んだことを", "views": 1117, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dc_EAleTxSZ/", "category": "挑戦", "work": 35}, {"no": 25, "platform": "Instagram", "type": "リール", "date": "2026-09-02", "title": "中津東高等学校でたくさんの思い出作りませんか？😳 ぜひ沢山フォローしてください🙏", "views": 3569, "likes": 67, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dcx49lmzjXa/", "category": "学校紹介", "work": 36}, {"no": 24, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "書道という伝統文化の美しさと、専門学科の最先端のものづくり・研究の力。中津東の多様性と強みが爆発した", "views": 1178, "likes": 13, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvKpeuouFQ/", "category": "学校紹介", "work": 37}, {"no": 23, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "「大分県高等学校ロボット競技大会」にて、中津東高のロボットたちが大躍進を見せてくれました！日頃の試行", "views": 928, "likes": 13, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvJA2DoMZW/", "category": "学校紹介", "work": 38}, {"no": 22, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【W受賞のご報告＆感謝】この夏、私たちの挑戦が大きな形となりました！沖縄の素晴らしい舞台で、中津東ら", "views": 934, "likes": 9, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvHbUYIFbb/", "category": "学校紹介", "work": 39}, {"no": 21, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】中津東高校マーケティング部、全国大会へ！日頃の研究とチームの絆が結実し、素晴らしい結果", "views": 1025, "likes": 18, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvFJQmIokv/", "category": "学校紹介", "work": 40}, {"no": 20, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】ワープロ競技大会 九州＆全国の舞台で輝く！日頃の努力が実を結び、素晴らしい結果を残すこ", "views": 960, "likes": 16, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvClmCIzoB/", "category": "学校紹介", "work": 41}, {"no": 19, "platform": "Instagram", "type": "リール", "date": "2026-08-26", "title": "💻 先生たちが本気で「生成AI」を学ぶ！ 💻 校内で【教員向け生成AI研修】を実施しました✨「学校で", "views": 1158, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcfeH35IjVw/", "category": "学校紹介", "work": 42}, {"no": 18, "platform": "Instagram", "type": "リール", "date": "2026-08-25", "title": "こんにちは！ 今日の動画は中津東高校の校内ツアー‼️✨️ ⁡ 第1パソコン室はこの日は空いてませんで", "views": 1198, "likes": 22, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dcc3L7WIhOg/", "category": "学校紹介", "work": 43}, {"no": 17, "platform": "Instagram", "type": "リール", "date": "2026-08-23", "title": "🏆 大分県高校ロボット競技大会 🏆 中津東ロボット部、1位〜3位を独占受賞しました！🥇🥈🥉これまで応", "views": 944, "likes": 10, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcX7tHOoqS0/", "category": "学校紹介", "work": 44}, {"no": 16, "platform": "Instagram", "type": "リール", "date": "2026-08-21", "title": "中津東高校はなんとトイレも綺麗🤩 綺麗な手洗い場と音姫までついています😌 綺麗なトイレを伝えたいと、", "views": 1385, "likes": 16, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcS824co1YK/", "category": "学校紹介", "work": 45}, {"no": 15, "platform": "Instagram", "type": "リール", "date": "2026-08-20", "title": "今日は体育館を紹介します‼️ 空調設備も整っており、暑い夏でも快適に集会が行われます😳 中津東高校で", "views": 1485, "likes": 22, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcQLCMuI5TH/", "category": "学校紹介", "work": 46}, {"no": 12, "platform": "Instagram", "type": "リール", "date": "2026-08-19", "title": "みなさんに中津東高校を知ってもらうために学校紹介動画をマーケティング部が作成しました‼️ 今日から沢", "views": 945, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcM94V_o4aC/", "category": "学校紹介", "work": 1}, {"no": 53, "platform": "Instagram", "type": "写真", "date": "2026-11-02", "title": "🎾🏆 【10年ぶりの快挙！ソフトテニス部 大分県大会で団体優勝！】 🏆🎾 本校ソフトテニス部が、大分", "views": null, "likes": 38, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DfPGkCkIcKt/", "category": null, "work": null}, {"no": 14, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "大分県高等学校ロボット競技大会への出場に向けて最終調整中！毎日1分1秒を惜しんでマシンを動かしていま", "views": null, "likes": 5, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQN3b2GDgS/", "category": null, "work": null}, {"no": 13, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "最近職員室では、３年生が先生方に面接練習のアポイントを取りに訪れる姿が頻繁に見られます！驚くほど礼儀", "views": null, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQMo-KGChs/", "category": null, "work": null}, {"no": 11, "platform": "Instagram", "type": "写真", "date": "2026-08-19", "title": "久しぶりのクラスメイトと、あちこちで会話が弾んだひと時でした。「課題終わった？」など話しながら、きっ", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQKn4RoV25/", "category": null, "work": null}, {"no": 10, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-17", "title": "【卓球部！一球入魂！】今日の練習風景をお届けします 実力アップに向けて、基礎打ちから一人ひとりが課題", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcKnwcQmN3n/", "category": null, "work": null}, {"no": 9, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "8月4日・5日、東京都で開催された「高校生ボランティア・アワード2026」に、本校「からエネプロジェ", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcFb7cYmLdU/", "category": null, "work": null}, {"no": 8, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "6月27日（土）、中津東高校の生徒たちが中津市議会を訪れ、これまで研究を重ねてきた「からエネ」につい", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcFZL8MGHah/", "category": null, "work": null}, {"no": 7, "platform": "Instagram", "type": "写真", "date": "2026-08-15", "title": "7月19日（日）、大分県課題研究発表会。 工業科と商業科が連携して取り組んできた「からエネ」が、**", "views": null, "likes": 8, "comments": 1, "saves": null, "url": "https://www.instagram.com/p/DcFYWP9mBCx/", "category": null, "work": null}, {"no": 6, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-06", "title": "いよいよ明日から、新チーム最初の公式戦となる「県北久大支部予選」が幕を開けます！新体制となってから、", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbuiH7eGKV1/", "category": null, "work": null}, {"no": 5, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-04", "title": "【南九州小編成吹奏楽コンテストに向けて最後の追い込み練習中！】部員一丸となって、中津東らしい最高の音", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/Dbpeg4nmEHF/", "category": null, "work": null}, {"no": 4, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-03", "title": "【猛暑✕重機✕土木科3年生＝熱血実習中！】 「小型車両系建設機械」の実技講習がスタート！立っているだ", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbmbWb6mCy3/", "category": null, "work": null}, {"no": 3, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-02", "title": "【令和8年熊本地震 街頭募金活動】 この度の熊本地震により被災された皆様に心よりお見舞い申し上げます", "views": null, "likes": 7, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbkF3F2GC0_/", "category": null, "work": null}, {"no": 2, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-30", "title": "野球部新チーム素敵な行動 本日午後2時前、猛暑のなか練習直後にもかかわらず、野球部の新チームが、校内", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbckJ-gmG9I/", "category": null, "work": null}, {"no": 1, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-29", "title": "夏休み中も元気に活動しているソフトテニス部です。コートいっぱいに響く大きな声を出しながら、厳しい練習", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbZsa_iGEek/", "category": null, "work": null}, {"no": 13, "platform": "TikTok", "type": "動画", "date": "2026-11-09", "title": "野球部のキャプテンとマネージャーにインタビュー🎤 ご協力ありがとうございました😊", "views": 12000, "likes": 165, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7705912746973334804", "category": "学校紹介", "work": 4}, {"no": 12, "platform": "TikTok", "type": "動画", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️", "views": 9867, "likes": 139, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7704666758153522438", "category": "挑戦", "work": 3}, {"no": 11, "platform": "TikTok", "type": "動画", "date": "2026-11-02", "title": "中津東高校のことをもっと知って欲しいです🙋‍♀️", "views": 7689, "likes": 82, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7703540438774615317", "category": "学校紹介", "work": 6}, {"no": 10, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "ぜひ答えてみてね‼️（クイズ）", "views": 6698, "likes": 54, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7701678888912424213", "category": "挑戦", "work": 5}, {"no": 9, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "中津東高校のいいところ（マーケティング部）", "views": 5006, "likes": 54, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7701678595290320149", "category": "学校紹介", "work": 47}, {"no": 8, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "アンケートのご協力もありがとうございました😊", "views": 4330, "likes": 41, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7698705971245223189", "category": "学校紹介", "work": 48}, {"no": 7, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "中津東高校のキャラクター作成を頑張ってくれています‼️", "views": 2595, "likes": 12, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7698705652079725825", "category": "挑戦", "work": 49}, {"no": 6, "platform": "TikTok", "type": "動画", "date": "2026-10-18", "title": "中津東高校の部活動の様子です！", "views": 15000, "likes": 166, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7697783348655050005", "category": "学校紹介", "work": 50}, {"no": 5, "platform": "TikTok", "type": "動画", "date": "2026-10-11", "title": "体育祭", "views": 14000, "likes": 221, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7695333834618883348", "category": "学校紹介", "work": 51}, {"no": 4, "platform": "TikTok", "type": "動画", "date": "2026-10-08", "title": "こんにちは‼️ 中津東高校では8月からオリジナルキャラクター作成を行っています👏", "views": 4980, "likes": 47, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7694261497081498900", "category": "挑戦", "work": 2}, {"no": 3, "platform": "TikTok", "type": "動画", "date": "2026-10-07", "title": "クイズチャレンジ", "views": 7501, "likes": 65, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7693887637815332116", "category": "挑戦", "work": 20}, {"no": 2, "platform": "TikTok", "type": "動画", "date": "2026-10-01", "title": "ダンス", "views": 8754, "likes": 79, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7691641473250397461", "category": "エンタメ", "work": 53}, {"no": 1, "platform": "TikTok", "type": "動画", "date": "2026-08-19", "title": "中津東高校 学校紹介", "views": 8772, "likes": 105, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7675697705791884565", "category": "学校紹介", "work": 1}];
+var state = { platform: "all", type: "all", q: "", sort: "no", dir: 1 };
+var viewMode = "platform";
+var wstate = { sort: "repdate", dir: 1 };
+
+/* ----- 対象外チェック ----- */
+function postKey(p){ return p.platform + ":" + p.no; }
+function defaultExcluded(){
+  var m = {};
+  POSTS.forEach(function(p){ m[postKey(p)] = (p.type === "カルーセル"); });
+  return m;
+}
+var excludedMap = defaultExcluded();
+function saveExcluded(){}
+function isExcluded(p){ return !!excludedMap[postKey(p)]; }
+function excludeCheckboxHtml(p){
+  var k = postKey(p);
+  var checked = isExcluded(p) ? " checked" : "";
+  return '<input type="checkbox" class="exclude-check" data-exclude-key="' + esc(k) + '"' + checked +
+    ' aria-label="' + esc(p.platform + " No." + p.no + " を対象外にする") + '" />';
+}
+
+/* ----- カテゴリ変更 ----- */
+var CATEGORY_NAMES = ["学校紹介", "エンタメ", "挑戦"];
+var categoryOverrides = {};
+function saveCategoryOverrides(){}
+function categoryOf(p){
+  var k = postKey(p);
+  return (k in categoryOverrides) ? categoryOverrides[k] : p.category;
+}
+function categorySelectHtml(p){
+  if(!p.category) return "—";
+  var cur = categoryOf(p);
+  var opts = "";
+  CATEGORY_NAMES.forEach(function(name){
+    opts += '<option value="' + name + '"' + (name === cur ? " selected" : "") + ">" + name + "</option>";
+  });
+  return '<select class="cat-select" data-cat-key="' + esc(postKey(p)) + '"' +
+    ' aria-label="' + esc(p.platform + " No." + p.no + " のカテゴリ") + '">' + opts + "</select>";
+}
+
+function fmt(n){ return n === null || n === undefined ? null : n.toLocaleString("ja-JP"); }
+function numCell(n){
+  var v = fmt(n);
+  return v === null ? '<span class="dash">—</span>' : v;
+}
+function cleanTitle(t){
+  if(!t) return "";
+  var s = t.replace(/[\u200b-\u200f\u2060-\u2064\ufeff]/g, "").trim();
+  return s;
+}
+function fmtDate(d){
+  if(!d) return "—";
+  var p = d.split("-");
+  return p[0] + "/" + Number(p[1]) + "/" + Number(p[2]);
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function tileHtml(p){
+  var cls = p.platform === "Instagram" ? "ig" : "tt";
+  return '<span class="text-tile ' + cls + '"><span class="tt-pf">' + p.platform +
+    '</span><span class="tt-no">No.' + p.no + "</span></span>";
+}
+function badges(p){
+  var cls = p.platform === "Instagram" ? "ig" : "tt";
+  return '<span class="badge ' + cls + '">' + p.platform + '</span>' +
+         '<span class="badge type">' + esc(p.type) + '</span>';
+}
+var extIcon = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+
+function getFiltered(){
+  var list = POSTS.filter(function(p){
+    if(state.platform !== "all" && p.platform !== state.platform) return false;
+    if(state.type !== "all" && p.type !== state.type) return false;
+    if(state.q){
+      var t = cleanTitle(p.title).toLowerCase();
+      if(t.indexOf(state.q.toLowerCase()) === -1) return false;
+    }
+    return true;
+  });
+  var key = state.sort, dir = state.dir;
+  list.sort(function(a, b){
+    var av, bv;
+    if(key === "date"){ av = a.date; bv = b.date; }
+    else { av = a[key]; bv = b[key]; }
+    if(av === null || av === undefined) return 1;
+    if(bv === null || bv === undefined) return -1;
+    if(av < bv) return -1 * dir;
+    if(av > bv) return 1 * dir;
+    return 0;
+  });
+  return list;
+}
+
+function render(){
+  if(viewMode === "works"){ renderWorks(); return; }
+  renderPosts();
+}
+
+function renderPosts(){
+  document.getElementById("worksTableCard").hidden = true;
+  document.getElementById("worksCards").hidden = true;
+  document.getElementById("cards").style.display = "";
+  var list = getFiltered();
+  var tbody = document.getElementById("tbody");
+  var cards = document.getElementById("cards");
+  var rows = "", cardHtml = "";
+  list.forEach(function(p){
+    var t = cleanTitle(p.title);
+    var titleHtml = t ? esc(t) : "（タイトルなし）";
+    var titleCls = t ? "t" : "t none";
+    var excl = isExcluded(p);
+    rows += '<tr' + (excl ? ' class="excluded"' : "") + ">" +
+      '<td class="no-cell">' + p.no + "</td>" +
+      '<td class="tile-cell">' + tileHtml(p) + "</td>" +
+      '<td class="date">' + fmtDate(p.date) + "</td>" +
+      '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
+      (p.category ? "<td>" + categorySelectHtml(p) + "</td>" : '<td class="cat-na">—</td>') +
+      '<td class="num">' + numCell(p.views) + "</td>" +
+      '<td class="num">' + numCell(p.likes) + "</td>" +
+      '<td class="num">' + numCell(p.comments) + "</td>" +
+      '<td class="num">' + numCell(p.saves) + "</td>" +
+      '<td class="exclude-cell">' + excludeCheckboxHtml(p) + "</td>" +
+      '<td><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></td>" +
+      "</tr>";
+    cardHtml += '<article class="card' + (excl ? " excluded" : "") + '">' +
+      '<div class="card-head">' + tileHtml(p) +
+      '<div class="main">' +
+      '<div class="badges"><span class="badge no">No.' + p.no + "</span>" + badges(p) + '<span class="date">' + fmtDate(p.date) + "</span></div>" +
+      '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
+      "</div></div>" +
+      '<div class="metrics">' +
+        '<div class="metric"><div class="v">' + numCell(p.views) + '</div><div class="k">再生数</div></div>' +
+        '<div class="metric"><div class="v">' + numCell(p.likes) + '</div><div class="k">いいね</div></div>' +
+        '<div class="metric"><div class="v">' + numCell(p.comments) + '</div><div class="k">コメント</div></div>' +
+        '<div class="metric"><div class="v">' + numCell(p.saves) + '</div><div class="k">保存数</div></div>' +
+      "</div>" +
+      '<div class="cat-row"><span class="cat-row-label">カテゴリ</span>' +
+        (p.category ? categorySelectHtml(p) : '<span class="cat-na">—</span>') + "</div>" +
+      '<div class="exclude-row"><label class="exclude-label">' + excludeCheckboxHtml(p) + '対象外</label><span class="excluded-tag">対象外</span></div>' +
+      '<div class="foot"><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>" +
+      "</article>";
+  });
+  tbody.innerHTML = rows;
+  cards.innerHTML = cardHtml;
+  document.getElementById("empty").hidden = list.length > 0;
+  document.getElementById("tableCard").style.display = list.length ? "" : "none";
+  document.getElementById("resultLine").innerHTML =
+    "全 <b>" + POSTS.length + "</b> 件中 <b>" + list.length + "</b> 件を表示";
+  document.querySelectorAll("[data-arrow]").forEach(function(el){
+    el.textContent = el.getAttribute("data-arrow") === state.sort ? (state.dir === -1 ? " ↓" : " ↑") : "";
+  });
+  document.getElementById("dirBtn").textContent = state.dir === -1 ? "降順 ↓" : "昇順 ↑";
+}
+
+document.querySelectorAll(".tab").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", "false"); });
+    btn.setAttribute("aria-selected", "true");
+    state.platform = btn.getAttribute("data-platform");
+    render();
+  });
+});
+document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
+document.getElementById("typeSel").addEventListener("change", function(e){ state.type = e.target.value; render(); });
+document.getElementById("sortSel").addEventListener("change", function(e){
+  if(viewMode === "works"){ wstate.sort = e.target.value; } else { state.sort = e.target.value; }
+  render();
+});
+document.getElementById("dirBtn").addEventListener("click", function(){
+  if(viewMode === "works"){ wstate.dir *= -1; } else { state.dir *= -1; }
+  render();
+});
+document.addEventListener("change", function(e){
+  var target = e.target;
+  if(!target || !target.classList) return;
+  if(target.classList.contains("cat-select")){
+    var ck = target.getAttribute("data-cat-key");
+    if(!ck || CATEGORY_NAMES.indexOf(target.value) === -1) return;
+    categoryOverrides[ck] = target.value;
+    saveCategoryOverrides();
+    render();
+    return;
+  }
+  if(!target.classList.contains("exclude-check")) return;
+  var k = target.getAttribute("data-exclude-key");
+  if(!k) return;
+  excludedMap[k] = !!target.checked;
+  saveExcluded();
+  render();
+});
+document.querySelectorAll("th.sortable").forEach(function(th){
+  th.addEventListener("click", function(){
+    var k = th.getAttribute("data-sort");
+    if(state.sort === k){ state.dir *= -1; } else { state.sort = k; state.dir = (k === "no" ? 1 : -1); }
+    document.getElementById("sortSel").value = state.sort;
+    render();
+  });
+});
+
+/* ----- 作品別表示 ----- */
+function isReelVideo(p){
+  return (p.platform === "Instagram" && p.type === "リール") ||
+         (p.platform === "TikTok" && p.type === "動画");
+}
+/* 対象外を除いたリール・動画を work（作品ID）でまとめる。代表は早い方の投稿（同日なら Instagram）。 */
+function buildWorks(){
+  var map = {};
+  POSTS.forEach(function(p){
+    if(!isReelVideo(p) || isExcluded(p)) return;
+    if(p.work === null || p.work === undefined) return;
+    var w = map[p.work];
+    if(!w){
+      w = map[p.work] = { work: p.work, ig: null, tt: null, rep: null, repDate: null, totalViews: 0, totalLikes: 0 };
+    }
+    if(p.platform === "Instagram") w.ig = p; else w.tt = p;
+    if(!w.rep || p.date < w.repDate ||
+       (p.date === w.repDate && p.platform === "Instagram" && w.rep.platform !== "Instagram")){
+      w.rep = p; w.repDate = p.date;
+    }
+    w.totalViews += p.views || 0;
+    w.totalLikes += p.likes || 0;
+  });
+  return Object.keys(map).map(function(k){ return map[k]; });
+}
+function getFilteredWorks(){
+  var works = buildWorks();
+  if(state.q){
+    var q = state.q.toLowerCase();
+    works = works.filter(function(w){
+      return [w.ig, w.tt].some(function(p){
+        return p && cleanTitle(p.title).toLowerCase().indexOf(q) !== -1;
+      });
+    });
+  }
+  var key = wstate.sort, dir = wstate.dir;
+  works.sort(function(a, b){
+    var av = key === "repdate" ? a.repDate : (key === "views" ? a.totalViews : a.totalLikes);
+    var bv = key === "repdate" ? b.repDate : (key === "views" ? b.totalViews : b.totalLikes);
+    if(av < bv) return -1 * dir;
+    if(av > bv) return 1 * dir;
+    return a.work - b.work;
+  });
+  return works;
+}
+function pfCellHtml(p){
+  if(!p) return '<span class="pf-none">—</span>';
+  return '<div class="pf-date">' + fmtDate(p.date) + "</div>" +
+    '<div class="pf-num">再生数 <b>' + (fmt(p.views) || "—") + "</b></div>" +
+    '<div class="pf-num">いいね <b>' + (fmt(p.likes) || "—") + "</b></div>" +
+    '<a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a>";
+}
+function workPfRowHtml(name, cls, p){
+  if(!p){
+    return '<div class="work-pf"><span class="pf-name ' + cls + '">' + name + '</span><span class="pf-info">—</span></div>';
+  }
+  return '<div class="work-pf"><span class="pf-name ' + cls + '">' + name + "</span>" +
+    '<span class="pf-info">' + fmtDate(p.date) + " ・ 再生 <b>" + (fmt(p.views) || "—") + "</b> ・ いいね <b>" + (fmt(p.likes) || "—") + "</b></span>" +
+    '<a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>";
+}
+function renderWorks(){
+  document.getElementById("tableCard").style.display = "none";
+  document.getElementById("cards").style.display = "none";
+  var total = buildWorks().length;
+  var works = getFilteredWorks();
+  var rows = "", cardHtml = "";
+  works.forEach(function(w){
+    var t = cleanTitle(w.rep.title);
+    var titleHtml = t ? esc(t) : "（タイトルなし）";
+    var titleCls = t ? "t" : "t none";
+    var cat = categoryOf(w.rep);
+    var catBadge = cat ? '<span class="badge type">' + esc(cat) + "</span>" : "";
+    rows += "<tr>" +
+      '<td class="tile-cell">' + tileHtml(w.rep) + "</td>" +
+      '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + "</span></td>" +
+      "<td>" + catCellHtml(w.rep) + "</td>" +
+      '<td class="rep-date">' + fmtDate(w.repDate) + "</td>" +
+      '<td class="pf-cell">' + pfCellHtml(w.ig) + "</td>" +
+      '<td class="pf-cell">' + pfCellHtml(w.tt) + "</td>" +
+      "</tr>";
+    cardHtml += '<article class="card">' +
+      '<div class="card-head">' + tileHtml(w.rep) +
+      '<div class="main">' +
+      '<div class="badges">' + catBadge + '<span class="date">' + fmtDate(w.repDate) + "</span></div>" +
+      '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
+      "</div></div>" +
+      workPfRowHtml("Instagram", "ig", w.ig) +
+      workPfRowHtml("TikTok", "tt", w.tt) +
+      "</article>";
+  });
+  document.getElementById("worksTbody").innerHTML = rows;
+  document.getElementById("worksCards").innerHTML = cardHtml;
+  document.getElementById("worksTableCard").hidden = works.length === 0;
+  document.getElementById("worksCards").hidden = false;
+  document.getElementById("empty").hidden = works.length > 0;
+  document.getElementById("resultLine").innerHTML =
+    "全 <b>" + total + "</b> 作品中 <b>" + works.length + "</b> 作品を表示";
+  document.getElementById("dirBtn").textContent = wstate.dir === -1 ? "降順 ↓" : "昇順 ↑";
+}
+function setViewMode(mode){
+  viewMode = mode;
+  document.querySelectorAll(".vt-btn").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-vmode") === mode ? "true" : "false");
+  });
+  var works = mode === "works";
+  document.getElementById("platformTabs").style.display = works ? "none" : "";
+  var typeSel = document.getElementById("typeSel");
+  typeSel.style.display = works ? "none" : "";
+  document.querySelector('label[for="typeSel"]').style.display = works ? "none" : "";
+  var sortSel = document.getElementById("sortSel");
+  if(works){
+    sortSel.innerHTML =
+      '<option value="repdate">代表日</option>' +
+      '<option value="views">再生数（合計）</option>' +
+      '<option value="likes">いいね（合計）</option>';
+    sortSel.value = wstate.sort;
+  } else {
+    sortSel.innerHTML =
+      '<option value="no">No.（投稿順）</option>' +
+      '<option value="date">投稿日</option>' +
+      '<option value="views">再生数</option>' +
+      '<option value="likes">いいね数</option>' +
+      '<option value="comments">コメント数</option>';
+    sortSel.value = state.sort;
+  }
+  render();
+}
+document.querySelectorAll(".vt-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){ setViewMode(btn.getAttribute("data-vmode")); });
+});
+
+/* ----- ダッシュボード ----- */
+var dashPeriod = "all";
+function eligiblePosts(){
+  return POSTS.filter(function(p){
+    var reel = (p.platform === "Instagram" && p.type === "リール") ||
+               (p.platform === "TikTok" && p.type === "動画");
+    return reel && !isExcluded(p);
+  });
+}
+function monthKeyOf(d){ return d ? d.slice(0, 7) : ""; }
+function monthLabel(k){
+  var p = k.split("-");
+  return p[0] + "年" + Number(p[1]) + "月";
+}
+function medianOf(arr){
+  if(!arr.length) return null;
+  var s = arr.slice().sort(function(a, b){ return a - b; });
+  var m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+function platformStats(list, platform){
+  var ps = list.filter(function(p){ return p.platform === platform; });
+  var totalViews = 0, totalLikes = 0, viewsArr = [], top = null;
+  ps.forEach(function(p){
+    var v = p.views || 0;
+    totalViews += v;
+    totalLikes += p.likes || 0;
+    viewsArr.push(v);
+    if(!top || v > (top.views || 0)) top = p;
+  });
+  return {
+    count: ps.length,
+    totalViews: totalViews,
+    median: medianOf(viewsArr),
+    avg: ps.length ? totalViews / ps.length : null,
+    totalLikes: totalLikes,
+    rate: totalViews ? (totalLikes / totalViews * 100) : null,
+    top: top
+  };
+}
+function dashNum(n, unit){
+  if(n === null || n === undefined) return "—";
+  return Math.round(n).toLocaleString("ja-JP") + (unit ? "<small>" + unit + "</small>" : "");
+}
+function topPostHtml(st){
+  if(!st.top) return "";
+  var p = st.top;
+  var t = cleanTitle(p.title);
+  return '<div class="top-post">' + tileHtml(p) +
+    '<div><div class="tp-k">期間内トップ投稿</div>' +
+    '<div class="tp-t">' + (t ? esc(t) : "（タイトルなし）") + "</div>" +
+    '<div class="tp-v">' + (fmt(p.views) || "—") + ' <small>回再生</small></div>' +
+    '<a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a>" +
+    "</div></div>";
+}
+function prevMonthKey(k){
+  var p = k.split("-");
+  var y = Number(p[0]), m = Number(p[1]) - 1;
+  if(m === 0){ y -= 1; m = 12; }
+  return y + "-" + (m < 10 ? "0" + m : "" + m);
+}
+function fmtDeltaVal(n, dec){
+  var f = Math.pow(10, dec);
+  var v = Math.round(n * f) / f;
+  return v.toLocaleString("ja-JP", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+/* 前月比：prev が undefined のときは表示しない（全体表示）。null のときは「—」。 */
+function deltaHtml(cur, prev, unit, dec){
+  if(prev === undefined) return "";
+  if(prev === null || cur === null || cur === undefined || prev === 0){
+    return '<div class="delta">前月比 —</div>';
+  }
+  var diff = cur - prev;
+  var pct = diff / prev * 100;
+  var cls = diff > 0 ? "up" : (diff < 0 ? "down" : "flat");
+  var dSign = diff > 0 ? "+" : (diff < 0 ? "−" : "±");
+  var pSign = pct > 0 ? "+" : (pct < 0 ? "−" : "±");
+  return '<div class="delta ' + cls + '">前月比 <span class="sg">' +
+    dSign + fmtDeltaVal(Math.abs(diff), dec) + unit +
+    "（" + pSign + fmtDeltaVal(Math.abs(pct), 1) + '%）</span></div>';
+}
+function dashPanelHtml(name, dotCls, st, prev){
+  var rate = st.rate === null ? "—" : (Math.round(st.rate * 10) / 10).toLocaleString("ja-JP") + "<small>%</small>";
+  var pv = function(field){ return prev === undefined ? undefined : (prev === null ? null : prev[field]); };
+  return '<div class="dash-panel"><h3><span class="dot ' + dotCls + '"></span>' + name + "</h3>" +
+    '<div class="dash-metrics">' +
+      '<div class="dash-metric"><div class="v">' + dashNum(st.count, "本") + '</div><div class="k">投稿本数</div>' + deltaHtml(st.count, pv("count"), "本", 0) + "</div>" +
+      '<div class="dash-metric"><div class="v">' + dashNum(st.totalViews, "回") + '</div><div class="k">再生数 合計</div>' + deltaHtml(st.totalViews, pv("totalViews"), "回", 0) + "</div>" +
+      '<div class="dash-metric"><div class="v">' + dashNum(st.median, "回") + '</div><div class="k">再生数 中央値</div>' + deltaHtml(st.median, pv("median"), "回", 0) + "</div>" +
+      '<div class="dash-metric"><div class="v">' + dashNum(st.avg, "回") + '</div><div class="k">再生数 平均</div>' + deltaHtml(st.avg, pv("avg"), "回", 0) + "</div>" +
+      '<div class="dash-metric"><div class="v">' + dashNum(st.totalLikes, "件") + '</div><div class="k">いいね 合計</div>' + deltaHtml(st.totalLikes, pv("totalLikes"), "件", 0) + "</div>" +
+      '<div class="dash-metric"><div class="v">' + rate + '</div><div class="k">いいね率（いいね÷再生）</div>' + deltaHtml(st.rate, pv("rate"), "pt", 1) + "</div>" +
+    "</div>" + topPostHtml(st) + "</div>";
+}
+/* ----- 制作数（作品単位） ----- */
+/* 作品の代表日＝その作品の早い方の投稿日。月は代表日で判定する。 */
+function workRepDates(list){
+  var map = {};
+  list.forEach(function(p){
+    if(p.work === null || p.work === undefined) return;
+    if(!map[p.work] || p.date < map[p.work]) map[p.work] = p.date;
+  });
+  return map;
+}
+function worksPanelHtml(count, prev){
+  return '<div class="chart-panel works-panel"><h3>制作数</h3>' +
+    '<div class="works-count"><span class="wc-num">' + count.toLocaleString("ja-JP") + "<small>作品</small></span>" +
+    deltaHtml(count, prev, "作品", 0) + "</div>" +
+    '<p class="wc-note">同じ動画を Instagram と TikTok の両方に投稿した場合は1作品として数えています。作品の月は、早い方の投稿日（代表日）で判定します。</p></div>';
+}
+function monthlyChartHtml(all){
+  var months = {};
+  all.forEach(function(p){
+    var k = monthKeyOf(p.date);
+    if(!k) return;
+    if(!months[k]) months[k] = { Instagram: 0, TikTok: 0 };
+    months[k][p.platform] += p.views || 0;
+  });
+  var keys = Object.keys(months).sort();
+  if(!keys.length) return "";
+  var max = 0;
+  keys.forEach(function(k){
+    max = Math.max(max, months[k].Instagram, months[k].TikTok);
+  });
+  if(max <= 0) return "";
+  var W = 640, H = 252, base = 216, topPad = 26, plotH = base - topPad;
+  var groupW = W / keys.length, barW = Math.min(44, groupW / 2 - 14);
+  var igFill = "#b02a6e", ttFill = "#2f7fd1";
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="月別の再生数合計グラフ">';
+  s += '<line x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/>';
+  keys.forEach(function(k, i){
+    var cx = groupW * i + groupW / 2;
+    [["Instagram", igFill, cx - barW - 3], ["TikTok", ttFill, cx + 3]].forEach(function(cfg){
+      var v = months[k][cfg[0]];
+      var h = v / max * plotH;
+      var y = base - h;
+      s += '<rect x="' + cfg[2] + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="3" fill="' + cfg[1] + '"/>';
+      s += '<text x="' + (cfg[2] + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">' + v.toLocaleString("ja-JP") + "</text>";
+    });
+    s += '<text x="' + cx + '" y="' + (base + 22) + '" text-anchor="middle" font-size="12.5" fill="currentColor">' + monthLabel(k) + "</text>";
+  });
+  s += "</svg>";
+  return '<div class="chart-panel"><h3>月別の再生数 合計</h3>' +
+    '<div class="chart-legend"><span class="li"><span class="sw" style="background:' + igFill + '"></span>Instagram</span>' +
+    '<span class="li"><span class="sw" style="background:' + ttFill + '"></span>TikTok</span></div>' +
+    '<div class="chart-scroll">' + s + "</div></div>";
+}
+/* ----- カテゴリ集計・グラフ ----- */
+var CATEGORIES = [
+  { name: "学校紹介", color: "#0e7a6d" },
+  { name: "エンタメ", color: "#d97a2b" },
+  { name: "挑戦", color: "#4a6fd4" }
+];
+function categoryCounts(list){
+  var counts = {};
+  CATEGORIES.forEach(function(c){ counts[c.name] = 0; });
+  list.forEach(function(p){
+    var cat = categoryOf(p);
+    if(cat && Object.prototype.hasOwnProperty.call(counts, cat)) counts[cat]++;
+  });
+  return counts;
+}
+function monthlyCountChartHtml(all){
+  var months = {};
+  all.forEach(function(p){
+    var k = monthKeyOf(p.date);
+    if(!k) return;
+    if(!months[k]) months[k] = { Instagram: 0, TikTok: 0 };
+    months[k][p.platform]++;
+  });
+  var keys = Object.keys(months).sort();
+  if(!keys.length) return "";
+  var max = 0;
+  keys.forEach(function(k){ max = Math.max(max, months[k].Instagram, months[k].TikTok); });
+  if(max <= 0) return "";
+  var W = 640, H = 252, base = 216, topPad = 26, plotH = base - topPad;
+  var groupW = W / keys.length, barW = Math.min(44, groupW / 2 - 14);
+  var igFill = "#b02a6e", ttFill = "#2f7fd1";
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="月別の投稿本数グラフ">';
+  s += '<line x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/>';
+  keys.forEach(function(k, i){
+    var cx = groupW * i + groupW / 2;
+    [["Instagram", igFill, cx - barW - 3], ["TikTok", ttFill, cx + 3]].forEach(function(cfg){
+      var v = months[k][cfg[0]];
+      var h = v / max * plotH;
+      var y = base - h;
+      s += '<rect x="' + cfg[2] + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="3" fill="' + cfg[1] + '"/>';
+      s += '<text x="' + (cfg[2] + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">' + v + "本</text>";
+    });
+    s += '<text x="' + cx + '" y="' + (base + 22) + '" text-anchor="middle" font-size="12.5" fill="currentColor">' + monthLabel(k) + "</text>";
+  });
+  s += "</svg>";
+  return '<div class="chart-panel"><h3>月別の投稿本数</h3>' +
+    '<div class="chart-legend"><span class="li"><span class="sw" style="background:' + igFill + '"></span>Instagram</span>' +
+    '<span class="li"><span class="sw" style="background:' + ttFill + '"></span>TikTok</span></div>' +
+    '<div class="chart-scroll">' + s + "</div></div>";
+}
+function categoryPieHtml(list){
+  var counts = categoryCounts(list);
+  var total = 0;
+  CATEGORIES.forEach(function(c){ total += counts[c.name]; });
+  if(!total) return "";
+  var cx = 110, cy = 110, r = 100, ir = 58;
+  var angle = -Math.PI / 2;
+  var paths = "";
+  function pt(rad, a){ return (cx + rad * Math.cos(a)).toFixed(2) + " " + (cy + rad * Math.sin(a)).toFixed(2); }
+  CATEGORIES.forEach(function(c){
+    var v = counts[c.name];
+    if(!v) return;
+    var frac = v / total;
+    var a2 = angle + frac * Math.PI * 2;
+    var large = frac > 0.5 ? 1 : 0;
+    if(frac >= 0.9999){
+      paths += '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((r + ir) / 2) + '" fill="none" stroke="' + c.color + '" stroke-width="' + (r - ir) + '"/>';
+    } else {
+      paths += '<path d="M ' + pt(r, angle) + " A " + r + " " + r + " 0 " + large + " 1 " + pt(r, a2) +
+        " L " + pt(ir, a2) + " A " + ir + " " + ir + " 0 " + large + " 0 " + pt(ir, angle) + ' Z" fill="' + c.color + '"/>';
+    }
+    angle = a2;
+  });
+  var svg = '<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="カテゴリ比率の円グラフ">' + paths +
+    '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">' + total + "</text>" +
+    '<text x="' + cx + '" y="' + (cy + 21) + '" text-anchor="middle" font-size="12.5" fill="currentColor">本</text></svg>';
+  var legend = '<div class="cat-legend">';
+  CATEGORIES.forEach(function(c){
+    var v = counts[c.name];
+    var pct = (Math.round(v / total * 1000) / 10).toLocaleString("ja-JP");
+    legend += '<div class="li"><span class="sw" style="background:' + c.color + '"></span><span class="nm">' + c.name + '</span><span class="vl">' + v + "本（" + pct + '%）</span></div>';
+  });
+  legend += "</div>";
+  return '<div class="chart-panel"><h3>カテゴリ比率</h3><div class="pie-wrap">' + svg + legend + "</div></div>";
+}
+function categoryHbarHtml(list){
+  var counts = categoryCounts(list);
+  var max = 0;
+  CATEGORIES.forEach(function(c){ max = Math.max(max, counts[c.name]); });
+  var html = '<div class="chart-panel"><h3>カテゴリ別の投稿本数</h3>';
+  CATEGORIES.forEach(function(c){
+    var v = counts[c.name];
+    var w = max ? Math.round(v / max * 1000) / 10 : 0;
+    html += '<div class="hbar-row"><span class="hbar-label"><span class="sw" style="background:' + c.color + '"></span>' + c.name + "</span>" +
+      '<div class="hbar-track"><div class="hbar-fill" style="width:' + w + "%;background:" + c.color + '"></div></div>' +
+      '<span class="hbar-val">' + v + "本</span></div>";
+  });
+  html += "</div>";
+  return html;
+}
+
+/* ----- ファネル（全体のみ） ----- */
+/* フォロワー数はヘッダー表示と同じ値（2026年11月30日時点） */
+var FOLLOWERS = { Instagram: 176, TikTok: 286 };
+function funnelPct(part, whole){
+  if(!whole) return "—";
+  return (Math.round(part / whole * 1000) / 10).toLocaleString("ja-JP") + "%";
+}
+function funnelHtml(list){
+  var ig = platformStats(list, "Instagram");
+  var tt = platformStats(list, "TikTok");
+  var views = ig.totalViews + tt.totalViews;
+  var likes = ig.totalLikes + tt.totalLikes;
+  var fol = FOLLOWERS.Instagram + FOLLOWERS.TikTok;
+  var s = '<div class="chart-panel"><h3>ファネル</h3><div class="funnel">';
+  s += '<div class="f-stage s1"><div class="f-main"><span class="f-name">しる</span>' +
+    '<span class="f-num">' + views.toLocaleString("ja-JP") + "<small>回</small></span></div>" +
+    '<div class="f-sub">再生数 合計（Instagram ' + ig.totalViews.toLocaleString("ja-JP") + "回 ＋ TikTok " + tt.totalViews.toLocaleString("ja-JP") + "回）</div></div>";
+  s += '<div class="f-stage s2"><div class="f-main"><span class="f-name">きになる</span>' +
+    '<span class="f-num">' + likes.toLocaleString("ja-JP") + "<small>件</small></span></div>" +
+    '<div class="f-sub">いいね数 合計（Instagram ' + ig.totalLikes.toLocaleString("ja-JP") + "件 ＋ TikTok " + tt.totalLikes.toLocaleString("ja-JP") + '件）<br><span class="f-pct">「しる」の ' + funnelPct(likes, views) + "</span></div></div>";
+  s += '<div class="f-stage s3"><div class="f-main"><span class="f-name">好きになる</span>' +
+    '<span class="f-num">' + fol.toLocaleString("ja-JP") + "<small>人</small></span></div>" +
+    '<div class="f-sub">フォロワー数（Instagram ' + FOLLOWERS.Instagram.toLocaleString("ja-JP") + "人 ＋ TikTok " + FOLLOWERS.TikTok.toLocaleString("ja-JP") + '人）<br><span class="f-pct">「きになる」の ' + funnelPct(fol, likes) + "</span></div></div>";
+  s += '<div class="f-stage s4"><div class="f-main"><span class="f-name">選ぶ</span></div>' +
+    '<div class="f-sub">ゴール（受験者数はSNSでは測れません）</div></div>';
+  s += "</div>" +
+    '<p class="f-note">※「好きになる」の本来の指標は保存数ですが、保存数はアカウント管理画面でしか見られないため、フォロワー数で代替しています。</p>' +
+    "</div>";
+  return s;
+}
+
+/* ----- 月次投稿リスト（月次表示のみ） ----- */
+function catColor(name){
+  for(var i = 0; i < CATEGORIES.length; i++){
+    if(CATEGORIES[i].name === name) return CATEGORIES[i].color;
+  }
+  return "#71809a";
+}
+function catCellHtml(p){
+  var cat = categoryOf(p);
+  if(!cat) return '<span class="dash">—</span>';
+  return '<span class="cat-cell"><span class="sw" style="background:' + catColor(cat) + '"></span>' + esc(cat) + "</span>";
+}
+function monthlyListHtml(list, key){
+  var sorted = list.slice().sort(function(a, b){
+    if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if(a.platform !== b.platform) return a.platform < b.platform ? -1 : 1;
+    return b.no - a.no;
+  });
+  var rows = "", cards = "";
+  sorted.forEach(function(p){
+    var t = cleanTitle(p.title);
+    var titleHtml = t ? esc(t) : "（タイトルなし）";
+    var titleCls = t ? "t" : "t none";
+    rows += "<tr>" +
+      '<td class="no-cell">' + p.no + "</td>" +
+      '<td class="tile-cell">' + tileHtml(p) + "</td>" +
+      '<td class="date">' + fmtDate(p.date) + "</td>" +
+      '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
+      "<td>" + catCellHtml(p) + "</td>" +
+      '<td class="num">' + numCell(p.views) + "</td>" +
+      '<td class="num">' + numCell(p.likes) + "</td>" +
+      '<td><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></td>" +
+      "</tr>";
+    cards += '<article class="card">' +
+      '<div class="card-head">' + tileHtml(p) +
+      '<div class="main">' +
+      '<div class="badges"><span class="badge no">No.' + p.no + "</span>" + badges(p) +
+      (categoryOf(p) ? '<span class="badge type">' + esc(categoryOf(p)) + "</span>" : "") +
+      '<span class="date">' + fmtDate(p.date) + "</span></div>" +
+      '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
+      "</div></div>" +
+      '<div class="metrics two">' +
+        '<div class="metric"><div class="v">' + numCell(p.views) + '</div><div class="k">再生数</div></div>' +
+        '<div class="metric"><div class="v">' + numCell(p.likes) + '</div><div class="k">いいね</div></div>' +
+      "</div>" +
+      '<div class="foot"><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>" +
+      "</article>";
+  });
+  return '<div class="dash-list"><h3>' + monthLabel(key) + "の投稿リスト（" + sorted.length + '本）</h3>' +
+    '<div class="table-card"><table><thead><tr>' +
+    '<th scope="col">No.</th><th scope="col">区分</th><th scope="col">投稿日</th><th scope="col">タイトル</th>' +
+    '<th scope="col">カテゴリ</th><th class="num" scope="col">再生数</th><th class="num" scope="col">いいね</th>' +
+    '<th scope="col"><span class="sr-only">リンク</span></th>' +
+    "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
+    '<div class="cards">' + cards + "</div></div>";
+}
+
+function renderDashboard(){
+  var all = eligiblePosts();
+  var monthSet = {};
+  all.forEach(function(p){ var k = monthKeyOf(p.date); if(k) monthSet[k] = true; });
+  var monthsDesc = Object.keys(monthSet).sort().reverse();
+  if(dashPeriod !== "all" && !monthSet[dashPeriod]) dashPeriod = "all";
+  var menu = '<button class="period-btn" type="button" role="tab" data-period="all" aria-selected="' + (dashPeriod === "all") + '">全体</button>';
+  monthsDesc.forEach(function(k){
+    menu += '<button class="period-btn" type="button" role="tab" data-period="' + k + '" aria-selected="' + (dashPeriod === k) + '">' + monthLabel(k) + "</button>";
+  });
+  var menuEl = document.getElementById("periodMenu");
+  menuEl.innerHTML = menu;
+  menuEl.querySelectorAll(".period-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      dashPeriod = btn.getAttribute("data-period");
+      renderDashboard();
+    });
+  });
+  var list = dashPeriod === "all" ? all : all.filter(function(p){ return monthKeyOf(p.date) === dashPeriod; });
+  var body = document.getElementById("dashBody");
+  if(!list.length){
+    body.innerHTML = '<div class="dash-empty">この期間の対象投稿がありません。</div>';
+    return;
+  }
+  var prevIg, prevTt;
+  var repDates = workRepDates(all);
+  var worksCount, worksPrev;
+  if(dashPeriod === "all"){
+    worksCount = Object.keys(repDates).length;
+    worksPrev = undefined;
+  } else {
+    var countWorksIn = function(k){
+      var n = 0;
+      Object.keys(repDates).forEach(function(w){ if(monthKeyOf(repDates[w]) === k) n++; });
+      return n;
+    };
+    worksCount = countWorksIn(dashPeriod);
+    var pk = prevMonthKey(dashPeriod);
+    var prevList = all.filter(function(p){ return monthKeyOf(p.date) === pk; });
+    prevIg = prevList.length ? platformStats(prevList, "Instagram") : null;
+    prevTt = prevList.length ? platformStats(prevList, "TikTok") : null;
+    worksPrev = prevList.length ? countWorksIn(pk) : null;
+  }
+  var html = worksPanelHtml(worksCount, worksPrev) + '<div class="dash-grid">' +
+    dashPanelHtml("Instagram", "ig", platformStats(list, "Instagram"), prevIg) +
+    dashPanelHtml("TikTok", "tt", platformStats(list, "TikTok"), prevTt) +
+    "</div>";
+  if(dashPeriod === "all") html += funnelHtml(all) + monthlyChartHtml(all) + monthlyCountChartHtml(all) + categoryPieHtml(all);
+  else html += categoryHbarHtml(list) + monthlyListHtml(list, dashPeriod);
+  body.innerHTML = html;
+}
+
+/* ----- モバイル用ドロワー ----- */
+var menuBtn = document.getElementById("menuBtn");
+var drawerBackdrop = document.getElementById("drawerBackdrop");
+var sidebarEl = document.getElementById("sidebar");
+function syncDrawerA11y(){
+  var mobile = window.innerWidth <= 820;
+  var open = document.body.classList.contains("drawer-open");
+  if(mobile && !open){
+    sidebarEl.setAttribute("inert", "");
+    sidebarEl.setAttribute("aria-hidden", "true");
+  } else {
+    sidebarEl.removeAttribute("inert");
+    sidebarEl.removeAttribute("aria-hidden");
+  }
+}
+function setDrawer(open){
+  document.body.classList.toggle("drawer-open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+  syncDrawerA11y();
+}
+function closeDrawer(){ setDrawer(false); }
+menuBtn.addEventListener("click", function(){
+  setDrawer(!document.body.classList.contains("drawer-open"));
+});
+drawerBackdrop.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeDrawer();
+});
+window.addEventListener("resize", function(){
+  if(window.innerWidth > 820) closeDrawer();
+  syncDrawerA11y();
+});
+syncDrawerA11y();
+
+/* ----- 画面切替 ----- */
+document.querySelectorAll(".side-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var v = btn.getAttribute("data-view");
+    document.querySelectorAll(".side-btn").forEach(function(b){
+      b.setAttribute("aria-selected", b === btn ? "true" : "false");
+    });
+    document.getElementById("viewPosts").hidden = v !== "posts";
+    document.getElementById("viewDashboard").hidden = v !== "dashboard";
+    if(v === "dashboard") renderDashboard();
+    closeDrawer();
+    window.scrollTo(0, 0);
+  });
+});
+
+render();
+</script>
+</body>
+</html>
