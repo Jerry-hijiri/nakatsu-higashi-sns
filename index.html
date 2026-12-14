@@ -543,9 +543,10 @@
   .card .cat-row .cat-row-label{font-size:13.5px; font-weight:700; color:var(--ink-2);}
   .card .cat-row .cat-na{color:var(--muted); font-size:13.5px;}
 
-  /* ---------- monthly post list (dashboard) ---------- */
+  /* ---------- monthly works list (dashboard) ---------- */
   .dash-list{margin-top:16px;}
-  .dash-list h3{margin:0 0 10px; font-size:16px; font-weight:900;}
+  .dash-list h3{margin:0 0 4px; font-size:16px; font-weight:900;}
+  .dash-list-note{margin:0 0 10px; font-size:13px; color:var(--ink-2); line-height:1.65;}
   .dash-list .table-card{max-height:none;}
   .cat-cell{display:inline-flex; align-items:center; gap:7px; white-space:nowrap; font-weight:700;}
   .cat-cell .sw{width:11px; height:11px; border-radius:3px; flex:none;}
@@ -2739,11 +2740,14 @@ function dashPanelHtml(name, dotCls, st, prev){
 }
 /* ----- 制作数（作品単位） ----- */
 /* 制作数は buildWorks()（作品別表示と同じ自動生成）から数える。月は代表日で判定する。 */
-function worksPanelHtml(count, prev){
+function worksPanelHtml(count, prev, bothCount){
+  var both = bothCount || 0;
   return '<div class="chart-panel works-panel"><h3>制作数</h3>' +
     '<div class="works-count"><span class="wc-num">' + count.toLocaleString("ja-JP") + "<small>作品</small></span>" +
     deltaHtml(count, prev, "作品", 0) + "</div>" +
-    '<p class="wc-note">同じ動画は両プラットフォームに出ていても1作品、片方だけでも1作品として数えています。作品の月は、早い方の投稿日（代表日）で判定します。</p></div>';
+    '<p class="wc-note">内訳：両プラットフォームに出ている作品 ' + both.toLocaleString("ja-JP") +
+    "作品＋片方のみの作品 " + (count - both).toLocaleString("ja-JP") +
+    "作品。同じ動画は両プラットフォームに出ていても1作品、片方だけでも1作品として数えています。作品の月は、早い方の投稿日（代表日）で判定します。月次表示の作品リストも同じ作品単位です。</p></div>";
 }
 function monthlyChartHtml(all){
   var months = {};
@@ -3270,64 +3274,85 @@ function top3Html(list){
     "</div>";
 }
 
-/* ----- 月次投稿リスト（月次表示のみ） ----- */
+/* ----- 月次作品リスト（月次表示のみ） ----- */
+/* 制作数と同じ作品単位（buildWorks の代表日がその月の作品）で表示する。
+   両プラットフォームに出ている作品は1行／1カードにまとめ、
+   Instagram・TikTokそれぞれの投稿日と数値を並べる。 */
 function catColor(name){
   for(var i = 0; i < CATEGORIES.length; i++){
     if(CATEGORIES[i].name === name) return CATEGORIES[i].color;
   }
   return "#71809a";
 }
-function catCellHtml(p){
-  var cat = categoryOf(p);
+function workCatCellHtml(w){
+  var cat = workCategoryOf(w);
   if(!cat) return '<span class="dash">—</span>';
   return '<span class="cat-cell"><span class="sw" style="background:' + catColor(cat) + '"></span>' + esc(cat) + "</span>";
 }
-function monthlyListHtml(list, key){
-  var sorted = list.slice().sort(function(a, b){
-    if(a.date !== b.date) return a.date < b.date ? 1 : -1;
-    if(a.platform !== b.platform) return a.platform < b.platform ? -1 : 1;
-    return b.no - a.no;
+function dashPfCellHtml(p){
+  if(!p) return '<span class="pf-none">—</span>';
+  return '<div class="pf-date">' + fmtDate(p.date) + "</div>" +
+    '<div class="pf-num">再生数 <b>' + (fmt(p.views) || "—") + "</b></div>" +
+    '<div class="pf-num">いいね <b>' + (fmt(p.likes) || "—") + "</b></div>" +
+    '<div class="pf-num">保存数 <b>' + (fmt(p.saves) || "—") + "</b></div>" +
+    '<div class="pf-num">シェア数 <b>' + (fmt(p.shares) || "—") + "</b></div>" +
+    '<a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a>";
+}
+function dashWorkPfRowHtml(name, cls, p){
+  if(!p){
+    return '<div class="work-pf"><span class="pf-name ' + cls + '">' + name + '</span><span class="pf-info">—</span></div>';
+  }
+  return '<div class="work-pf"><span class="pf-name ' + cls + '">' + name + "</span>" +
+    '<span class="pf-info">' + fmtDate(p.date) + " ・ 再生 <b>" + (fmt(p.views) || "—") + "</b> ・ いいね <b>" + (fmt(p.likes) || "—") + "</b>" +
+    " ・ 保存 <b>" + (fmt(p.saves) || "—") + "</b> ・ シェア <b>" + (fmt(p.shares) || "—") + "</b></span>" +
+    '<a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>";
+}
+function monthlyWorksListHtml(works, key){
+  var sorted = works.slice().sort(function(a, b){
+    if(a.repDate !== b.repDate) return a.repDate < b.repDate ? 1 : -1;
+    return compareWorkTie(a, b);
   });
+  var bothCount = sorted.filter(function(w){ return w.ig && w.tt; }).length;
+  var head = '<div class="dash-list"><h3>' + monthLabel(key) + "の作品リスト（" + sorted.length + "作品）</h3>" +
+    '<p class="dash-list-note">制作数と同じ作品単位です。' +
+    (bothCount
+      ? "うち" + bothCount + "作品はInstagramとTikTokの両方に出ているため、投稿2本を1件にまとめ、両方の数値を表示しています。"
+      : "両プラットフォームに出ている作品はありません。") +
+    "</p>";
+  if(!sorted.length){
+    return head + '<div class="dash-empty">この月に制作した作品はありません。</div></div>';
+  }
   var rows = "", cards = "";
-  sorted.forEach(function(p){
-    var t = cleanTitle(p.title);
+  sorted.forEach(function(w){
+    var t = cleanTitle(w.rep.title);
     var titleHtml = t ? esc(t) : "（タイトルなし）";
     var titleCls = t ? "t" : "t none";
+    var pfBadges = (w.ig ? '<span class="badge ig">Instagram</span>' : "") +
+      (w.tt ? '<span class="badge tt">TikTok</span>' : "");
     rows += "<tr>" +
-      '<td class="no-cell">' + p.no + "</td>" +
-      '<td class="thumb-cell">' + thumbHtml(p) + "</td>" +
-      '<td class="date">' + fmtDate(p.date) + "</td>" +
-      '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
-      "<td>" + catCellHtml(p) + "</td>" +
-      '<td class="num">' + numCell(p.views) + "</td>" +
-      '<td class="num">' + numCell(p.likes) + "</td>" +
-      '<td class="num">' + numCell(p.saves) + "</td>" +
-      '<td class="num">' + numCell(p.shares) + "</td>" +
-      '<td><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></td>" +
+      '<td class="thumb-cell">' + thumbHtml(w.rep) + "</td>" +
+      '<td class="rep-date">' + fmtDate(w.repDate) + "</td>" +
+      '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + pfBadges + "</span></td>" +
+      "<td>" + workCatCellHtml(w) + "</td>" +
+      '<td class="pf-cell">' + dashPfCellHtml(w.ig) + "</td>" +
+      '<td class="pf-cell">' + dashPfCellHtml(w.tt) + "</td>" +
       "</tr>";
     cards += '<article class="card">' +
-      '<div class="card-head">' + thumbHtml(p) +
+      '<div class="card-head">' + thumbHtml(w.rep) +
       '<div class="main">' +
-      '<div class="badges"><span class="badge no">No.' + p.no + "</span>" + badges(p) +
-      (categoryOf(p) ? '<span class="badge type">' + esc(categoryOf(p)) + "</span>" : "") +
-      '<span class="date">' + fmtDate(p.date) + "</span></div>" +
+      '<div class="badges">' + pfBadges +
+      (workCategoryOf(w) ? '<span class="badge type">' + esc(workCategoryOf(w)) + "</span>" : "") +
+      '<span class="date">' + fmtDate(w.repDate) + "</span></div>" +
       '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
       "</div></div>" +
-      '<div class="metrics">' +
-        '<div class="metric"><div class="v">' + numCell(p.views) + '</div><div class="k">再生数</div></div>' +
-        '<div class="metric"><div class="v">' + numCell(p.likes) + '</div><div class="k">いいね</div></div>' +
-        '<div class="metric"><div class="v">' + numCell(p.saves) + '</div><div class="k">保存数</div></div>' +
-        '<div class="metric"><div class="v">' + numCell(p.shares) + '</div><div class="k">シェア数</div></div>' +
-      "</div>" +
-      '<div class="foot"><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>" +
+      dashWorkPfRowHtml("Instagram", "ig", w.ig) +
+      dashWorkPfRowHtml("TikTok", "tt", w.tt) +
       "</article>";
   });
-  return '<div class="dash-list"><h3>' + monthLabel(key) + "の投稿リスト（" + sorted.length + '本）</h3>' +
+  return head +
     '<div class="table-card"><table><thead><tr>' +
-    '<th scope="col">No.</th><th scope="col">サムネイル</th><th scope="col">投稿日</th><th scope="col">タイトル</th>' +
-    '<th scope="col">カテゴリ</th><th class="num" scope="col">再生数</th><th class="num" scope="col">いいね</th>' +
-    '<th class="num" scope="col">保存数</th><th class="num" scope="col">シェア数</th>' +
-    '<th scope="col"><span class="sr-only">リンク</span></th>' +
+    '<th scope="col">サムネイル</th><th scope="col">代表日</th><th scope="col">タイトル</th>' +
+    '<th scope="col">カテゴリ</th><th scope="col">Instagram</th><th scope="col">TikTok</th>' +
     "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
     '<div class="cards">' + cards + "</div></div>";
 }
@@ -3387,27 +3412,32 @@ function renderDashboard(){
   }
   var prevIg, prevTt;
   var allWorks = buildWorks();
-  var worksCount, worksPrev;
+  /* 制作数と月次作品リストは、同じ periodWorks（代表日がその月の作品）から出す。
+     件数は必ず一致する。 */
+  var periodWorks = dashPeriod === "all"
+    ? allWorks
+    : allWorks.filter(function(w){ return monthKeyOf(w.repDate) === dashPeriod; });
+  var worksCount = periodWorks.length;
+  var worksBoth = periodWorks.filter(function(w){ return w.ig && w.tt; }).length;
+  var worksPrev;
   if(dashPeriod === "all"){
-    worksCount = allWorks.length;
     worksPrev = undefined;
   } else {
     var countWorksIn = function(k){
       return allWorks.filter(function(w){ return monthKeyOf(w.repDate) === k; }).length;
     };
-    worksCount = countWorksIn(dashPeriod);
     var pk = prevMonthKey(dashPeriod);
     var prevList = all.filter(function(p){ return monthKeyOf(p.date) === pk; });
     prevIg = prevList.length ? platformStats(prevList, "Instagram") : null;
     prevTt = prevList.length ? platformStats(prevList, "TikTok") : null;
     worksPrev = prevList.length ? countWorksIn(pk) : null;
   }
-  var html = worksPanelHtml(worksCount, worksPrev) + '<div class="dash-grid">' +
+  var html = worksPanelHtml(worksCount, worksPrev, worksBoth) + '<div class="dash-grid">' +
     dashPanelHtml("Instagram", "ig", platformStats(list, "Instagram"), prevIg) +
     dashPanelHtml("TikTok", "tt", platformStats(list, "TikTok"), prevTt) +
     "</div>";
   if(dashPeriod === "all") html += top3Html(all) + funnelHtml(all) + followerChartHtml() + audienceHtml() + monthlyChartHtml(all) + monthlyCountChartHtml(all) + '<div class="chart-row">' + weekdayChartHtml(all) + timeChartHtml(all) + "</div>" + categoryPieHtml(all);
-  else html += categoryHbarHtml(list) + monthlyListHtml(list, dashPeriod) + analysisHtml(dashPeriod);
+  else html += categoryHbarHtml(list) + monthlyWorksListHtml(periodWorks, dashPeriod) + analysisHtml(dashPeriod);
   body.innerHTML = html;
 }
 
