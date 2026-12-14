@@ -93,6 +93,27 @@
   @media (prefers-color-scheme: dark){
     .side-btn[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#08231f;}
   }
+  nav.side-nav[hidden]{display:none;}
+  header.top[hidden]{display:none;}
+
+  /* ---------- account switcher ---------- */
+  .acct-switch{display:flex; flex-direction:column; gap:6px;}
+  .acct-btn{
+    appearance:none; text-align:left; cursor:pointer; width:100%;
+    border:1.5px solid var(--line-strong); background:var(--surface-2); color:var(--ink);
+    border-radius:9px; padding:9px 12px; font-weight:700; font-size:14.5px; line-height:1.35;
+  }
+  .acct-btn .handle{
+    display:block; font-family:"Archivo","Noto Sans JP",sans-serif; font-size:12px;
+    font-weight:600; color:var(--muted); letter-spacing:.02em;
+  }
+  .acct-btn:hover{border-color:var(--muted);}
+  .acct-btn[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:var(--navy-ink);}
+  .acct-btn[aria-selected="true"] .handle{color:inherit; opacity:.75;}
+  @media (prefers-color-scheme: dark){
+    .acct-btn[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#08231f;}
+  }
+  .acct-note{font-size:11.5px; color:var(--muted); padding:8px 8px 12px; margin:0; line-height:1.55;}
   .main{flex:1; min-width:0;}
 
   /* ---------- hamburger + drawer backdrop (mobile only) ---------- */
@@ -252,19 +273,16 @@
     font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:16px;
     color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums; width:52px;
   }
-  td.tile-cell{width:78px;}
-  .text-tile{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-    width:62px; min-height:68px; border-radius:6px; padding:6px 2px; text-align:center;
-    border:1.5px solid var(--line-strong); background:var(--surface-2); color:var(--ink-2);
+  td.thumb-cell{width:70px;}
+  .thumb{
+    display:block; width:52px; height:68px; object-fit:cover; border-radius:6px;
+    border:1px solid var(--line); background:var(--surface-2);
   }
-  .text-tile .tt-pf{font-size:10.5px; font-weight:700; line-height:1.35; letter-spacing:.02em;}
-  .text-tile .tt-no{
-    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:14px;
-    color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums;
+  .thumb-none{
+    display:flex; align-items:center; justify-content:center; width:52px; height:68px;
+    border-radius:6px; border:1px dashed var(--line-strong); background:var(--surface-2);
+    color:var(--muted); font-size:11px; line-height:1.3; text-align:center;
   }
-  .text-tile.ig{border-color:var(--ig); background:var(--ig-bg); color:var(--ig);}
-  .text-tile.ig .tt-no{color:var(--ig);}
   thead th.num, tbody td.num{text-align:right;}
   th.sortable{cursor:pointer; user-select:none;}
   th.sortable:hover{color:var(--ink);}
@@ -311,12 +329,13 @@
   tbody tr.excluded td{color:var(--muted);}
   tbody tr.excluded td.num, tbody tr.excluded td.date, tbody tr.excluded td.no-cell{color:var(--muted);}
   tbody tr.excluded .title-cell .t{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px;}
-  tbody tr.excluded .text-tile{opacity:.45;}
+  tbody tr.excluded .thumb{filter:grayscale(1); opacity:.45;}
+  tbody tr.excluded .thumb-none{opacity:.5;}
   tbody tr.excluded .badge{opacity:.55;}
   tbody tr.excluded .open-link{opacity:.6;}
   .card.excluded{background:var(--surface-2);}
   .card.excluded h2{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1px;}
-  .card.excluded .text-tile{opacity:.45;}
+  .card.excluded .thumb{filter:grayscale(1); opacity:.45;}
   .card.excluded .metrics, .card.excluded .badges .badge, .card.excluded .date{opacity:.55;}
   .card .exclude-row{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -350,7 +369,7 @@
   .metric .v .dash{color:var(--muted); font-weight:400;}
   .metric .k{font-size:11.5px; color:var(--muted); margin-top:2px;}
   .card-head{display:flex; gap:13px; align-items:flex-start;}
-  .card-head .text-tile{width:58px; min-height:76px; flex:none;}
+  .card-head .thumb, .card-head .thumb-none{width:58px; height:76px; flex:none;}
   .card-head .main{flex:1; min-width:0;}
   .card .foot{margin-top:10px; text-align:right;}
   .card .open-link{padding:10px 8px; margin:-4px -8px -6px 0;}
@@ -411,7 +430,7 @@
     margin-top:16px; padding-top:14px; border-top:1px dashed var(--line-strong);
     display:flex; gap:12px; align-items:flex-start;
   }
-  .top-post .text-tile{width:54px; min-height:60px; flex:none;}
+  .top-post .thumb, .top-post .thumb-none{width:46px; height:60px; flex:none;}
   .top-post .tp-k{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em;}
   .top-post .tp-t{font-weight:700; line-height:1.5; margin-top:2px; overflow-wrap:anywhere;}
   .top-post .tp-v{
@@ -459,8 +478,8 @@
     background:linear-gradient(160deg, #f6c48c 0%, #d98e4a 55%, #b06a28 100%);
     border:2px solid #ffe3c2;
   }
-  .top3-item .text-tile{width:50px; min-height:65px; flex:none;}
-  .top3-item.first .text-tile{width:58px; min-height:76px;}
+  .top3-item .thumb, .top3-item .thumb-none{width:50px; height:65px; flex:none;}
+  .top3-item.first .thumb, .top3-item.first .thumb-none{width:58px; height:76px;}
   .top3-info{flex:1; min-width:0;}
   .top3-title{font-weight:700; line-height:1.5; overflow-wrap:anywhere;}
   .top3-item.first .top3-title{font-size:16px;}
@@ -738,6 +757,262 @@
     .lv-spinner i{animation-duration:2.4s;}
   }
 
+  /* ---------- 蝋燭人狼 ---------- */
+  .badge.pub{background:#dff2e9; color:#0a6248;}
+  .badge.sched{background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line-strong);}
+  .badge.thr{background:#e8ecf7; color:#2c3f8f;}
+  .badge.pr{background:#f7e8c9; color:#7a5410;}
+  @media (prefers-color-scheme: dark){
+    .badge.pub{background:#123128; color:#5fd7ae;}
+    .badge.thr{background:#232c4a; color:#a9bcf5;}
+    .badge.pr{background:#3a2f10; color:#ecc95c;}
+  }
+  .prog{height:12px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden;}
+  .prog i{display:block; height:100%; background:var(--accent);}
+  .prog-line{display:flex; align-items:center; gap:12px; margin-top:4px;}
+  .prog-line .prog{flex:1;}
+  .prog-line .prog-num{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .kv-list{margin:0; padding:0; list-style:none;}
+  .kv-list li{
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+    padding:9px 0; border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .kv-list li:last-child{border-bottom:none; padding-bottom:2px;}
+  .kv-list .k{color:var(--ink-2);}
+  .kv-list .v{font-weight:700; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap;}
+  .kv-list .v .delta{font-size:12px; margin-left:6px;}
+  .kv-list .v .delta.up{color:var(--up);}
+  .kv-list .v .delta.down{color:var(--down);}
+  .kv-list .v .delta.flat{color:var(--muted);}
+  .mini-note{font-size:12.5px; color:var(--muted); margin:10px 0 0; line-height:1.65;}
+  .comp-table td .handle{font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:700; overflow-wrap:anywhere;}
+  .comp-table td .sub{display:block; font-size:12px; color:var(--muted); margin-top:1px;}
+
+  /* ---------- audience (overall dashboard only) ---------- */
+  .aud-section{margin-top:22px;}
+  .aud-head h3{margin:0; font-size:19px; font-weight:900;}
+  .aud-head p{margin:4px 0 0; font-size:13px; color:var(--ink-2); line-height:1.65;}
+  .aud-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; align-items:start;}
+  .aud-grid .dash-panel, .aud-grid .chart-panel{margin-top:0;}
+  .aud-wide{grid-column:1 / -1;}
+  @media (max-width:820px){ .aud-grid{grid-template-columns:1fr;} .aud-wide{grid-column:auto;} }
+  .aud-followers{display:flex; align-items:baseline; gap:10px 14px; flex-wrap:wrap;}
+  .aud-followers .big{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:40px; line-height:1.1;
+    font-variant-numeric:tabular-nums;
+  }
+  .aud-followers .big small{font-size:16px; font-weight:700; margin-left:3px;}
+  .aud-up{
+    font-size:13.5px; font-weight:700; color:var(--up);
+    background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:2px 11px;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .aud-note{font-size:12.5px; color:var(--muted); margin:10px 0 0; line-height:1.7;}
+  .aud-missing{
+    margin-top:12px; padding:11px 13px; font-size:13px; line-height:1.7; color:var(--ink-2);
+    background:var(--surface-2); border:1px dashed var(--line-strong); border-radius:8px;
+  }
+  .aud-missing b{color:var(--ink);}
+  .aud-bar-row{display:grid; grid-template-columns:76px 1fr 58px; gap:12px; align-items:center; margin-top:12px;}
+  .aud-bar-label{font-weight:700; font-size:14px; white-space:nowrap;}
+  .aud-bar-track{background:var(--surface-2); border:1px solid var(--line); border-radius:6px; height:24px; overflow:hidden;}
+  .aud-bar-fill{height:100%; min-width:4px;}
+  .aud-bar-val{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; font-size:15.5px;
+    font-variant-numeric:tabular-nums; text-align:right;
+  }
+  .aud-times{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:640px){ .aud-times{grid-template-columns:1fr;} }
+  .aud-times h4{margin:0 0 10px; font-size:14.5px; font-weight:900;}
+  .aud-time-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .aud-time-list li{
+    display:flex; align-items:center; gap:10px;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:9px 13px;
+    font-variant-numeric:tabular-nums;
+  }
+  .aud-time-list li.best{border-color:var(--accent); background:var(--surface);}
+  .aud-day{
+    flex:none; min-width:44px; text-align:center; font-weight:900; font-size:13.5px;
+    background:var(--navy); color:var(--navy-ink); border-radius:6px; padding:2px 8px; line-height:1.6;
+  }
+  .aud-time-list li.best .aud-day{background:var(--accent); color:#ffffff;}
+  @media (prefers-color-scheme: dark){
+    .aud-time-list li.best .aud-day{color:#08231f;}
+  }
+  .aud-time{font-weight:700; font-size:15px;}
+  .aud-time-list .sub{margin-left:auto; font-size:12px; color:var(--muted); white-space:nowrap;}
+
+  /* ---------- report ---------- */
+  .rep-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px;}
+  .rep-dl-btn{
+    appearance:none; display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    background:var(--navy); border:1.5px solid var(--navy); color:var(--navy-ink);
+    border-radius:9px; padding:10px 18px; font-weight:700; font-size:15px;
+  }
+  .rep-dl-btn svg{width:18px; height:18px; stroke:currentColor; flex:none;}
+  .rep-dl-btn:hover{opacity:.88;}
+  @media (prefers-color-scheme: dark){
+    .rep-dl-btn{background:var(--accent); border-color:var(--accent); color:#08231f;}
+  }
+  .rep-dl-note{font-size:12.5px; color:var(--muted);}
+  .rep-dl-btn[disabled]{opacity:.65; cursor:wait;}
+  .rep-dl-btn.is-done{background:var(--accent); border-color:var(--accent); color:#ffffff;}
+  @media (prefers-color-scheme: dark){
+    .rep-dl-btn.is-done{color:#08231f;}
+  }
+  .rep-dl-btn .dl-spin{
+    width:17px; height:17px; flex:none; border-radius:50%;
+    border:2.5px solid rgba(255,255,255,.4); border-top-color:currentColor;
+    animation:lvspin .8s linear infinite;
+  }
+  .rep-dl-status{
+    display:flex; align-items:flex-start; gap:9px;
+    margin:12px 0 0; padding:12px 14px; font-size:14px; line-height:1.65; font-weight:700;
+    background:var(--surface); border:1.5px solid var(--accent); border-radius:10px; color:var(--ink);
+  }
+  .rep-dl-status[hidden]{display:none;}
+  .rep-dl-status .ok{
+    flex:none; width:22px; height:22px; border-radius:50%; margin-top:1px;
+    background:var(--accent); color:#ffffff;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .rep-dl-status .ok svg{width:13px; height:13px; stroke:currentColor;}
+  .rep-dl-status > span:last-child{min-width:0; overflow-wrap:anywhere;}
+  .rep-dl-status.is-error{border-color:var(--down);}
+  .rep-dl-status small{display:block; font-weight:500; font-size:12.5px; color:var(--ink-2); margin-top:2px; overflow-wrap:anywhere;}
+  .lv-dl-status{font-size:13px; font-weight:700; color:var(--accent); margin-left:10px;}
+  .lv-dl-status:empty{display:none;}
+
+  /* ---------- PDF書き出し用クローン（画面外で組み立てる） ---------- */
+  .pdf-export{
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#f4f6f9;
+    --ink:#16222f; --ink-2:#43536a; --muted:#5d6d84;
+    --line:#d7dee8; --line-strong:#b9c5d6;
+    --navy:#173a5e; --navy-ink:#ffffff; --accent:#0e7a6d;
+    --up:#0e7a6d; --down:#b23a2a;
+    --ig:#b02a6e; --ig-bg:#fbeef5; --tt:#111418; --tt-bg:#e9ecef;
+    --focus:#2f7fd1; --gold-bg:#fdf3d0; --gold-line:#ecc95c;
+    --shadow:none;
+    background:#ffffff; color:#16222f; padding:30px 32px 36px;
+    font-family:"Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size:14px; line-height:1.6;
+  }
+  .pdf-export .rep-month[hidden]{display:block;}
+  .pdf-export .rep-cards{display:none !important;}
+  .pdf-export .table-card{display:block !important; overflow:visible;}
+  .pdf-export table{font-size:12px;}
+  .pdf-export thead th{white-space:normal; padding:7px 9px;}
+  .pdf-export tbody td{padding:7px 9px;}
+  .pdf-export .rep-bigtable{font-size:9px;}
+  .pdf-export .rep-bigtable thead th{padding:4px 4px;}
+  .pdf-export .rep-bigtable tbody td{padding:4px 4px;}
+  .pdf-export .rep-bigtable td.num{font-size:9px;}
+  #reportPrint{margin-top:20px;}
+  .rep-doc-head{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:20px 20px 16px;
+  }
+  .rep-doc-head h3{margin:0; font-size:21px; font-weight:900; line-height:1.4;}
+  .rep-doc-head .rep-sub{margin:6px 0 0; font-size:14px; color:var(--ink-2); font-weight:700;}
+  .rep-src{margin:14px 0 0; padding:12px 14px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px;}
+  .rep-src p{margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.75;}
+  .rep-src p + p{margin-top:6px;}
+  .rep-kpis{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:16px;}
+  @media (max-width:640px){ .rep-kpis{grid-template-columns:1fr 1fr;} }
+  .rep-kpi{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:16px 16px 13px;
+  }
+  .rep-kpi .v{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800;
+    font-size:clamp(24px,4.6vw,32px); line-height:1.1; font-variant-numeric:tabular-nums;
+  }
+  .rep-kpi .k{font-size:12.5px; color:var(--ink-2); margin-top:4px; line-height:1.5;}
+  .rep-sec{margin-top:28px;}
+  .rep-sec > h3{
+    margin:0 0 12px; font-size:18px; font-weight:900; line-height:1.45;
+    padding-bottom:8px; border-bottom:2px solid var(--line-strong);
+  }
+  .rep-sec > h4{margin:18px 0 10px; font-size:15.5px; font-weight:900;}
+  #viewReports .table-card{margin-top:4px;}
+  #viewReports td.k{font-weight:700; white-space:nowrap;}
+  #viewReports td.num.long{
+    white-space:normal; text-align:left; overflow-wrap:anywhere;
+    font-family:"Noto Sans JP",sans-serif; font-weight:500; font-size:14px; min-width:150px;
+  }
+  #viewReports td.note, #viewReports td.memo{color:var(--ink-2); font-size:13.5px; line-height:1.65; min-width:180px;}
+  .rep-note{font-size:13px; color:var(--ink-2); line-height:1.75; margin:10px 0 0;}
+  .rep-list{margin:10px 0 0; padding-left:20px; font-size:14px; line-height:1.8;}
+  .rep-list li{margin:2px 0;}
+  .rep-grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start;}
+  @media (max-width:820px){ .rep-grid2{grid-template-columns:1fr;} }
+  .rep-panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); padding:18px;
+  }
+  .rep-panel h4{margin:0 0 12px; font-size:15.5px; font-weight:900;}
+  .rep-panel .table-card{border:none; box-shadow:none; border-radius:0;}
+  td.tf-true{font-weight:700; color:var(--accent);}
+  td.tf-false{color:var(--muted);}
+  .rep-card{font-size:14px;}
+  .rep-card h3{font-size:15px; font-weight:700; margin:0 0 10px; line-height:1.55; overflow-wrap:anywhere;}
+  .rep-card h3 .no{
+    font-family:"Archivo","Noto Sans JP",sans-serif; font-weight:800; color:var(--ink-2); margin-right:6px;
+  }
+  .rep-card dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:5px 14px;}
+  .rep-card dt{font-size:12.5px; font-weight:700; color:var(--muted); white-space:nowrap; padding-top:1px;}
+  .rep-card dd{margin:0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;}
+  @media (max-width:760px){
+    #viewReports .table-card{display:block;}
+    #viewReports .table-card.rep-big-wrap{display:none;}
+    #viewReports td.k{white-space:normal;}
+    #viewReports td.note, #viewReports td.memo{min-width:0;}
+    #viewReports thead th, #viewReports tbody td{padding:10px 10px;}
+  }
+
+  /* ---------- レポートの月タブ ---------- */
+  .rep-month[hidden]{display:none;}
+
+  /* ---------- 印刷（レポート部分のみ） ---------- */
+  @page{margin:12mm;}
+  @media print{
+    :root{
+      --bg:#ffffff; --surface:#ffffff; --surface-2:#f4f6f9;
+      --ink:#16222f; --ink-2:#43536a; --muted:#5d6d84;
+      --line:#d7dee8; --line-strong:#b9c5d6;
+      --navy:#173a5e; --navy-ink:#ffffff; --accent:#0e7a6d;
+      --ig:#b02a6e; --ig-bg:#fbeef5; --focus:#2f7fd1;
+      --shadow:none;
+    }
+    body{background:#ffffff;}
+    .sidebar, .menu-btn, .drawer-backdrop, header.top, .rep-noprint{display:none !important;}
+    .wrap{display:block; max-width:none; margin:0; padding:0;}
+    .main > section{display:none !important;}
+    .main > section#viewReports{display:block !important;}
+    #reportPrint .rep-month[hidden]{display:none !important;}
+    #reportPrint{margin-top:0;}
+    #reportPrint *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    #viewReports .table-card, #viewReports .table-card.rep-big-wrap{
+      display:block !important; overflow:visible; border:none; box-shadow:none; border-radius:0;
+    }
+    .rep-cards{display:none !important;}
+    #reportPrint table{font-size:11.5px;}
+    #reportPrint thead{display:table-header-group;}
+    #reportPrint thead th{white-space:normal; padding:7px 9px;}
+    #reportPrint tbody td{padding:7px 9px;}
+    #reportPrint tr{break-inside:avoid;}
+    #reportPrint .rep-bigtable{font-size:8.6px;}
+    #reportPrint .rep-bigtable thead th{padding:4px 4px;}
+    #reportPrint .rep-bigtable tbody td{padding:4px 4px;}
+    #reportPrint .rep-bigtable td.num{font-size:8.6px;}
+    #reportPrint .rep-doc-head, #reportPrint .rep-kpi, #reportPrint .rep-panel{box-shadow:none;}
+    .rep-doc-head, .rep-panel, .rep-kpi{break-inside:avoid;}
+    .rep-sec > h3, .rep-sec > h4{break-after:avoid;}
+  }
+
   footer.note{margin-top:22px; font-size:13px; color:var(--muted); line-height:1.7;}
   footer.note p{margin:4px 0;}
 </style>
@@ -750,8 +1025,14 @@
 <div class="wrap">
 
   <aside class="sidebar" id="sidebar">
+    <div class="side-label">アカウント</div>
+    <div class="acct-switch" role="tablist" aria-label="アカウント切替">
+      <button class="acct-btn" type="button" role="tab" data-account="nakatsu" aria-selected="true">中津東高校<span class="handle">@nakatsu_higashi</span></button>
+      <button class="acct-btn" type="button" role="tab" data-account="rosoku" aria-selected="false">蝋燭人狼<span class="handle">@rosoku_jinro</span></button>
+    </div>
+    <p class="acct-note">蝋燭人狼の管理はこの内部用スペースのみです（生徒向け公開ページには出ません）。</p>
     <div class="side-label">メニュー</div>
-    <nav class="side-nav" aria-label="画面切替">
+    <nav class="side-nav" id="navNakatsu" aria-label="画面切替">
       <button class="side-btn" type="button" data-view="posts" aria-selected="true">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>
         投稿管理
@@ -764,22 +1045,53 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         授業
       </button>
+      <button class="side-btn" type="button" data-view="reports" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2-2 2 2 3-4"/></svg>
+        レポート
+      </button>
+    </nav>
+    <nav class="side-nav" id="navRosoku" aria-label="画面切替" hidden>
+      <button class="side-btn" type="button" data-view="rposts" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>
+        投稿管理
+      </button>
+      <button class="side-btn" type="button" data-view="rdash" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        ダッシュボード
+      </button>
     </nav>
   </aside>
 
   <div class="main">
 
-  <header class="top">
+  <header class="top" id="headerNakatsu">
     <div class="top-inner">
       <h1>中津東高校 SNS投稿リスト</h1>
       <p class="accounts">
         <span>Instagram <b class="handle">@nakatsu_higashi</b></span>
         <span>TikTok <b class="handle">@user803840144506</b></span>
-        <span>全 <b>73</b> 件</span>
+        <span>全 <b>75</b> 件</span>
       </p>
       <p class="followers" aria-label="フォロワー数">
         <span class="follower-chip">Instagram フォロワー <span class="f-num">176</span>人</span>
-        <span class="follower-chip">TikTok フォロワー <span class="f-num">286</span>人</span>
+        <span class="follower-chip">TikTok フォロワー <span class="f-num">343</span>人</span>
+        <span class="asof">TikTok 2026年12月14日時点／Instagram 2026年11月30日時点（12/14は未取得）</span>
+      </p>
+    </div>
+  </header>
+
+  <header class="top" id="headerRosoku" hidden>
+    <div class="top-inner">
+      <h1>蝋燭人狼 SNS運用</h1>
+      <p class="accounts">
+        <span>Instagram <b class="handle">@rosoku_jinro</b></span>
+        <span>Threads <b class="handle">@rosoku_jinro</b></span>
+        <span>毎日20:00に公開</span>
+        <span>公開キュー 全 <b>55</b> 件</span>
+      </p>
+      <p class="followers" aria-label="フォロワー数と公開状況">
+        <span class="follower-chip">Instagram フォロワー <span class="f-num">4</span>人</span>
+        <span class="follower-chip">公開済み <span class="f-num">16</span>件</span>
         <span class="asof">2026年11月30日時点</span>
       </p>
     </div>
@@ -788,9 +1100,9 @@
   <section id="viewPosts">
   <section class="summary" aria-label="投稿数の概要">
     <div class="stat"><div class="num">60<small>件</small></div><div class="lbl">Instagram の投稿<br>（リール46・カルーセル11・写真3）</div></div>
-    <div class="stat"><div class="num">13<small>件</small></div><div class="lbl">TikTok の投稿<br>（動画13）</div></div>
+    <div class="stat"><div class="num">15<small>件</small></div><div class="lbl">TikTok の投稿<br>（動画15）</div></div>
     <div class="stat"><div class="num">49,503<small>回</small></div><div class="lbl">Instagram リールの<br>再生数 合計</div></div>
-    <div class="stat"><div class="num">107,192<small>回</small></div><div class="lbl">TikTok の<br>再生数 合計</div></div>
+    <div class="stat"><div class="num">155,626<small>回</small></div><div class="lbl">TikTok の<br>再生数 合計</div></div>
     <div class="stat"><div class="num">2,238<small>件</small></div><div class="lbl">いいね数 合計<br>（Instagramリール 1,008 ＋ TikTok 1,230）</div></div>
   </section>
 
@@ -800,9 +1112,9 @@
       <button class="vt-btn" type="button" role="tab" data-vmode="works" aria-selected="false">作品別</button>
     </div>
     <div class="tabs" id="platformTabs" role="tablist" aria-label="プラットフォーム切替">
-      <button class="tab" role="tab" data-platform="all" aria-selected="true">すべて <span class="cnt">73</span></button>
+      <button class="tab" role="tab" data-platform="all" aria-selected="true">すべて <span class="cnt">75</span></button>
       <button class="tab" role="tab" data-platform="Instagram" aria-selected="false">Instagram <span class="cnt">60</span></button>
-      <button class="tab" role="tab" data-platform="TikTok" aria-selected="false">TikTok <span class="cnt">13</span></button>
+      <button class="tab" role="tab" data-platform="TikTok" aria-selected="false">TikTok <span class="cnt">15</span></button>
     </div>
     <div class="control-row">
       <div class="search">
@@ -837,7 +1149,7 @@
       <thead>
         <tr>
           <th class="sortable" data-sort="no" scope="col">No.<span class="arrow" data-arrow="no"></span></th>
-          <th scope="col">区分</th>
+          <th scope="col">サムネイル</th>
           <th class="sortable" data-sort="date" scope="col">投稿日<span class="arrow" data-arrow="date"></span></th>
           <th scope="col">タイトル</th>
           <th scope="col">カテゴリ</th>
@@ -859,7 +1171,7 @@
     <table>
       <thead>
         <tr>
-          <th scope="col">区分</th>
+          <th scope="col">サムネイル</th>
           <th scope="col">タイトル</th>
           <th scope="col">カテゴリ</th>
           <th scope="col">代表日</th>
@@ -876,7 +1188,9 @@
 
   <footer class="note">
     <p>「—」は、公開情報から取得できなかった数値です（Instagram の写真・カルーセル投稿の再生数、TikTok のコメント数など）。保存数は、Instagram・TikTok ともに公開情報から取得できません。</p>
-    <p>TikTok の再生数のうち 12,000・15,000・14,000 は、アプリ画面の「1.2万」「1.5万」「1.4万」という丸め表示から読み取った概数です。</p>
+    <p>TikTok の再生数のうち 22,000・16,000・15,000・14,000・10,000 は、アプリ画面の「2.2万」「1.6万」「1.5万」「1.4万」「1万」という丸め表示から読み取った概数です。</p>
+    <p>TikTok 新規2件（No.14・15）は2026年12月14日に確認したもので、投稿日・いいね数・個別URLは未確認です。表示日は確認日で、リンクは TikTok プロフィールを開きます。Instagram の数値は2026年11月30日時点のままです。</p>
+    <p>サムネイルは全投稿に表示しています。カルーセル投稿は1枚目の画像です。</p>
   </footer>
   </section>
 
@@ -920,18 +1234,967 @@
               </button>
             </div>
           </div>
-          <p class="lv-dl"><a id="lvDl" href="#" download>このPDFをダウンロード</a></p>
+          <p class="lv-dl"><a id="lvDl" href="#" download>このPDFをダウンロード</a><span class="lv-dl-status" id="lvDlStatus" role="status" aria-live="polite"></span></p>
         </div>
         <div class="lv-thumbs" id="lvThumbs" aria-label="ページ一覧"></div>
       </div>
     </div>
   </section>
 
+  <section id="viewReports" hidden>
+    <div class="dash-head">
+      <h2>レポート</h2>
+      <p>月次インサイトレポートです。数字は元の記録のまま掲載しています。</p>
+    </div>
+    <div class="period-menu rep-noprint" role="tablist" aria-label="レポートの月切替">
+      <button class="period-btn rep-mtab" type="button" role="tab" data-repmonth="9" aria-selected="true">9月</button>
+      <button class="period-btn rep-mtab" type="button" role="tab" data-repmonth="10" aria-selected="false">10月</button>
+      <button class="period-btn rep-mtab" type="button" role="tab" data-repmonth="11" aria-selected="false">11月</button>
+    </div>
+    <div class="rep-actions rep-noprint">
+      <button class="rep-dl-btn" id="repPdfBtn" type="button">
+        <svg id="repPdfBtnIcon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span id="repPdfBtnLabel">PDFダウンロード</span>
+      </button>
+      <span class="rep-dl-note" id="repDlNote">表示中の9月レポートだけがPDFでダウンロードされます（ファイル名：インサイト9月レポート.pdf／通常はダウンロードフォルダに保存されます）</span>
+    </div>
+    <p class="rep-dl-status" id="repDlStatus" role="status" aria-live="polite" hidden></p>
+
+    <div id="reportPrint">
+    <div class="rep-month" id="repMonth9">
+      <div class="rep-doc-head">
+        <h3>インサイト 9月（Instagram・8/31〜9/29の30日間）</h3>
+        <p class="rep-sub">対象アカウント：中津東高校 Instagram（@nakatsu_higashi）</p>
+        <div class="rep-src">
+          <p>出典：スプレッドシート「中津東高校_WBSシート」の「インサイト9月」タブ（gid=1004）を正本とし、PDF版（9.pdf）と突き合わせ済み。</p>
+          <p>元データの出典注記：2026/9/30 18:21〜18:23に撮影した、アカウントのインサイトの画面録画から書き起こし。青字=画面の数字、黒字=計算式。</p>
+          <p>表記ルール：画面に表示された数字はそのまま記載。計算式で出している値には「（計算値）」と注記する。元のシートにあった確認メモ・注記はそのまま残す。空欄は元のシートでも空欄のもの（不明）。</p>
+        </div>
+      </div>
+
+      <div class="rep-kpis" aria-label="要点サマリー（主要KPI）">
+        <div class="rep-kpi"><div class="v">19,465</div><div class="k">再生数（30日間）</div></div>
+        <div class="rep-kpi"><div class="v">574</div><div class="k">インタラクション</div></div>
+        <div class="rep-kpi"><div class="v">+70</div><div class="k">純フォロワー</div></div>
+        <div class="rep-kpi"><div class="v">110</div><div class="k">フォロワー数（9月末時点）</div></div>
+        <div class="rep-kpi"><div class="v">1,497</div><div class="k">閲覧者</div></div>
+        <div class="rep-kpi"><div class="v">1,692</div><div class="k">プロフィールへのアクセス</div></div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>1. 概要（すべてのコンテンツ・30日間）</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">再生数</td><td class="num">19,465</td><td class="note"></td></tr>
+              <tr><td class="k">純フォロワー</td><td class="num">+70</td><td class="note"></td></tr>
+              <tr><td class="k">インタラクション</td><td class="num">574</td><td class="note"></td></tr>
+              <tr><td class="k">再生数のうちフォロワー</td><td class="num">22.1%</td><td class="note"></td></tr>
+              <tr><td class="k">再生数のうちフォロワー以外</td><td class="num">77.9%</td><td class="note"></td></tr>
+              <tr><td class="k">閲覧者</td><td class="num">1,497</td><td class="note">コンテンツタイプ別の閲覧数の見出しに出ていた数字</td></tr>
+              <tr><td class="k">新規フォロワー（ダッシュボード）</td><td class="num">82</td><td class="note"></td></tr>
+              <tr><td class="k">あなたがシェアしたコンテンツ</td><td class="num">16</td><td class="note"></td></tr>
+              <tr><td class="k">1日の再生数の最大（グラフの目盛り）</td><td class="num">5,382</td><td class="note">日付は未確認（ここを「8/31ごろ」と書いていたが、8月の画面では8/31の再生数は低い。録画で日付を読み直すと良い）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>2. コンテンツタイプ別</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">タイプ</th><th scope="col" class="num">閲覧数</th><th scope="col" class="num">インタラクション</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">リール動画</td><td class="num">14,856（計算値）</td><td class="num">488</td><td class="note">画面には1.5万と表示。再生数の合計から他のタイプを引いて計算</td></tr>
+              <tr><td class="k">投稿</td><td class="num">4,314</td><td class="num">52</td><td class="note"></td></tr>
+              <tr><td class="k">ストーリーズ</td><td class="num">295</td><td class="num">34</td><td class="note"></td></tr>
+              <tr><td class="k">ライブ動画</td><td class="num">0</td><td class="num">0</td><td class="note"></td></tr>
+              <tr><td class="k">合計</td><td class="num">19,465（計算値：合計）</td><td class="num">574（計算値：合計）</td><td class="note">インタラクションの合計が、上の概要（574）と合うか確認</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>3. プロフィールのアクティビティ</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">プロフィールへのアクセス</td><td class="num">1,692</td><td class="note"></td></tr>
+              <tr><td class="k">自己紹介リンクのタップ数</td><td class="num">46</td><td class="note"></td></tr>
+              <tr><td class="k">ビジネスの住所のタップ数</td><td class="num">0</td><td class="note"></td></tr>
+              <tr><td class="k">リンクのタップ率（タップ数÷アクセス数）</td><td class="num">2.7%（計算値）</td><td class="note"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>4. 上位コンテンツ</h3>
+        <div class="rep-grid2">
+          <div class="rep-panel">
+            <h4>閲覧数順</h4>
+            <div class="table-card">
+              <table>
+                <thead><tr><th scope="col">順</th><th scope="col">内容</th><th scope="col" class="num">閲覧数</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>4人のダンス</td><td class="num">2,809</td></tr>
+                  <tr><td class="num">2</td><td>Instagram・TikTok開始の告知</td><td class="num">1,745</td></tr>
+                  <tr><td class="num">3</td><td>撮影の裏側公開</td><td class="num">1,007</td></tr>
+                  <tr><td class="num">4</td><td>体育大会の結団式「気合十分!」</td><td class="num">950</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="rep-panel">
+            <h4>フォロー数順</h4>
+            <div class="table-card">
+              <table>
+                <thead><tr><th scope="col">順</th><th scope="col">内容</th><th scope="col" class="num">フォロー数</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>4人のダンス</td><td class="num">8</td></tr>
+                  <tr><td class="num">2</td><td>Instagram・TikTok開始の告知</td><td class="num">8</td></tr>
+                  <tr><td class="num">3</td><td>「皆さんこんにちはマーケティング部です!」（ストーリーズ）</td><td class="num">1</td></tr>
+                  <tr><td class="num">4</td><td>生協揮毫大会の表彰</td><td class="num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rep-sec rep-sec-big">
+        <h3>5. コンテンツ別の一覧（新しい順・16件）</h3>
+        <ul class="rep-list">
+          <li>列の説明：「反応数（いいね+再投稿+シェア）」「いいね率」「シェア率」「反応率」はすべて計算値。</li>
+          <li>ストーリーズの行（#6・#9）は、元の記録どおりコメント・再投稿が空欄。</li>
+          <li>「（空欄）」は元のシートで空欄だったもの（不明）。</li>
+        </ul>
+        <div class="table-card rep-big-wrap">
+          <table class="rep-bigtable">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">内容（先頭の文字・絵文字は省略）</th>
+                <th scope="col">種別</th>
+                <th scope="col">投稿日</th>
+                <th scope="col">経過（画面の表示）</th>
+                <th scope="col" class="num">再生数</th>
+                <th scope="col" class="num">いいね</th>
+                <th scope="col" class="num">コメント</th>
+                <th scope="col" class="num">再投稿</th>
+                <th scope="col" class="num">シェア</th>
+                <th scope="col" class="num">返信</th>
+                <th scope="col">リール一覧との対応</th>
+                <th scope="col">9月レポート対象</th>
+                <th scope="col" class="num">反応数（計算値）</th>
+                <th scope="col" class="num">いいね率（計算値）</th>
+                <th scope="col" class="num">シェア率（計算値）</th>
+                <th scope="col" class="num">反応率（計算値）</th>
+              </tr>
+            </thead>
+            <tbody id="repBigTbody"></tbody>
+          </table>
+        </div>
+        <div class="cards rep-cards" id="repCards"></div>
+        <p class="rep-note">注記（元のシートの記載どおり）：※ #6と#9は、画面に「返信」の欄が出ていたため、ストーリーズと判断しました（コメント・再投稿の欄なし）。#4の内容はサムネイルからの推定です。投稿日はリール一覧と画面の「経過」から合わせたもので、空欄は不明。M列（「9月レポート対象」列）は、リール一覧のカウント列（TRUE/FALSE）を投稿日で引いています。</p>
+      </div>
+
+      <div class="rep-sec">
+        <h3>6. オーディエンス（30日間）</h3>
+        <h4>フォロワー数</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">フォロワー数</td><td class="num">110</td><td class="note">8/31との比較で+175%（計算値）</td></tr>
+              <tr><td class="k">8月末のフォロワー数（毎月のまとめより）</td><td class="num">40</td><td class="note"></td></tr>
+              <tr><td class="k">9月に増えたフォロワー数（フォロワー数-8月末）</td><td class="num">+70（計算値）</td><td class="note">画面の「純フォロワー+70」と合うか確認</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>性別</h4>
+        <div class="rep-panel">
+          <div class="pie-wrap">
+            <svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="フォロワーの性別比率（女性58.9%、男性41.1%）">
+              <path d="M 110 15 A 95 95 0 1 1 59.5 190.5 L 77.1 162.5 A 62 62 0 1 0 110 48 Z" fill="#b02a6e"/>
+              <path d="M 59.5 190.5 A 95 95 0 0 1 110 15 L 110 48 A 62 62 0 0 0 77.1 162.5 Z" fill="#2f7fd1"/>
+              <text x="110" y="108" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">110</text>
+              <text x="110" y="131" text-anchor="middle" font-size="12.5" fill="currentColor">人</text>
+            </svg>
+            <div class="cat-legend">
+              <div class="li"><span class="sw" style="background:#b02a6e"></span><span class="nm">女性</span><span class="vl">58.9%</span></div>
+              <div class="li"><span class="sw" style="background:#2f7fd1"></span><span class="nm">男性</span><span class="vl">41.1%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h4>年齢範囲（フォロワー）</h4>
+        <div class="rep-panel">
+          <div class="aud-bar-row"><span class="aud-bar-label">13〜17歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:75.2%;background:#0e7a6d"></div></div><span class="aud-bar-val">16.1%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">18〜24歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:83.6%;background:#0e7a6d"></div></div><span class="aud-bar-val">17.9%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">25〜34歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:91.6%;background:#0e7a6d"></div></div><span class="aud-bar-val">19.6%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">35〜44歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:91.6%;background:#0e7a6d"></div></div><span class="aud-bar-val">19.6%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">45〜54歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:100%;background:#b02a6e"></div></div><span class="aud-bar-val">21.4%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">55〜64歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:16.8%;background:#0e7a6d"></div></div><span class="aud-bar-val">3.6%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">65歳以上</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:8.4%;background:#0e7a6d"></div></div><span class="aud-bar-val">1.8%</span></div>
+          <p class="rep-note">合計 100.0%（計算値：合計）／ 注記：100%になるか確認</p>
+        </div>
+
+        <h4>トップの場所（国）</h4>
+        <div class="rep-panel">
+          <div class="aud-bar-row"><span class="aud-bar-label">日本</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:100%;background:#0e7a6d"></div></div><span class="aud-bar-val">100%</span></div>
+          <p class="rep-note">注記：市区町村のタブは、録画に出ていない</p>
+        </div>
+
+        <h4>フォロワーがアクティブな時間</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">曜日</th><th scope="col">時間帯</th></tr></thead>
+            <tbody>
+              <tr><td class="k">日曜日</td><td>18時〜0時</td></tr>
+              <tr><td class="k">土曜日</td><td>21時〜0時</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>7. 毎月のまとめ・先週（ダッシュボードより）</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">数字</th><th scope="col">メモ</th></tr></thead>
+            <tbody>
+              <tr><td class="k">8月の閲覧数</td><td class="num">7,698</td><td class="memo">7月から+9644%</td></tr>
+              <tr><td class="k">8月のフォロワー以外の閲覧数の割合</td><td class="num">70%</td><td class="memo">7月から+10702%</td></tr>
+              <tr><td class="k">8月末のフォロワー数</td><td class="num">40</td><td class="memo">7月から+35</td></tr>
+              <tr><td class="k">先週（9/21〜9/27）にシェアしたリール動画</td><td class="num">2</td><td class="memo"></td></tr>
+              <tr><td class="k">先週の閲覧数</td><td class="num">3,198</td><td class="memo">過去1週間に対して+10%</td></tr>
+              <tr><td class="k">先週のフォロワー以外の閲覧数の割合</td><td class="num">80%</td><td class="memo">過去1週間に対して+19%</td></tr>
+              <tr><td class="k">先週いちばん閲覧数が多かったコンテンツ</td><td class="num">683</td><td class="memo">生徒インタビュー（次点は部活動を覗いてみた：452）</td></tr>
+              <tr><td class="k">連続でコンテンツをシェアした週数</td><td class="num">9</td><td class="memo">「9週連続」の表示</td></tr>
+              <tr><td class="k">Instagramのおすすめの投稿数（週）</td><td class="num long">リール動画4件+投稿1件</td><td class="memo"></td></tr>
+              <tr><td class="k">フォロワーへのリーチに最適なタイミング</td><td class="num long">土曜 21時〜24時 / 日曜 18時〜21時 / 日曜 21時〜24時</td><td class="memo"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>8. この録画に入っていなかった項目</h3>
+        <ul class="rep-list">
+          <li>投稿ごとのリーチ数</li>
+          <li>投稿ごとの保存数</li>
+          <li>平均視聴時間・スキップ率・視聴維持率（投稿ごとの画面を開いていない）</li>
+          <li>投稿ごとのフォロワー以外の割合</li>
+          <li>投稿ごとの新規フォロワー数（上位4件のみ画面に出ていた）</li>
+          <li>地域（市区町村）のタブ</li>
+        </ul>
+      </div>
+    </div><!-- /repMonth9 -->
+
+    <div class="rep-month" id="repMonth10" hidden>
+      <div class="rep-doc-head">
+        <h3>インサイト 10月（Instagram・9/22〜10/21の30日間）</h3>
+        <p class="rep-sub">対象アカウント：中津東高校 Instagram（@nakatsu_higashi）</p>
+        <div class="rep-src">
+          <p>出典：スプレッドシート「中津東高校_WBSシート」の「10月レポート」タブ（gid=1008）を正本とし、PDF版（10.pdf：「中津東高校 公式Instagram 10月 インサイトレポート」）と突き合わせ済み。</p>
+          <p>注記（タブの所在について）：シートの「10月レポート」タブの中では「インサイト10月」タブが参照されているが、現在のスプレッドシート内に同名のタブは存在しない。アカウント全体の数字は、シート「10月レポート」タブの「7. 9月との比較」表とPDFで一致を確認した。コンテンツタイプ別のインタラクション内訳・オーディエンスの詳細など、シートのタブに無い内訳は、同じ画面録画をもとにしたPDFから転記し、各節に出典を注記する。</p>
+          <p>⚠ 集計期間について（シートの記載）：今回の分析動画（Instagramインサイトの画面録画）は「9/22〜10/21」の30日間の数字で、「10/1〜10/31」の丸ごとの10月ではありません。アカウント全体の数字（再生数・フォロワーなど）には9/22〜9/30の9日分が含まれ、10/22〜10/31の10日分（10/26のクイズ2本、10/27の教室紹介など）は入っていません。また、9月分（8/31〜9/29）と9/22〜9/29の8日間が重なっているため、前月との比較は「目安」として見てください。</p>
+          <p>表記ルール：画面に表示された数字はそのまま記載。計算式で出している値には「（計算値）」と注記する。元のシート・PDFにあった確認メモ・注記はそのまま残す。空欄は元の資料でも空欄のもの（不明）。</p>
+        </div>
+      </div>
+
+      <div class="rep-kpis" aria-label="要点サマリー（主要KPI）">
+        <div class="rep-kpi"><div class="v">25,864</div><div class="k">再生数（30日間）</div></div>
+        <div class="rep-kpi"><div class="v">660</div><div class="k">インタラクション</div></div>
+        <div class="rep-kpi"><div class="v">+43</div><div class="k">純フォロワー</div></div>
+        <div class="rep-kpi"><div class="v">151</div><div class="k">フォロワー数（10/21ごろ時点）</div></div>
+        <div class="rep-kpi"><div class="v">1,307</div><div class="k">閲覧者</div></div>
+        <div class="rep-kpi"><div class="v">2,170</div><div class="k">プロフィールへのアクセス</div></div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>1. 概要（すべてのコンテンツ・30日間）</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">再生数</td><td class="num">25,864</td><td class="note"></td></tr>
+              <tr><td class="k">純フォロワー</td><td class="num">+43</td><td class="note">9/22〜10/21の30日間（シートの記載）</td></tr>
+              <tr><td class="k">インタラクション</td><td class="num">660</td><td class="note"></td></tr>
+              <tr><td class="k">再生数のうちフォロワー</td><td class="num">27.4%</td><td class="note"></td></tr>
+              <tr><td class="k">再生数のうちフォロワー以外</td><td class="num">72.6%</td><td class="note"></td></tr>
+              <tr><td class="k">閲覧者</td><td class="num">1,307</td><td class="note">コンテンツタイプ別の閲覧数の見出しに出ていた数字</td></tr>
+              <tr><td class="k">新規フォロワー（ダッシュボード）</td><td class="num">52</td><td class="note"></td></tr>
+              <tr><td class="k">あなたがシェアしたコンテンツ</td><td class="num">23</td><td class="note"></td></tr>
+              <tr><td class="k">1日の再生数の最大（グラフの目盛り）</td><td class="num">2,162</td><td class="note">PDFから転記</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>2. コンテンツタイプ別</h3>
+        <p class="rep-note">出典：PDFから転記（シートの「10月レポート」タブにタイプ別の内訳はない。合計はシートの数字と一致）。</p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">タイプ</th><th scope="col" class="num">閲覧数</th><th scope="col" class="num">インタラクション</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">リール動画</td><td class="num">21,049（計算値）</td><td class="num">560</td><td class="note">画面には2.1万と表示。合計から他を引いて算出（PDFの注記）</td></tr>
+              <tr><td class="k">投稿</td><td class="num">3,796</td><td class="num">28</td><td class="note"></td></tr>
+              <tr><td class="k">ストーリーズ</td><td class="num">1,019</td><td class="num">72</td><td class="note"></td></tr>
+              <tr><td class="k">ライブ動画</td><td class="num">0</td><td class="num">0</td><td class="note"></td></tr>
+              <tr><td class="k">合計</td><td class="num">25,864（計算値：合計）</td><td class="num">660（計算値：合計）</td><td class="note">概要の数字（25,864／660）と一致</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>3. プロフィールのアクティビティ</h3>
+        <p class="rep-note">出典：PDFから転記（アクセス数・タップ数はシートとも一致）。</p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">プロフィールへのアクセス</td><td class="num">2,170</td><td class="note"></td></tr>
+              <tr><td class="k">自己紹介リンクのタップ数</td><td class="num">45</td><td class="note"></td></tr>
+              <tr><td class="k">ビジネスの住所のタップ数</td><td class="num">0</td><td class="note"></td></tr>
+              <tr><td class="k">リンクのタップ率（タップ数÷アクセス数）</td><td class="num">2.1%（計算値）</td><td class="note">9月は2.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note">メモ（PDFの記載）：プロフィールまで来る人は増えた一方、リンクのタップは微減（46→45）。プロフィール文やリンク先の案内を見直す余地があります。</p>
+      </div>
+
+      <div class="rep-sec">
+        <h3>4. 上位コンテンツ</h3>
+        <p class="rep-note">出典：PDFから転記。</p>
+        <div class="rep-grid2">
+          <div class="rep-panel">
+            <h4>閲覧数順</h4>
+            <div class="table-card">
+              <table>
+                <thead><tr><th scope="col">順</th><th scope="col">内容</th><th scope="col" class="num">閲覧数</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>生徒インタビュー「良い所」（9/26）</td><td class="num">1,272</td></tr>
+                  <tr><td class="num">2</td><td>キャラクターデザインの様子（10/8）</td><td class="num">1,234</td></tr>
+                  <tr><td class="num">3</td><td>キャラクター総選挙（VOTE）（10/14）</td><td class="num">1,058</td></tr>
+                  <tr><td class="num">4</td><td>部活動を覗いてみた（9/24）</td><td class="num">911</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="rep-panel">
+            <h4>フォロー数順</h4>
+            <ul class="rep-list">
+              <li>生徒が作った投稿から、フォローにつながったものはありませんでした（いずれも0人）。（PDFの記載）</li>
+              <li>一方、シート「10月レポート」の投稿一覧（10/1以降に投稿した投稿）では、フォローが付いた投稿として土木科演舞3人・機械科演舞1人・中学生体験入学1人が記録されている（下記5.の一覧およびシートの「8. 10月のまとめ」）。また9/28の応援練習は2人（シートの「8. 10月のまとめ」の記載）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="rep-sec rep-sec-big">
+        <h3>5. コンテンツ別の一覧</h3>
+        <h4>5-1. 対象の投稿一覧（シート「10月レポート」より・10/1以降に投稿したリール・投稿、新しい順・14件）</h4>
+        <ul class="rep-list">
+          <li>カウント対象の本数：14（10/1以降に投稿したリール・投稿。ストーリーズは除く）</li>
+          <li>カウント対象外の本数：9（9/22〜9/30のリール3本（9月レポートで集計済み）とストーリーズ6件）</li>
+          <li>録画に入っていない10月の投稿：3本以上（10/26のからあげクイズ・中津東高校クイズ、10/27の教室紹介（投稿管理タブより）。11月の録画で確認が必要）</li>
+          <li>合計再生数：12,800／1本あたりの平均再生数：914（計算値）／再生数の中央値：993（計算値）／いちばん多い再生数：1,259（体育大会 短距離走）／いちばん少ない再生数：319（ソフトテニス部インタビュー。録画時点で公開から1日なので、伸びていないとはまだ言えない）</li>
+          <li>対象の投稿の経過日数：1〜20日（再生数は投稿してからも増えるため、日数が違う投稿は同じ条件で比べられません）</li>
+          <li>平均再生数はフォロワー数の何倍か：6.1倍（計算値）（1より大きい=フォロワー以外の人にも届いているサイン。9月は8.4倍）</li>
+        </ul>
+        <div class="table-card rep-big-wrap">
+          <table class="rep-bigtable">
+            <thead>
+              <tr>
+                <th scope="col">投稿日</th>
+                <th scope="col">題名</th>
+                <th scope="col">テーマ</th>
+                <th scope="col">3本柱</th>
+                <th scope="col" class="num">再生数</th>
+                <th scope="col" class="num">いいね</th>
+                <th scope="col" class="num">コメント</th>
+                <th scope="col" class="num">再投稿</th>
+                <th scope="col" class="num">シェア</th>
+                <th scope="col" class="num">フォロー</th>
+              </tr>
+            </thead>
+            <tbody id="repOct1Tbody"></tbody>
+          </table>
+        </div>
+        <div class="cards rep-cards" id="repOct1Cards"></div>
+        <p class="rep-note">注記（シートの記載どおり）：※ 再生数・反応はすべて分析動画（インサイト10月タブ）の数字です。投稿管理タブの再生数（10/27時点）とは日が違います。</p>
+
+        <h4>5-2. 反応で見る（シート「10月レポート」より・10月の14本）</h4>
+        <div class="table-card rep-big-wrap">
+          <table class="rep-bigtable">
+            <thead>
+              <tr>
+                <th scope="col">内容</th>
+                <th scope="col">投稿日</th>
+                <th scope="col" class="num">再生数</th>
+                <th scope="col" class="num">いいね</th>
+                <th scope="col" class="num">シェア</th>
+                <th scope="col" class="num">反応率（計算値）</th>
+                <th scope="col" class="num">シェア率（計算値）</th>
+                <th scope="col">順位（再生数→反応率）</th>
+              </tr>
+            </thead>
+            <tbody id="repOct2Tbody"></tbody>
+          </table>
+        </div>
+        <div class="cards rep-cards" id="repOct2Cards"></div>
+        <p class="rep-note">注記（シートの記載どおり）：※ 反応率=（いいね+再投稿+シェア）÷再生数（9月と同じ定義）。保存はこの画面に出ないため入っていません。本数が少ないため、差は目安として見てください。</p>
+
+        <h4>5-3. 3本柱別・テーマ別・週ごとの投稿数（シート「10月レポート」より・対象の投稿のみ）</h4>
+        <p class="rep-note"><b>3本柱別</b></p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">3本柱</th><th scope="col" class="num">本数</th><th scope="col" class="num">合計再生数</th><th scope="col" class="num">平均再生数（計算値）</th><th scope="col" class="num">最高再生数</th></tr></thead>
+            <tbody>
+              <tr><td class="k">学校紹介</td><td class="num">2</td><td class="num">1,182</td><td class="num">591</td><td class="num">863</td></tr>
+              <tr><td class="k">挑戦</td><td class="num">11</td><td class="num">11,006</td><td class="num">1,001</td><td class="num">1,259</td></tr>
+              <tr><td class="k">エンタメ</td><td class="num">1</td><td class="num">612</td><td class="num">612</td><td class="num">612</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note">注記（シートの記載どおり）：※ 3本柱の分類は仮です（投稿管理タブのE列に合わせました）。体育大会の演舞は「挑戦」に入れています。学校紹介のうち1本（テニス部）は公開1日なので、平均が低く出ています。</p>
+        <p class="rep-note"><b>テーマ別</b></p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">テーマ</th><th scope="col" class="num">本数</th><th scope="col" class="num">平均再生数（計算値）</th><th scope="col" class="num">最高再生数</th></tr></thead>
+            <tbody>
+              <tr><td class="k">体育大会</td><td class="num">8</td><td class="num">1,027</td><td class="num">1,259</td></tr>
+              <tr><td class="k">授業・研修・地域活動（キャラクター作成）</td><td class="num">3</td><td class="num">931</td><td class="num">1,234</td></tr>
+              <tr><td class="k">学校行事（体験入学）</td><td class="num">1</td><td class="num">863</td><td class="num">863</td></tr>
+              <tr><td class="k">クイズ企画</td><td class="num">1</td><td class="num">612</td><td class="num">612</td></tr>
+              <tr><td class="k">部活</td><td class="num">1</td><td class="num">319</td><td class="num">319</td></tr>
+              <tr><td class="k">施設紹介</td><td class="num">0</td><td class="num"></td><td class="num"></td></tr>
+              <tr><td class="k">生徒インタビュー</td><td class="num">0</td><td class="num"></td><td class="num"></td></tr>
+              <tr><td class="k">表彰・成果報告</td><td class="num">0</td><td class="num"></td><td class="num"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note"><b>週ごとの投稿数（週は月曜はじまり）</b></p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">週</th><th scope="col" class="num">投稿数</th><th scope="col">目標（週2〜3本）との比べ</th></tr></thead>
+            <tbody>
+              <tr><td class="k">9/28</td><td class="num">5</td><td class="note">目標より多い（体育大会の演舞をまとめて投稿）。9/28の応援練習を入れると6本</td></tr>
+              <tr><td class="k">10/5</td><td class="num">6</td><td class="note">目標より多い</td></tr>
+              <tr><td class="k">10/12</td><td class="num">2</td><td class="note">目標の範囲</td></tr>
+              <tr><td class="k">10/19</td><td class="num">1</td><td class="note">録画時点まで。週の途中なので確定ではない</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note">注記（シートの記載どおり）：※ ストーリーズは数えていません（10/8・10/14×2・10/17ごろ・10/21ごろに5件）。</p>
+
+        <h4>5-4. コンテンツ別の一覧（PDFより・生徒が作った投稿、新しい順・7件）</h4>
+        <ul class="rep-list">
+          <li>列の説明：「反応数（いいね+再投稿+シェア）」「いいね率」「シェア率」「反応率」はすべて計算値。</li>
+          <li>「経過」はPDFで判読できた分のみ記載し、それ以外は（空欄）。</li>
+        </ul>
+        <div class="table-card rep-big-wrap">
+          <table class="rep-bigtable">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">内容</th>
+                <th scope="col">種別</th>
+                <th scope="col">投稿日</th>
+                <th scope="col">経過（画面の表示）</th>
+                <th scope="col" class="num">再生数</th>
+                <th scope="col" class="num">いいね</th>
+                <th scope="col" class="num">コメント</th>
+                <th scope="col" class="num">再投稿</th>
+                <th scope="col" class="num">シェア</th>
+                <th scope="col" class="num">反応数（計算値）</th>
+                <th scope="col" class="num">いいね率（計算値）</th>
+                <th scope="col" class="num">シェア率（計算値）</th>
+                <th scope="col" class="num">反応率（計算値）</th>
+              </tr>
+            </thead>
+            <tbody id="repOct4Tbody"></tbody>
+          </table>
+        </div>
+        <div class="cards rep-cards" id="repOct4Cards"></div>
+        <p class="rep-note">注記（PDFの記載どおり）：※ #1と#2の投稿日は、画面の「1日」「5日」の表示から推定しました。</p>
+        <p class="rep-note"><b>対象7本のまとめ（PDFより）</b></p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">合計再生数</td><td class="num">5,906（計算値：合計）</td><td class="note"></td></tr>
+              <tr><td class="k">1本あたりの平均再生数</td><td class="num">844（計算値）</td><td class="note">9月は9本・平均927回</td></tr>
+              <tr><td class="k">反応率（7本合計）</td><td class="num">2.3%（計算値）</td><td class="note"></td></tr>
+              <tr><td class="k">いちばん多い再生数</td><td class="num">1,272</td><td class="note">生徒インタビュー</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note"><b>週ごとの投稿数（PDFより・生徒が作った投稿／目標は週2〜3本）</b></p>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">週</th><th scope="col">投稿数</th></tr></thead>
+            <tbody>
+              <tr><td class="k">9/21〜の週</td><td>2本</td></tr>
+              <tr><td class="k">9/28〜の週</td><td>0本</td></tr>
+              <tr><td class="k">10/5〜の週</td><td>2本</td></tr>
+              <tr><td class="k">10/12〜の週</td><td>2本</td></tr>
+              <tr><td class="k">10/19〜の週（録画時点まで）</td><td>1本</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>6. オーディエンス（30日間）</h3>
+        <p class="rep-note">出典：PDFから転記（フォロワー数・年齢の主要値・アクティブな時間はシートの「8. 10月のまとめ」の記載とも一致）。</p>
+        <h4>フォロワー数</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">フォロワー数</td><td class="num">151</td><td class="note">30日前との比較で+39.6%</td></tr>
+              <tr><td class="k">9/30のフォロワー数（9月レポート）</td><td class="num">110</td><td class="note"></td></tr>
+              <tr><td class="k">9/30からの増加</td><td class="num">+41（計算値）</td><td class="note">10/1〜10/21ごろの約21日間（シートの記載）。画面の「純フォロワー+43」は9/22〜10/21の30日間</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>性別</h4>
+        <div class="rep-panel">
+          <div class="pie-wrap">
+            <svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="フォロワーの性別比率（女性54.1%、男性45.9%）">
+              <path d="M 110 15 A 95 95 0 1 1 85.8 201.9 L 94.2 170 A 62 62 0 1 0 110 48 Z" fill="#b02a6e"/>
+              <path d="M 85.8 201.9 A 95 95 0 0 1 110 15 L 110 48 A 62 62 0 0 0 94.2 170 Z" fill="#2f7fd1"/>
+              <text x="110" y="108" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">151</text>
+              <text x="110" y="131" text-anchor="middle" font-size="12.5" fill="currentColor">人</text>
+            </svg>
+            <div class="cat-legend">
+              <div class="li"><span class="sw" style="background:#b02a6e"></span><span class="nm">女性</span><span class="vl">54.1%</span></div>
+              <div class="li"><span class="sw" style="background:#2f7fd1"></span><span class="nm">男性</span><span class="vl">45.9%</span></div>
+            </div>
+          </div>
+          <p class="rep-note">注記：9月は女性58.9%／男性41.1%。</p>
+        </div>
+
+        <h4>年齢範囲（フォロワー）</h4>
+        <div class="rep-panel">
+          <div class="aud-bar-row"><span class="aud-bar-label">13〜17歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:61.3%;background:#0e7a6d"></div></div><span class="aud-bar-val">14.9%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">18〜24歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:72.4%;background:#0e7a6d"></div></div><span class="aud-bar-val">17.6%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">25〜34歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:72.4%;background:#0e7a6d"></div></div><span class="aud-bar-val">17.6%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">35〜44歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:83.5%;background:#0e7a6d"></div></div><span class="aud-bar-val">20.3%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">45〜54歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:100%;background:#b02a6e"></div></div><span class="aud-bar-val">24.3%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">55〜64歳</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:16.9%;background:#0e7a6d"></div></div><span class="aud-bar-val">4.1%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">65歳以上</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:5.8%;background:#0e7a6d"></div></div><span class="aud-bar-val">1.4%</span></div>
+          <p class="rep-note">合計 100.2%（計算値：合計）／ 画面表示の丸めによる</p>
+          <p class="rep-note">9月との差（ポイント）：13〜17歳 -1.2／18〜24歳 -0.3／25〜34歳 -2.0／35〜44歳 +0.7／45〜54歳 +2.9／55〜64歳 +0.5／65歳以上 -0.4</p>
+          <p class="rep-note">メモ（PDFの記載）：45〜54歳が24.3%で最多、35〜44歳と合わせて約45%が保護者世代です。中学生・高校生にあたる13〜17歳は14.9%で、9月（16.1%）より少し下がりました。</p>
+        </div>
+
+        <h4>トップの場所・言語</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">国</td><td>日本 100%</td><td class="note"></td></tr>
+              <tr><td class="k">上位の言語</td><td>日本語 98.7%</td><td class="note">中国語 0.7%・ロシア語 0.7%。市区町村のタブは録画に出ていません</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>フォロワーがアクティブな時間</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">曜日</th><th scope="col">時間帯</th></tr></thead>
+            <tbody>
+              <tr><td class="k">日曜日</td><td>18時〜21時</td></tr>
+              <tr><td class="k">月曜日</td><td>18時〜21時</td></tr>
+              <tr><td class="k">水曜日</td><td>18時〜21時</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>7. 毎月のまとめ・先週（ダッシュボードより）</h3>
+        <p class="rep-note">出典：PDFから転記。</p>
+        <h4>9月の毎月のまとめ</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">数字</th><th scope="col">メモ</th></tr></thead>
+            <tbody>
+              <tr><td class="k">9月の閲覧数</td><td class="num">約2万</td><td class="memo">8月から+168%（画面の表示は「2万」で端数なし）</td></tr>
+              <tr><td class="k">9月のフォロワー以外の閲覧数の割合</td><td class="num">76%</td><td class="memo">8月から+191%</td></tr>
+              <tr><td class="k">9月末のフォロワー数</td><td class="num">111</td><td class="memo">8月から+70（注記：9月レポートのフォロワー数は110。ダッシュボード表示の時点の違いによる差とみられる。下記の照合メモ参照）</td></tr>
+              <tr><td class="k">9月に最も注目されたリール</td><td class="num long">閲覧3,130・フォロー8</td><td class="memo">先月シェアした中で1位（4人のダンスとみられる）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>先週（10/12〜10/18）</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">数字</th><th scope="col">メモ</th></tr></thead>
+            <tbody>
+              <tr><td class="k">閲覧数</td><td class="num">6,232</td><td class="memo">前週を下回る</td></tr>
+              <tr><td class="k">フォロワー以外の閲覧</td><td class="num">75%</td><td class="memo"></td></tr>
+              <tr><td class="k">シェア</td><td class="num long">5件</td><td class="memo">リール2+ストーリーズ3</td></tr>
+              <tr><td class="k">いちばん見られたコンテンツ</td><td class="num long">VOTE 1,044</td><td class="memo">次点：キャラクター最終案 496・ストーリーズ 202</td></tr>
+              <tr><td class="k">連続でシェアした週数</td><td class="num long">12週連続</td><td class="memo"></td></tr>
+              <tr><td class="k">リーチに最適なタイミング</td><td class="num long">月・水・日 18〜21時</td><td class="memo"></td></tr>
+              <tr><td class="k">Instagramのおすすめ</td><td class="num long">週にリール5件+投稿1件</td><td class="memo">「最近シェアするコンテンツが少なくなっています」の表示</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>9月との比較（シート「10月レポート」より・アカウント全体・30日間）</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col" class="num">9月（8/31〜9/29）</th><th scope="col" class="num">10月（9/22〜10/21）</th><th scope="col" class="num">差</th><th scope="col" class="num">変化率</th></tr></thead>
+            <tbody>
+              <tr><td class="k">再生数</td><td class="num">19,465</td><td class="num">25,864</td><td class="num">6,399</td><td class="num">0.33</td></tr>
+              <tr><td class="k">リールの再生数</td><td class="num">14,856</td><td class="num">21,049</td><td class="num">6,193</td><td class="num">0.42</td></tr>
+              <tr><td class="k">純フォロワー（期間中の増加数）</td><td class="num">70</td><td class="num">43</td><td class="num">-27</td><td class="num">-39%</td></tr>
+              <tr><td class="k">新規フォロワー（ダッシュボード）</td><td class="num">82</td><td class="num">52</td><td class="num">-30</td><td class="num">-37%</td></tr>
+              <tr><td class="k">インタラクション</td><td class="num">574</td><td class="num">660</td><td class="num">86</td><td class="num">0.15</td></tr>
+              <tr><td class="k">インタラクション率（÷再生数）</td><td class="num">2.90%</td><td class="num">2.60%</td><td class="num">-0.4ポイント</td><td class="num"></td></tr>
+              <tr><td class="k">再生数のうちフォロワー以外</td><td class="num">77.90%</td><td class="num">72.60%</td><td class="num">-5.3ポイント</td><td class="num"></td></tr>
+              <tr><td class="k">閲覧者</td><td class="num">1,497</td><td class="num">1,307</td><td class="num">-190</td><td class="num">-13%</td></tr>
+              <tr><td class="k">プロフィールへのアクセス</td><td class="num">1,692</td><td class="num">2,170</td><td class="num">478</td><td class="num">0.28</td></tr>
+              <tr><td class="k">自己紹介リンクのタップ数</td><td class="num">46</td><td class="num">45</td><td class="num">-1</td><td class="num">-2%</td></tr>
+              <tr><td class="k">シェアしたコンテンツ数</td><td class="num">16</td><td class="num">23</td><td class="num">7</td><td class="num">0.44</td></tr>
+              <tr><td class="k">期間末のフォロワー数</td><td class="num">110</td><td class="num">151</td><td class="num">41</td><td class="num">0.37</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note">注記（シートの記載どおり）：※ 9月との重なり（9/22〜9/29）があるため、比較は目安です。</p>
+
+        <h4>10月のまとめ（シートの記載）</h4>
+        <ul class="rep-list">
+          <li>10月にカウントした投稿は14本で、合計12,800回、1本あたり平均914回見られました（9月は9本・平均927回）。本数は増え、平均はほぼ同じ水準を保てています。</li>
+          <li>アカウント全体の再生数は30日で25,864回（9月比+33%）、フォロワーは151人になりました。プロフィールへのアクセスも2,170回（+28%）と増えています。</li>
+          <li>一方で、フォロワーの増え方はゆるやかになりました（純フォロワー+43、9月は+70）。フォロワー以外の再生の割合も下がっていて（77.9%→72.6%）、新しい人への広がりは9月より少し弱まっています。</li>
+          <li>いちばん見られたのは「体育大会 短距離走」の1,259回です。体育大会のシリーズ8本は平均1,027回と安定して伸び、学科別演舞6本はどれも871〜1,156回でした。</li>
+          <li>フォローにつながったのも体育大会関連が中心です（土木科演舞3人、9/28の応援練習2人、機械科演舞1人）。他には体験入学の投稿が1人。「生徒が主役で、学校の空気が伝わる行事」が今月いちばん効いた内容です。</li>
+          <li>キャラクター関連（3本）は再生数は高いものの（1,234回・1,058回）、反応率は1.0〜2.8%と低めです。特にVOTEは「投票」をお願いする投稿ですが、いいね8・コメント2と参加が少ない結果でした。投票の方法（コメントで番号を書くなど）をもっとわかりやすくすると、参加が増える可能性があります。</li>
+          <li>体育大会のあと（10/12の週以降）は投稿が週2本以下に減り、Instagramからも「最近シェアが少なくなっている」と表示されていました（先週の閲覧数は前週を下回る）。行事がない週にも出せるネタ（部活・授業・先生紹介）のつみ置きが次の課題です。</li>
+          <li>フォロワーは45〜54歳が24.3%で最多、35〜44歳と20.3%。保護者世代に届いています。13〜17歳（中学生・高校生）は14.9%、9月（16.1%）より少し下がりました。</li>
+          <li>フォロワーがよく見ている時間は、日曜・月曜・水曜の18〜21時です。投稿はこの時間帯に合わせると効果的です。</li>
+        </ul>
+      </div>
+
+      <div class="rep-sec">
+        <h3>8. この録画に入っていなかった項目</h3>
+        <ul class="rep-list">
+          <li>10/22〜10/31の投稿（10/26のクイズ2本、10/27の教室紹介など）の数字（このレポートは9/22〜10/21の画面録画が元のため含まれていない。次回（11月分）の録画で確認する）</li>
+          <li>投稿ごとのリーチ・保存・視聴維持率</li>
+          <li>地域（市区町村）のタブ</li>
+        </ul>
+      </div>
+
+      <div class="rep-sec">
+        <h3>シートとPDFの照合メモ</h3>
+        <ul class="rep-list">
+          <li>一致を確認した主要数値：再生数25,864／リールの再生数21,049／純フォロワー+43／新規フォロワー52／インタラクション660／インタラクション率2.6%／再生数のうちフォロワー以外72.6%／閲覧者1,307／プロフィールへのアクセス2,170／自己紹介リンクのタップ数45／シェアしたコンテンツ23／期間末のフォロワー数151／フォロワー数（オーディエンス）151・45〜54歳24.3%・35〜44歳20.3%・13〜17歳14.9%。シートとPDFで食い違いはなかった。</li>
+          <li>唯一の相違点：PDF「9月の毎月のまとめ」にある9月末のフォロワー数が111で、9月レポート（9月分の正本）の110と1人異なる。ダッシュボード表示の時点の違いによるものとみられ、本ファイルではPDFの表示どおり111を転記し、7.に注記した（10月分の数字自体の食い違いではない）。</li>
+          <li>シートの「10月レポート」タブが参照する「インサイト10月」タブは、現在のスプレッドシート内には存在しない（タブ一覧で確認済み）。</li>
+        </ul>
+      </div>
+    </div><!-- /repMonth10 -->
+
+    <div class="rep-month" id="repMonth11" hidden>
+      <div class="rep-doc-head">
+        <h3>インサイト 11月（Instagram・11/1〜11/30の30日間）</h3>
+        <p class="rep-sub">対象アカウント：中津東高校 Instagram（@nakatsu_higashi）</p>
+        <div class="rep-src">
+          <p>出典1：Instagramインサイトの画面録画「11月分析」の読み取り結果。概要とオーディエンスは、インサイト画面（概要タブ／オーディエンスタブ）の表示。対象期間は画面表示で「30日間」、プロフェッショナルダッシュボードの表示期間は「11月1日〜11月30日」。</p>
+          <p>出典2：投稿管理データ。コンテンツ別の一覧と上位コンテンツは、11月に投稿された投稿から作成。</p>
+          <p>表記ルール：各数値に出典（録画／投稿管理データ）が分かるよう注記する。録画の画面表示が概数（「1.2万」など）のものは、そのままの表記で記載する。計算式で出している値には「（計算値）」と注記する。出典に無い項目は作らず「データなし」と明記する。</p>
+        </div>
+      </div>
+
+      <div class="rep-kpis" aria-label="要点サマリー（主要KPI）">
+        <div class="rep-kpi"><div class="v">1.2万</div><div class="k">閲覧数（30日間）・録画（画面表示のまま・概数）</div></div>
+        <div class="rep-kpi"><div class="v">279</div><div class="k">インタラクション（録画）</div></div>
+        <div class="rep-kpi"><div class="v">+20</div><div class="k">純フォロワー（録画）</div></div>
+        <div class="rep-kpi"><div class="v">176</div><div class="k">フォロワー数（録画）</div></div>
+        <div class="rep-kpi"><div class="v">786</div><div class="k">閲覧者（録画）</div></div>
+        <div class="rep-kpi"><div class="v">1,421</div><div class="k">プロフィールへのアクセス（録画）</div></div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>1. 概要（録画・概要タブ／ダッシュボード表示）</h3>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">閲覧数</td><td class="num">1.2万</td><td class="note">画面表示のまま（概数）。11月1日〜11月30日</td></tr>
+              <tr><td class="k">閲覧者</td><td class="num">786</td><td class="note"></td></tr>
+              <tr><td class="k">閲覧のうちフォロワー</td><td class="num">20.6%</td><td class="note"></td></tr>
+              <tr><td class="k">閲覧のうちフォロワー以外</td><td class="num">79.4%</td><td class="note"></td></tr>
+              <tr><td class="k">インタラクション合計</td><td class="num">279</td><td class="note"></td></tr>
+              <tr><td class="k">プロフィールへのアクセス</td><td class="num">1,421</td><td class="note"></td></tr>
+              <tr><td class="k">自己紹介リンクのタップ数</td><td class="num">9</td><td class="note"></td></tr>
+              <tr><td class="k">新規フォロワー（ダッシュボード）</td><td class="num">25</td><td class="note"></td></tr>
+              <tr><td class="k">純フォロワー（ダッシュボード）</td><td class="num">+20</td><td class="note"></td></tr>
+              <tr><td class="k">11月のシェア数（毎月のまとめ表示）</td><td class="num long">リール動画7件・投稿1件</td><td class="note"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>コンテンツタイプ別（録画）</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">タイプ</th><th scope="col" class="num">閲覧数</th><th scope="col" class="num">インタラクション</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">リール動画</td><td class="num">1万</td><td class="num">231</td><td class="note">閲覧数は画面表示のまま（概数）</td></tr>
+              <tr><td class="k">投稿</td><td class="num">2,282</td><td class="num">48</td><td class="note"></td></tr>
+              <tr><td class="k">ストーリーズ</td><td class="num">0</td><td class="num">データなし</td><td class="note">インタラクションの内訳は出典に記載なし</td></tr>
+              <tr><td class="k">ライブ動画</td><td class="num">0</td><td class="num">データなし</td><td class="note">インタラクションの内訳は出典に記載なし</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note">注記：閲覧数が「1.2万」「1万」と概数表示のため、9月・10月のような精密な合計照合はできない。</p>
+      </div>
+
+      <div class="rep-sec">
+        <h3>2. 上位コンテンツ（投稿管理データ・11月投稿分、再生数順）</h3>
+        <h4>Instagram</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">順</th><th scope="col">内容</th><th scope="col">投稿日</th><th scope="col" class="num">再生数</th><th scope="col" class="num">いいね</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td>「30秒チャレンジ」やってみた！</td><td class="date">11/5</td><td class="num">965</td><td class="num">55</td></tr>
+              <tr><td class="num">2</td><td>部活動の大会・コンテストの成果報告</td><td class="date">11/5</td><td class="num">841</td><td class="num">19</td></tr>
+              <tr><td class="num">3</td><td>食育出前講座を開催しました！</td><td class="date">11/5</td><td class="num">729</td><td class="num">19</td></tr>
+              <tr><td class="num">4</td><td>野球部キャプテン、マネージャーに直撃インタビュー</td><td class="date">11/8</td><td class="num">585</td><td class="num">17</td></tr>
+              <tr><td class="num">5</td><td>先生への30秒チャレンジ 第2弾</td><td class="date">11/18</td><td class="num">537</td><td class="num">24</td></tr>
+              <tr><td class="num">6</td><td>中津東高校クイズ</td><td class="date">11/10</td><td class="num">523</td><td class="num">8</td></tr>
+              <tr><td class="num">7</td><td>先生30秒チャレンジ</td><td class="date">11/26</td><td class="num">426</td><td class="num">20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rep-note">写真投稿（11/2「ソフトテニス部 大分県大会で団体優勝」）は再生数の記録がないため、この順位には入っていない（いいね38）。</p>
+
+        <h4>TikTok（同じ期間の投稿・参考）</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">順</th><th scope="col">内容</th><th scope="col">投稿日</th><th scope="col" class="num">再生数</th><th scope="col" class="num">いいね</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td>野球部のキャプテンとマネージャーにインタビュー</td><td class="date">11/9</td><td class="num">12,000</td><td class="num">165</td></tr>
+              <tr><td class="num">2</td><td>「30秒チャレンジ」やってみた！</td><td class="date">11/5</td><td class="num">9,867</td><td class="num">139</td></tr>
+              <tr><td class="num">3</td><td>中津東高校のことをもっと知って欲しいです</td><td class="date">11/2</td><td class="num">7,689</td><td class="num">82</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-sec rep-sec-big">
+        <h3>3. コンテンツ別の一覧（投稿管理データ・11月投稿分、新しい順・11件）</h3>
+        <ul class="rep-list">
+          <li>内容は投稿管理データのタイトル（キャプション）の先頭を短くしたもの。</li>
+          <li>TikTokのコメント数と、写真投稿の再生数は、投稿管理データに記録がないため「データなし」。</li>
+        </ul>
+        <div class="table-card rep-big-wrap">
+          <table class="rep-bigtable">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">内容</th>
+                <th scope="col">プラットフォーム</th>
+                <th scope="col">種別</th>
+                <th scope="col">投稿日</th>
+                <th scope="col" class="num">再生数</th>
+                <th scope="col" class="num">いいね</th>
+                <th scope="col" class="num">コメント</th>
+              </tr>
+            </thead>
+            <tbody id="repNovTbody"></tbody>
+          </table>
+        </div>
+        <div class="cards rep-cards" id="repNovCards"></div>
+      </div>
+
+      <div class="rep-sec">
+        <h3>4. オーディエンス（録画・オーディエンスタブ、フォロワー属性）</h3>
+        <p class="rep-note">以下はすべてフォロワー属性（リーチしたアカウントの属性ではない）。</p>
+        <h4>フォロワー数</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">フォロワー数</td><td class="num">176</td><td class="note">期間比 +12.8%</td></tr>
+              <tr><td class="k">新規フォロワー</td><td class="num">25</td><td class="note">ダッシュボード表示</td></tr>
+              <tr><td class="k">純フォロワー</td><td class="num">+20</td><td class="note">ダッシュボード表示</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>性別</h4>
+        <div class="rep-panel">
+          <div class="pie-wrap">
+            <svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="フォロワーの性別比率（女性55.3%、男性44.7%）">
+              <path d="M 110 15 A 95 95 0 1 1 78.9 199.8 L 89.7 168.6 A 62 62 0 1 0 110 48 Z" fill="#b02a6e"/>
+              <path d="M 78.9 199.8 A 95 95 0 0 1 110 15 L 110 48 A 62 62 0 0 0 89.7 168.6 Z" fill="#2f7fd1"/>
+              <text x="110" y="108" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">176</text>
+              <text x="110" y="131" text-anchor="middle" font-size="12.5" fill="currentColor">人</text>
+            </svg>
+            <div class="cat-legend">
+              <div class="li"><span class="sw" style="background:#b02a6e"></span><span class="nm">女性</span><span class="vl">55.3%</span></div>
+              <div class="li"><span class="sw" style="background:#2f7fd1"></span><span class="nm">男性</span><span class="vl">44.7%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h4>年齢分布（フォロワー、男女合算の割合）</h4>
+        <div class="rep-panel">
+          <div class="aud-bar-row"><span class="aud-bar-label">13-17</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:52.2%;background:#0e7a6d"></div></div><span class="aud-bar-val">12.9%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">18-24</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:76.1%;background:#0e7a6d"></div></div><span class="aud-bar-val">18.8%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">25-34</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:71.3%;background:#0e7a6d"></div></div><span class="aud-bar-val">17.6%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">35-44</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:85.8%;background:#0e7a6d"></div></div><span class="aud-bar-val">21.2%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">45-54</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:100%;background:#b02a6e"></div></div><span class="aud-bar-val">24.7%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">55-64</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:14.2%;background:#0e7a6d"></div></div><span class="aud-bar-val">3.5%</span></div>
+          <div class="aud-bar-row"><span class="aud-bar-label">65+</span><div class="aud-bar-track"><div class="aud-bar-fill" style="width:4.9%;background:#0e7a6d"></div></div><span class="aud-bar-val">1.2%</span></div>
+          <p class="rep-note">合計 99.9%（計算値：合計）／ 注記：合計99.9%は画面表示の丸め。年齢層ごとの男女別数値は画面に表示されておらず、データなし（バーが女性／男性で色分けされていたのみ）。</p>
+        </div>
+
+        <h4>地域（トップの場所）</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">値</th><th scope="col">注記</th></tr></thead>
+            <tbody>
+              <tr><td class="k">国</td><td>日本 100.0%</td><td class="note"></td></tr>
+              <tr><td class="k">市区町村</td><td>データなし</td><td class="note">「市区町村」タブは録画内で一度も開かれなかったため読み取れず</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>上位の言語（フォロワー）</h4>
+        <div class="table-card">
+          <table>
+            <thead><tr><th scope="col">言語</th><th scope="col" class="num">割合</th></tr></thead>
+            <tbody>
+              <tr><td class="k">日本語</td><td class="num">98.9%</td></tr>
+              <tr><td class="k">中国語</td><td class="num">0.6%</td></tr>
+              <tr><td class="k">ロシア語</td><td class="num">0.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>フォロワーがアクティブな時間</h4>
+        <ul class="rep-list">
+          <li>最もアクティブな時間（画面表示のリスト）：日曜日 18時-21時／月曜日 18時-21時／土曜日 21時-0時</li>
+          <li>時間帯グラフ（日曜タブ、3時間刻み）は棒グラフのみで数値ラベルなし。18時台が最大。時間帯ごとの数値はデータなし（読み取れず）。</li>
+          <li>毎月のまとめ表示「フォロワーへのリーチに最適なタイミング」：月曜 18時〜21時（6〜9 PM）／土曜 21時〜24時（9 PM〜12 AM）／日曜 18時〜21時（6〜9 PM）</li>
+        </ul>
+      </div>
+
+      <div class="rep-sec">
+        <h3>5. データが無かった項目</h3>
+        <ul class="rep-list">
+          <li>コンテンツタイプ別インタラクションのうち、ストーリーズ・ライブ動画の内訳（出典1に記載なし）</li>
+          <li>投稿ごとのシェア数・再投稿数（投稿管理データに記録なし）</li>
+          <li>投稿ごとの保存数（投稿管理データでは全件記録なし）</li>
+          <li>投稿ごとのフォロー数（出典なし）</li>
+          <li>TikTok投稿のコメント数（投稿管理データに記録なし）</li>
+          <li>Instagram写真投稿（11/2）の再生数（投稿管理データに記録なし）</li>
+          <li>市区町村別の地域（録画で「市区町村」タブが開かれなかった）</li>
+          <li>年齢層ごとの男女別割合（画面に数値表示なし）</li>
+          <li>アクティブ時間帯グラフの時間帯ごとの数値（棒グラフのみで数値ラベルなし）</li>
+          <li>1日の再生数の最大・あなたがシェアしたコンテンツ数など、9月・10月にあった概要の詳細項目（録画の読み取り範囲に含まれず）</li>
+        </ul>
+      </div>
+    </div><!-- /repMonth11 -->
+    </div>
+  </section>
+
+  <section id="viewRosokuPosts" hidden>
+    <div class="summary" id="rSummary" aria-label="蝋燭人狼の投稿概要"></div>
+
+    <div class="controls">
+      <div class="tabs" id="rTabs" role="tablist" aria-label="公開状態で切替">
+        <button class="tab" role="tab" data-rstatus="all" aria-selected="true">すべて <span class="cnt" id="rCntAll">55</span></button>
+        <button class="tab" role="tab" data-rstatus="published" aria-selected="false">公開済み <span class="cnt" id="rCntPub">16</span></button>
+        <button class="tab" role="tab" data-rstatus="scheduled" aria-selected="false">公開予定 <span class="cnt" id="rCntSch">39</span></button>
+      </div>
+      <div class="control-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="rq" placeholder="役職名・タイトルで検索" aria-label="役職名・タイトルで検索" />
+        </div>
+        <div class="sortbox">
+          <label for="rTypeSel">種別</label>
+          <select id="rTypeSel" aria-label="種別で絞り込み">
+            <option value="all">すべて</option>
+            <option value="カルーセル">カルーセル</option>
+            <option value="リール">リール</option>
+            <option value="PRリール">PRリール</option>
+          </select>
+          <label for="rSortSel">並び替え</label>
+          <select id="rSortSel" aria-label="並び替えの項目">
+            <option value="date" selected>公開日</option>
+            <option value="views">再生・閲覧数</option>
+            <option value="likes">いいね数</option>
+            <option value="comments">コメント数</option>
+          </select>
+          <button class="dirbtn" id="rDirBtn" type="button" aria-label="並び順を切り替え">昇順 ↑</button>
+        </div>
+      </div>
+      <p class="result-line" id="rResultLine" aria-live="polite"></p>
+    </div>
+
+    <div class="table-card" id="rTableCard">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">サムネイル</th>
+            <th scope="col">公開日時</th>
+            <th scope="col">タイトル</th>
+            <th scope="col">状態</th>
+            <th class="num" scope="col">再生・閲覧</th>
+            <th class="num" scope="col">いいね</th>
+            <th class="num" scope="col">コメント</th>
+            <th scope="col"><span class="sr-only">リンク</span></th>
+          </tr>
+        </thead>
+        <tbody id="rTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="cards" id="rCards"></div>
+
+    <div class="empty" id="rEmpty" hidden>条件に合う投稿がありません。検索語や絞り込みを変えてみてください。</div>
+
+    <footer class="note">
+      <p>数値は週次メトリクス記録（2026年11月30日時点）の値です。「—」は未記録の数値です。カルーセルの数値は閲覧数、リールは再生数です。</p>
+      <p>Threads は Instagram と同じキュー・同じキャプションで、毎日20:00に公開しています。</p>
+    </footer>
+  </section>
+
+  <section id="viewRosokuDash" hidden>
+    <div class="dash-head">
+      <span class="update-badge">毎週月曜日に記録</span>
+      <h2>ダッシュボード</h2>
+      <p>Instagram @rosoku_jinro の週次メトリクス記録（2026年11月30日時点）をもとにした集計です。</p>
+    </div>
+    <div id="rDashBody"></div>
+  </section>
+
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
-var POSTS = [{"no": 60, "platform": "Instagram", "type": "リール", "date": "2026-11-26", "title": "先生30秒チャレンジ【第3弾】スタート！⏱️🔥 今回の主役は、商業科の美しい佐藤先生✨ 「厳しいけど", "views": 426, "likes": 20, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DgMslPeIRjd/", "category": "挑戦", "work": 7}, {"no": 59, "platform": "Instagram", "type": "リール", "date": "2026-11-18", "title": "【先生への30秒チャレンジ 第2弾！⏱️✨】 大好評企画の第2弾がやってきました👏 今回チャレンジし", "views": 537, "likes": 24, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Df4Oftooigl/", "category": "挑戦", "work": 8}, {"no": 58, "platform": "Instagram", "type": "リール", "date": "2026-11-10", "title": "＼ 中津東高校クイズ🎓 ／ 【問題】 中津東高校には『工業科4つ・商業科2つ』がある。 ⭕️マルか❌", "views": 523, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfkIlipIqcs/", "category": "挑戦", "work": 9}, {"no": 57, "platform": "Instagram", "type": "リール", "date": "2026-11-08", "title": "【突撃インタビュー🎤】 大分県立中津東高校 野球部キャプテン、マネージャーに直撃⚾️ 野球部の魅力や", "views": 585, "likes": 17, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfeqTQ5IJWx/", "category": "学校紹介", "work": 4}, {"no": 56, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️ 今回は、いつもお世話になっている先生に「30秒で何問質問に答", "views": 965, "likes": 55, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfW7QUKos-I/", "category": "挑戦", "work": 3}, {"no": 55, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "【食育出前講座を開催しました！】 中津市の食文化を学び、栄養バランスを実践する食育講座を開催！ 漁協", "views": 729, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfWRwikIXXU/", "category": "学校紹介", "work": 10}, {"no": 54, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "最近行われた部活動の大会やコンテストなど、日頃の努力の成果を発揮し、素晴らしい成績を収めました！ 文", "views": 841, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfV1AGizqFe/", "category": "学校紹介", "work": 11}, {"no": 52, "platform": "Instagram", "type": "リール", "date": "2026-10-30", "title": "またまたクイズです🫡 中津東高校の校訓はどれでしょう😳", "views": 672, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfHjzYMzicn/", "category": "挑戦", "work": 6}, {"no": 51, "platform": "Instagram", "type": "リール", "date": "2026-10-28", "title": "またまたクイズです‼️ 中津東高等学校として開校した年はいつでしょうか😊 ぜひ答えてみてください‼️", "views": 510, "likes": 15, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfCT3kOoewq/", "category": "挑戦", "work": 5}, {"no": 50, "platform": "Instagram", "type": "リール", "date": "2026-10-27", "title": "中津東高校の教室紹介！✨️ 今日は多目的教室を紹介します！ ⁡", "views": 623, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De_qmv8TJjO/", "category": "学校紹介", "work": 12}, {"no": 49, "platform": "Instagram", "type": "リール", "date": "2026-10-26", "title": "中津東高校の教室紹介！✨️ 今日は総合実践室を紹介します！ ⁡", "views": 618, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De9HYjRIiEP/", "category": "学校紹介", "work": 13}, {"no": 48, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "今日はからフェスなのでからあげクイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 590, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De6QOIOIEpV/", "category": "挑戦", "work": 14}, {"no": 47, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "中津東高校クイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 704, "likes": 15, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De5uQ7gIq90/", "category": "挑戦", "work": 15}, {"no": 46, "platform": "Instagram", "type": "リール", "date": "2026-10-21", "title": "今回は中津東高校のソフトテニス部に突撃インタビューしてみました‼️ ソフトテニス部は日々努力して多く", "views": 762, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DewQcqToPjP/", "category": "学校紹介", "work": 16}, {"no": 45, "platform": "Instagram", "type": "リール", "date": "2026-10-17", "title": "✨中津東高校オリジナルキャラクター✨ こんにちは‼️ 中津東高校マーケティング部です😊 オリジナルキ", "views": 729, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DelzKEqIgCZ/", "category": "挑戦", "work": 17}, {"no": 44, "platform": "Instagram", "type": "リール", "date": "2026-10-14", "title": "📣✨中津東高校オリジナルキャラクター総選挙✨ こんにちは‼️ 中津東高校マーケティング部です😊 8月", "views": 1237, "likes": 8, "comments": 2, "saves": null, "url": "https://www.instagram.com/reel/Ded3c-soPGd/", "category": "挑戦", "work": 18}, {"no": 43, "platform": "Instagram", "type": "リール", "date": "2026-10-10", "title": "本日10月10日(土)、中津東高校の「中学生体験入学」を実施しました！ 秋晴れの心地よい気候の中、本", "views": 1082, "likes": 25, "comments": 2, "saves": null, "url": "https://www.instagram.com/reel/DeTCwH7zd0C/", "category": "学校紹介", "work": 19}, {"no": 42, "platform": "Instagram", "type": "リール", "date": "2026-10-08", "title": "こんにちは‼️ ⁡ 中津東高校では8月からオリジナルキャラクターの 制作をおこなっています✨️ ⁡ ", "views": 1389, "likes": 18, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeOcQpiTxe_/", "category": "挑戦", "work": 2}, {"no": 41, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "中津東高校クイズ😊当たってた人はぜひいいね👍してください🙋‍♀️", "views": 752, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeMSXz6z0lp/", "category": "挑戦", "work": 20}, {"no": 40, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "体育祭は終わってしまいましたが、放課後の演舞の様子も生徒が作成してくれました😳😳 当日はどの学科も素", "views": 1047, "likes": 33, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeMRJV-zpDF/", "category": "エンタメ", "work": 21}, {"no": 39, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "機械科演舞⚜️", "views": 1405, "likes": 27, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeJsOlzTuNl/", "category": "エンタメ", "work": 22}, {"no": 38, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "電気が演舞⚜️", "views": 1243, "likes": 34, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeJlXrBTfIk/", "category": "エンタメ", "work": 23}, {"no": 37, "platform": "Instagram", "type": "リール", "date": "2026-10-04", "title": "土木科演舞⚜️", "views": 1394, "likes": 37, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeEQcBSzpzx/", "category": "エンタメ", "work": 24}, {"no": 36, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス会計科演舞⚜️", "views": 1538, "likes": 31, "comments": 1, "saves": null, "url": "https://www.instagram.com/reel/DeC9HvPTTIR/", "category": "エンタメ", "work": 25}, {"no": 35, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "生産システム科演舞⚜️", "views": 1273, "likes": 30, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeBopw6Tkha/", "category": "エンタメ", "work": 26}, {"no": 34, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス情報科演舞⚜️", "views": 1327, "likes": 27, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeAk0JuzTzG/", "category": "エンタメ", "work": 27}, {"no": 33, "platform": "Instagram", "type": "リール", "date": "2026-10-02", "title": "一瞬の静寂からのスタートダッシュ。 これまでの練習の成果をぶつける、生徒たちの真剣な表情が最高にカッ", "views": 1477, "likes": 30, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dd-LKWYzbBm/", "category": "学校紹介", "work": 28}, {"no": 32, "platform": "Instagram", "type": "リール", "date": "2026-09-28", "title": "いよいよ今週末‼️中津東高校体育大会 放課後も一生懸命応援団が演舞の練習をしています😳 6学科の迫力", "views": 1237, "likes": 24, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dd0_uKJz2qH/", "category": "エンタメ", "work": 29}, {"no": 31, "platform": "Instagram", "type": "リール", "date": "2026-09-26", "title": "🎤中津東高校の魅力、生徒に直撃インタビュー！ 普段の学校生活や中津東ならではの「良いところ」を、生徒", "views": 1405, "likes": 34, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Ddu2An2Tl4A/", "category": "学校紹介", "work": 30}, {"no": 30, "platform": "Instagram", "type": "リール", "date": "2026-09-24", "title": "大分県立中津東高等学校の部活動は、運動部、文化部のほか、専門高校（工業科・商業科）の特性を活かした工", "views": 1025, "likes": 12, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdqYU8MTE0e/", "category": "学校紹介", "work": 31}, {"no": 29, "platform": "Instagram", "type": "リール", "date": "2026-09-20", "title": "ローカル・インパクト発掘事業報告会に参加しました！ 中津青年会議所主催の報告会で、本校生徒が地域の方", "views": 830, "likes": 9, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdfyCPlz35Z/", "category": "学校紹介", "work": 32}, {"no": 28, "platform": "Instagram", "type": "リール", "date": "2026-09-18", "title": "本日、体育大会の勝利を誓う「学科別結団式」が行われました！各学科のリーダーたちによる熱い決意表明のあ", "views": 1766, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdavMAPzu-r/", "category": "学校紹介", "work": 33}, {"no": 27, "platform": "Instagram", "type": "リール", "date": "2026-09-09", "title": "撮影の裏側公開！（ダンス撮影の裏側）", "views": 1436, "likes": 26, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdFXX6-ztfT/", "category": "エンタメ", "work": 34}, {"no": 26, "platform": "Instagram", "type": "リール", "date": "2026-09-07", "title": "現在、中津東高校のキャラクター作成にマーケティング部が頑張ってくれています💪 ⁡ 講座で学んだことを", "views": 1117, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dc_EAleTxSZ/", "category": "挑戦", "work": 35}, {"no": 25, "platform": "Instagram", "type": "リール", "date": "2026-09-02", "title": "中津東高等学校でたくさんの思い出作りませんか？😳 ぜひ沢山フォローしてください🙏", "views": 3569, "likes": 67, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dcx49lmzjXa/", "category": "学校紹介", "work": 36}, {"no": 24, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "書道という伝統文化の美しさと、専門学科の最先端のものづくり・研究の力。中津東の多様性と強みが爆発した", "views": 1178, "likes": 13, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvKpeuouFQ/", "category": "学校紹介", "work": 37}, {"no": 23, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "「大分県高等学校ロボット競技大会」にて、中津東高のロボットたちが大躍進を見せてくれました！日頃の試行", "views": 928, "likes": 13, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvJA2DoMZW/", "category": "学校紹介", "work": 38}, {"no": 22, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【W受賞のご報告＆感謝】この夏、私たちの挑戦が大きな形となりました！沖縄の素晴らしい舞台で、中津東ら", "views": 934, "likes": 9, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvHbUYIFbb/", "category": "学校紹介", "work": 39}, {"no": 21, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】中津東高校マーケティング部、全国大会へ！日頃の研究とチームの絆が結実し、素晴らしい結果", "views": 1025, "likes": 18, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvFJQmIokv/", "category": "学校紹介", "work": 40}, {"no": 20, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】ワープロ競技大会 九州＆全国の舞台で輝く！日頃の努力が実を結び、素晴らしい結果を残すこ", "views": 960, "likes": 16, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvClmCIzoB/", "category": "学校紹介", "work": 41}, {"no": 19, "platform": "Instagram", "type": "リール", "date": "2026-08-26", "title": "💻 先生たちが本気で「生成AI」を学ぶ！ 💻 校内で【教員向け生成AI研修】を実施しました✨「学校で", "views": 1158, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcfeH35IjVw/", "category": "学校紹介", "work": 42}, {"no": 18, "platform": "Instagram", "type": "リール", "date": "2026-08-25", "title": "こんにちは！ 今日の動画は中津東高校の校内ツアー‼️✨️ ⁡ 第1パソコン室はこの日は空いてませんで", "views": 1198, "likes": 22, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dcc3L7WIhOg/", "category": "学校紹介", "work": 43}, {"no": 17, "platform": "Instagram", "type": "リール", "date": "2026-08-23", "title": "🏆 大分県高校ロボット競技大会 🏆 中津東ロボット部、1位〜3位を独占受賞しました！🥇🥈🥉これまで応", "views": 944, "likes": 10, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcX7tHOoqS0/", "category": "学校紹介", "work": 44}, {"no": 16, "platform": "Instagram", "type": "リール", "date": "2026-08-21", "title": "中津東高校はなんとトイレも綺麗🤩 綺麗な手洗い場と音姫までついています😌 綺麗なトイレを伝えたいと、", "views": 1385, "likes": 16, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcS824co1YK/", "category": "学校紹介", "work": 45}, {"no": 15, "platform": "Instagram", "type": "リール", "date": "2026-08-20", "title": "今日は体育館を紹介します‼️ 空調設備も整っており、暑い夏でも快適に集会が行われます😳 中津東高校で", "views": 1485, "likes": 22, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcQLCMuI5TH/", "category": "学校紹介", "work": 46}, {"no": 12, "platform": "Instagram", "type": "リール", "date": "2026-08-19", "title": "みなさんに中津東高校を知ってもらうために学校紹介動画をマーケティング部が作成しました‼️ 今日から沢", "views": 945, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcM94V_o4aC/", "category": "学校紹介", "work": 1}, {"no": 53, "platform": "Instagram", "type": "写真", "date": "2026-11-02", "title": "🎾🏆 【10年ぶりの快挙！ソフトテニス部 大分県大会で団体優勝！】 🏆🎾 本校ソフトテニス部が、大分", "views": null, "likes": 38, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DfPGkCkIcKt/", "category": null}, {"no": 14, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "大分県高等学校ロボット競技大会への出場に向けて最終調整中！毎日1分1秒を惜しんでマシンを動かしていま", "views": null, "likes": 5, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQN3b2GDgS/", "category": null}, {"no": 13, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "最近職員室では、３年生が先生方に面接練習のアポイントを取りに訪れる姿が頻繁に見られます！驚くほど礼儀", "views": null, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQMo-KGChs/", "category": null}, {"no": 11, "platform": "Instagram", "type": "写真", "date": "2026-08-19", "title": "久しぶりのクラスメイトと、あちこちで会話が弾んだひと時でした。「課題終わった？」など話しながら、きっ", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQKn4RoV25/", "category": null}, {"no": 10, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-17", "title": "【卓球部！一球入魂！】今日の練習風景をお届けします 実力アップに向けて、基礎打ちから一人ひとりが課題", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcKnwcQmN3n/", "category": null}, {"no": 9, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "8月4日・5日、東京都で開催された「高校生ボランティア・アワード2026」に、本校「からエネプロジェ", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcFb7cYmLdU/", "category": null}, {"no": 8, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "6月27日（土）、中津東高校の生徒たちが中津市議会を訪れ、これまで研究を重ねてきた「からエネ」につい", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcFZL8MGHah/", "category": null}, {"no": 7, "platform": "Instagram", "type": "写真", "date": "2026-08-15", "title": "7月19日（日）、大分県課題研究発表会。 工業科と商業科が連携して取り組んできた「からエネ」が、**", "views": null, "likes": 8, "comments": 1, "saves": null, "url": "https://www.instagram.com/p/DcFYWP9mBCx/", "category": null}, {"no": 6, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-06", "title": "いよいよ明日から、新チーム最初の公式戦となる「県北久大支部予選」が幕を開けます！新体制となってから、", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbuiH7eGKV1/", "category": null}, {"no": 5, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-04", "title": "【南九州小編成吹奏楽コンテストに向けて最後の追い込み練習中！】部員一丸となって、中津東らしい最高の音", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/Dbpeg4nmEHF/", "category": null}, {"no": 4, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-03", "title": "【猛暑✕重機✕土木科3年生＝熱血実習中！】 「小型車両系建設機械」の実技講習がスタート！立っているだ", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbmbWb6mCy3/", "category": null}, {"no": 3, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-02", "title": "【令和8年熊本地震 街頭募金活動】 この度の熊本地震により被災された皆様に心よりお見舞い申し上げます", "views": null, "likes": 7, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbkF3F2GC0_/", "category": null}, {"no": 2, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-30", "title": "野球部新チーム素敵な行動 本日午後2時前、猛暑のなか練習直後にもかかわらず、野球部の新チームが、校内", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbckJ-gmG9I/", "category": null}, {"no": 1, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-29", "title": "夏休み中も元気に活動しているソフトテニス部です。コートいっぱいに響く大きな声を出しながら、厳しい練習", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbZsa_iGEek/", "category": null}, {"no": 13, "platform": "TikTok", "type": "動画", "date": "2026-11-09", "title": "野球部のキャプテンとマネージャーにインタビュー🎤 ご協力ありがとうございました😊", "views": 12000, "likes": 165, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7705912746973334804", "category": "学校紹介", "work": 4}, {"no": 12, "platform": "TikTok", "type": "動画", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️", "views": 9867, "likes": 139, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7704666758153522438", "category": "挑戦", "work": 3}, {"no": 11, "platform": "TikTok", "type": "動画", "date": "2026-11-02", "title": "中津東高校のことをもっと知って欲しいです🙋‍♀️", "views": 7689, "likes": 82, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7703540438774615317", "category": "学校紹介", "work": 6}, {"no": 10, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "ぜひ答えてみてね‼️（クイズ）", "views": 6698, "likes": 54, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7701678888912424213", "category": "挑戦", "work": 5}, {"no": 9, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "中津東高校のいいところ（マーケティング部）", "views": 5006, "likes": 54, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7701678595290320149", "category": "学校紹介", "work": 47}, {"no": 8, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "アンケートのご協力もありがとうございました😊", "views": 4330, "likes": 41, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7698705971245223189", "category": "学校紹介", "work": 48}, {"no": 7, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "中津東高校のキャラクター作成を頑張ってくれています‼️", "views": 2595, "likes": 12, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7698705652079725825", "category": "挑戦", "work": 49}, {"no": 6, "platform": "TikTok", "type": "動画", "date": "2026-10-18", "title": "中津東高校の部活動の様子です！", "views": 15000, "likes": 166, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7697783348655050005", "category": "学校紹介", "work": 50}, {"no": 5, "platform": "TikTok", "type": "動画", "date": "2026-10-11", "title": "体育祭", "views": 14000, "likes": 221, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7695333834618883348", "category": "学校紹介", "work": 51}, {"no": 4, "platform": "TikTok", "type": "動画", "date": "2026-10-08", "title": "こんにちは‼️ 中津東高校では8月からオリジナルキャラクター作成を行っています👏", "views": 4980, "likes": 47, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7694261497081498900", "category": "挑戦", "work": 2}, {"no": 3, "platform": "TikTok", "type": "動画", "date": "2026-10-07", "title": "クイズチャレンジ", "views": 7501, "likes": 65, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7693887637815332116", "category": "挑戦", "work": 20}, {"no": 2, "platform": "TikTok", "type": "動画", "date": "2026-10-01", "title": "ダンス", "views": 8754, "likes": 79, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7691641473250397461", "category": "エンタメ", "work": 53}, {"no": 1, "platform": "TikTok", "type": "動画", "date": "2026-08-19", "title": "中津東高校 学校紹介", "views": 8772, "likes": 105, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7675697705791884565", "category": "学校紹介", "work": 1}];
+var POSTS = [{"no": 15, "platform": "TikTok", "type": "動画", "date": "2026-12-14", "title": "女子バレーボール部に突撃インタビュー！（投稿日未確認・12/14確認）", "views": 4629, "likes": null, "comments": null, "saves": null, "url": "https://www.tiktok.com/@nakatsu_higashi", "thumb": "", "category": "学校紹介", "work": null}, {"no": 14, "platform": "TikTok", "type": "動画", "date": "2026-12-14", "title": "新規投稿（4人・タイトル未確認・12/14確認）", "views": 22000, "likes": null, "comments": null, "saves": null, "url": "https://www.tiktok.com/@nakatsu_higashi", "thumb": "", "category": "エンタメ", "work": null}, {"no": 60, "platform": "Instagram", "type": "リール", "date": "2026-11-26", "title": "先生30秒チャレンジ【第3弾】スタート！⏱️🔥 今回の主役は、商業科の美しい佐藤先生✨ 「厳しいけど", "views": 426, "likes": 20, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DgMslPeIRjd/", "thumb": "", "category": "挑戦", "work": 7}, {"no": 59, "platform": "Instagram", "type": "リール", "date": "2026-11-18", "title": "【先生への30秒チャレンジ 第2弾！⏱️✨】 大好評企画の第2弾がやってきました👏 今回チャレンジし", "views": 537, "likes": 24, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Df4Oftooigl/", "thumb": "", "category": "挑戦", "work": 8}, {"no": 58, "platform": "Instagram", "type": "リール", "date": "2026-11-10", "title": "＼ 中津東高校クイズ🎓 ／ 【問題】 中津東高校には『工業科4つ・商業科2つ』がある。 ⭕️マルか❌", "views": 523, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfkIlipIqcs/", "thumb": "", "category": "挑戦", "work": 9}, {"no": 57, "platform": "Instagram", "type": "リール", "date": "2026-11-08", "title": "【突撃インタビュー🎤】 大分県立中津東高校 野球部キャプテン、マネージャーに直撃⚾️ 野球部の魅力や", "views": 585, "likes": 17, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfeqTQ5IJWx/", "thumb": "", "category": "学校紹介", "work": 4}, {"no": 56, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️ 今回は、いつもお世話になっている先生に「30秒で何問質問に答", "views": 965, "likes": 55, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfW7QUKos-I/", "thumb": "", "category": "挑戦", "work": 3}, {"no": 55, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "【食育出前講座を開催しました！】 中津市の食文化を学び、栄養バランスを実践する食育講座を開催！ 漁協", "views": 729, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfWRwikIXXU/", "thumb": "", "category": "学校紹介", "work": 10}, {"no": 54, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "最近行われた部活動の大会やコンテストなど、日頃の努力の成果を発揮し、素晴らしい成績を収めました！ 文", "views": 841, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfV1AGizqFe/", "thumb": "", "category": "学校紹介", "work": 11}, {"no": 52, "platform": "Instagram", "type": "リール", "date": "2026-10-30", "title": "またまたクイズです🫡 中津東高校の校訓はどれでしょう😳", "views": 672, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfHjzYMzicn/", "thumb": "", "category": "挑戦", "work": 6}, {"no": 51, "platform": "Instagram", "type": "リール", "date": "2026-10-28", "title": "またまたクイズです‼️ 中津東高等学校として開校した年はいつでしょうか😊 ぜひ答えてみてください‼️", "views": 510, "likes": 15, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DfCT3kOoewq/", "thumb": "", "category": "挑戦", "work": 5}, {"no": 50, "platform": "Instagram", "type": "リール", "date": "2026-10-27", "title": "中津東高校の教室紹介！✨️ 今日は多目的教室を紹介します！ ⁡", "views": 623, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De_qmv8TJjO/", "thumb": "", "category": "学校紹介", "work": 12}, {"no": 49, "platform": "Instagram", "type": "リール", "date": "2026-10-26", "title": "中津東高校の教室紹介！✨️ 今日は総合実践室を紹介します！ ⁡", "views": 618, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De9HYjRIiEP/", "thumb": "", "category": "学校紹介", "work": 13}, {"no": 48, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "今日はからフェスなのでからあげクイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 590, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De6QOIOIEpV/", "thumb": "", "category": "挑戦", "work": 14}, {"no": 47, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "中津東高校クイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 704, "likes": 15, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/De5uQ7gIq90/", "thumb": "", "category": "挑戦", "work": 15}, {"no": 46, "platform": "Instagram", "type": "リール", "date": "2026-10-21", "title": "今回は中津東高校のソフトテニス部に突撃インタビューしてみました‼️ ソフトテニス部は日々努力して多く", "views": 762, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DewQcqToPjP/", "thumb": "", "category": "学校紹介", "work": 16}, {"no": 45, "platform": "Instagram", "type": "リール", "date": "2026-10-17", "title": "✨中津東高校オリジナルキャラクター✨ こんにちは‼️ 中津東高校マーケティング部です😊 オリジナルキ", "views": 729, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DelzKEqIgCZ/", "thumb": "", "category": "挑戦", "work": 17}, {"no": 44, "platform": "Instagram", "type": "リール", "date": "2026-10-14", "title": "📣✨中津東高校オリジナルキャラクター総選挙✨ こんにちは‼️ 中津東高校マーケティング部です😊 8月", "views": 1237, "likes": 8, "comments": 2, "saves": null, "url": "https://www.instagram.com/reel/Ded3c-soPGd/", "thumb": "", "category": "挑戦", "work": 18}, {"no": 43, "platform": "Instagram", "type": "リール", "date": "2026-10-10", "title": "本日10月10日(土)、中津東高校の「中学生体験入学」を実施しました！ 秋晴れの心地よい気候の中、本", "views": 1082, "likes": 25, "comments": 2, "saves": null, "url": "https://www.instagram.com/reel/DeTCwH7zd0C/", "thumb": "", "category": "学校紹介", "work": 19}, {"no": 42, "platform": "Instagram", "type": "リール", "date": "2026-10-08", "title": "こんにちは‼️ ⁡ 中津東高校では8月からオリジナルキャラクターの 制作をおこなっています✨️ ⁡ ", "views": 1389, "likes": 18, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeOcQpiTxe_/", "thumb": "", "category": "挑戦", "work": 2}, {"no": 41, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "中津東高校クイズ😊当たってた人はぜひいいね👍してください🙋‍♀️", "views": 752, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeMSXz6z0lp/", "thumb": "", "category": "挑戦", "work": 20}, {"no": 40, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "体育祭は終わってしまいましたが、放課後の演舞の様子も生徒が作成してくれました😳😳 当日はどの学科も素", "views": 1047, "likes": 33, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeMRJV-zpDF/", "thumb": "", "category": "エンタメ", "work": 21}, {"no": 39, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "機械科演舞⚜️", "views": 1405, "likes": 27, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeJsOlzTuNl/", "thumb": "", "category": "エンタメ", "work": 22}, {"no": 38, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "電気が演舞⚜️", "views": 1243, "likes": 34, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeJlXrBTfIk/", "thumb": "", "category": "エンタメ", "work": 23}, {"no": 37, "platform": "Instagram", "type": "リール", "date": "2026-10-04", "title": "土木科演舞⚜️", "views": 1394, "likes": 37, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeEQcBSzpzx/", "thumb": "", "category": "エンタメ", "work": 24}, {"no": 36, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス会計科演舞⚜️", "views": 1538, "likes": 31, "comments": 1, "saves": null, "url": "https://www.instagram.com/reel/DeC9HvPTTIR/", "thumb": "", "category": "エンタメ", "work": 25}, {"no": 35, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "生産システム科演舞⚜️", "views": 1273, "likes": 30, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeBopw6Tkha/", "thumb": "", "category": "エンタメ", "work": 26}, {"no": 34, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス情報科演舞⚜️", "views": 1327, "likes": 27, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DeAk0JuzTzG/", "thumb": "", "category": "エンタメ", "work": 27}, {"no": 33, "platform": "Instagram", "type": "リール", "date": "2026-10-02", "title": "一瞬の静寂からのスタートダッシュ。 これまでの練習の成果をぶつける、生徒たちの真剣な表情が最高にカッ", "views": 1477, "likes": 30, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dd-LKWYzbBm/", "thumb": "", "category": "学校紹介", "work": 28}, {"no": 32, "platform": "Instagram", "type": "リール", "date": "2026-09-28", "title": "いよいよ今週末‼️中津東高校体育大会 放課後も一生懸命応援団が演舞の練習をしています😳 6学科の迫力", "views": 1237, "likes": 24, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dd0_uKJz2qH/", "thumb": "", "category": "エンタメ", "work": 29}, {"no": 31, "platform": "Instagram", "type": "リール", "date": "2026-09-26", "title": "🎤中津東高校の魅力、生徒に直撃インタビュー！ 普段の学校生活や中津東ならではの「良いところ」を、生徒", "views": 1405, "likes": 34, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Ddu2An2Tl4A/", "thumb": "", "category": "学校紹介", "work": 30}, {"no": 30, "platform": "Instagram", "type": "リール", "date": "2026-09-24", "title": "大分県立中津東高等学校の部活動は、運動部、文化部のほか、専門高校（工業科・商業科）の特性を活かした工", "views": 1025, "likes": 12, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdqYU8MTE0e/", "thumb": "", "category": "学校紹介", "work": 31}, {"no": 29, "platform": "Instagram", "type": "リール", "date": "2026-09-20", "title": "ローカル・インパクト発掘事業報告会に参加しました！ 中津青年会議所主催の報告会で、本校生徒が地域の方", "views": 830, "likes": 9, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdfyCPlz35Z/", "thumb": "", "category": "学校紹介", "work": 32}, {"no": 28, "platform": "Instagram", "type": "リール", "date": "2026-09-18", "title": "本日、体育大会の勝利を誓う「学科別結団式」が行われました！各学科のリーダーたちによる熱い決意表明のあ", "views": 1766, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdavMAPzu-r/", "thumb": "", "category": "学校紹介", "work": 33}, {"no": 27, "platform": "Instagram", "type": "リール", "date": "2026-09-09", "title": "撮影の裏側公開！（ダンス撮影の裏側）", "views": 1436, "likes": 26, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DdFXX6-ztfT/", "thumb": "", "category": "エンタメ", "work": 34}, {"no": 26, "platform": "Instagram", "type": "リール", "date": "2026-09-07", "title": "現在、中津東高校のキャラクター作成にマーケティング部が頑張ってくれています💪 ⁡ 講座で学んだことを", "views": 1117, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dc_EAleTxSZ/", "thumb": "", "category": "挑戦", "work": 35}, {"no": 25, "platform": "Instagram", "type": "リール", "date": "2026-09-02", "title": "中津東高等学校でたくさんの思い出作りませんか？😳 ぜひ沢山フォローしてください🙏", "views": 3569, "likes": 67, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dcx49lmzjXa/", "thumb": "", "category": "学校紹介", "work": 36}, {"no": 24, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "書道という伝統文化の美しさと、専門学科の最先端のものづくり・研究の力。中津東の多様性と強みが爆発した", "views": 1178, "likes": 13, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvKpeuouFQ/", "thumb": "", "category": "学校紹介", "work": 37}, {"no": 23, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "「大分県高等学校ロボット競技大会」にて、中津東高のロボットたちが大躍進を見せてくれました！日頃の試行", "views": 928, "likes": 13, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvJA2DoMZW/", "thumb": "", "category": "学校紹介", "work": 38}, {"no": 22, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【W受賞のご報告＆感謝】この夏、私たちの挑戦が大きな形となりました！沖縄の素晴らしい舞台で、中津東ら", "views": 934, "likes": 9, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvHbUYIFbb/", "thumb": "", "category": "学校紹介", "work": 39}, {"no": 21, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】中津東高校マーケティング部、全国大会へ！日頃の研究とチームの絆が結実し、素晴らしい結果", "views": 1025, "likes": 18, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvFJQmIokv/", "thumb": "", "category": "学校紹介", "work": 40}, {"no": 20, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】ワープロ競技大会 九州＆全国の舞台で輝く！日頃の努力が実を結び、素晴らしい結果を残すこ", "views": 960, "likes": 16, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcvClmCIzoB/", "thumb": "", "category": "学校紹介", "work": 41}, {"no": 19, "platform": "Instagram", "type": "リール", "date": "2026-08-26", "title": "💻 先生たちが本気で「生成AI」を学ぶ！ 💻 校内で【教員向け生成AI研修】を実施しました✨「学校で", "views": 1158, "likes": 19, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcfeH35IjVw/", "thumb": "", "category": "学校紹介", "work": 42}, {"no": 18, "platform": "Instagram", "type": "リール", "date": "2026-08-25", "title": "こんにちは！ 今日の動画は中津東高校の校内ツアー‼️✨️ ⁡ 第1パソコン室はこの日は空いてませんで", "views": 1198, "likes": 22, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/Dcc3L7WIhOg/", "thumb": "", "category": "学校紹介", "work": 43}, {"no": 17, "platform": "Instagram", "type": "リール", "date": "2026-08-23", "title": "🏆 大分県高校ロボット競技大会 🏆 中津東ロボット部、1位〜3位を独占受賞しました！🥇🥈🥉これまで応", "views": 944, "likes": 10, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcX7tHOoqS0/", "thumb": "", "category": "学校紹介", "work": 44}, {"no": 16, "platform": "Instagram", "type": "リール", "date": "2026-08-21", "title": "中津東高校はなんとトイレも綺麗🤩 綺麗な手洗い場と音姫までついています😌 綺麗なトイレを伝えたいと、", "views": 1385, "likes": 16, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcS824co1YK/", "thumb": "", "category": "学校紹介", "work": 45}, {"no": 15, "platform": "Instagram", "type": "リール", "date": "2026-08-20", "title": "今日は体育館を紹介します‼️ 空調設備も整っており、暑い夏でも快適に集会が行われます😳 中津東高校で", "views": 1485, "likes": 22, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcQLCMuI5TH/", "thumb": "", "category": "学校紹介", "work": 46}, {"no": 12, "platform": "Instagram", "type": "リール", "date": "2026-08-19", "title": "みなさんに中津東高校を知ってもらうために学校紹介動画をマーケティング部が作成しました‼️ 今日から沢", "views": 945, "likes": 21, "comments": 0, "saves": null, "url": "https://www.instagram.com/reel/DcM94V_o4aC/", "thumb": "", "category": "学校紹介", "work": 1}, {"no": 53, "platform": "Instagram", "type": "写真", "date": "2026-11-02", "title": "🎾🏆 【10年ぶりの快挙！ソフトテニス部 大分県大会で団体優勝！】 🏆🎾 本校ソフトテニス部が、大分", "views": null, "likes": 38, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DfPGkCkIcKt/", "thumb": "", "category": null, "work": null}, {"no": 14, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "大分県高等学校ロボット競技大会への出場に向けて最終調整中！毎日1分1秒を惜しんでマシンを動かしていま", "views": null, "likes": 5, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQN3b2GDgS/", "thumb": "", "category": null, "work": null}, {"no": 13, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "最近職員室では、３年生が先生方に面接練習のアポイントを取りに訪れる姿が頻繁に見られます！驚くほど礼儀", "views": null, "likes": 14, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQMo-KGChs/", "thumb": "", "category": null, "work": null}, {"no": 11, "platform": "Instagram", "type": "写真", "date": "2026-08-19", "title": "久しぶりのクラスメイトと、あちこちで会話が弾んだひと時でした。「課題終わった？」など話しながら、きっ", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcQKn4RoV25/", "thumb": "", "category": null, "work": null}, {"no": 10, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-17", "title": "【卓球部！一球入魂！】今日の練習風景をお届けします 実力アップに向けて、基礎打ちから一人ひとりが課題", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcKnwcQmN3n/", "thumb": "", "category": null, "work": null}, {"no": 9, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "8月4日・5日、東京都で開催された「高校生ボランティア・アワード2026」に、本校「からエネプロジェ", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcFb7cYmLdU/", "thumb": "", "category": null, "work": null}, {"no": 8, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "6月27日（土）、中津東高校の生徒たちが中津市議会を訪れ、これまで研究を重ねてきた「からエネ」につい", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DcFZL8MGHah/", "thumb": "", "category": null, "work": null}, {"no": 7, "platform": "Instagram", "type": "写真", "date": "2026-08-15", "title": "7月19日（日）、大分県課題研究発表会。 工業科と商業科が連携して取り組んできた「からエネ」が、**", "views": null, "likes": 8, "comments": 1, "saves": null, "url": "https://www.instagram.com/p/DcFYWP9mBCx/", "thumb": "", "category": null, "work": null}, {"no": 6, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-06", "title": "いよいよ明日から、新チーム最初の公式戦となる「県北久大支部予選」が幕を開けます！新体制となってから、", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbuiH7eGKV1/", "thumb": "", "category": null, "work": null}, {"no": 5, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-04", "title": "【南九州小編成吹奏楽コンテストに向けて最後の追い込み練習中！】部員一丸となって、中津東らしい最高の音", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/Dbpeg4nmEHF/", "thumb": "", "category": null, "work": null}, {"no": 4, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-03", "title": "【猛暑✕重機✕土木科3年生＝熱血実習中！】 「小型車両系建設機械」の実技講習がスタート！立っているだ", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbmbWb6mCy3/", "thumb": "", "category": null, "work": null}, {"no": 3, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-02", "title": "【令和8年熊本地震 街頭募金活動】 この度の熊本地震により被災された皆様に心よりお見舞い申し上げます", "views": null, "likes": 7, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbkF3F2GC0_/", "thumb": "", "category": null, "work": null}, {"no": 2, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-30", "title": "野球部新チーム素敵な行動 本日午後2時前、猛暑のなか練習直後にもかかわらず、野球部の新チームが、校内", "views": null, "likes": 8, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbckJ-gmG9I/", "thumb": "", "category": null, "work": null}, {"no": 1, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-29", "title": "夏休み中も元気に活動しているソフトテニス部です。コートいっぱいに響く大きな声を出しながら、厳しい練習", "views": null, "likes": 6, "comments": 0, "saves": null, "url": "https://www.instagram.com/p/DbZsa_iGEek/", "thumb": "", "category": null, "work": null}, {"no": 13, "platform": "TikTok", "type": "動画", "date": "2026-11-09", "title": "野球部のキャプテンとマネージャーにインタビュー🎤 ご協力ありがとうございました😊", "views": 16000, "likes": 165, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7705912746973334804", "thumb": "", "category": "学校紹介", "work": 4}, {"no": 12, "platform": "TikTok", "type": "動画", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️", "views": 14000, "likes": 139, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7704666758153522438", "thumb": "", "category": "挑戦", "work": 3}, {"no": 11, "platform": "TikTok", "type": "動画", "date": "2026-11-02", "title": "中津東高校のことをもっと知って欲しいです🙋‍♀️", "views": 10000, "likes": 82, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7703540438774615317", "thumb": "", "category": "学校紹介", "work": 6}, {"no": 10, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "ぜひ答えてみてね‼️（クイズ）", "views": 8732, "likes": 54, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7701678888912424213", "thumb": "", "category": "挑戦", "work": 5}, {"no": 9, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "中津東高校のいいところ（マーケティング部）", "views": 6588, "likes": 54, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7701678595290320149", "thumb": "", "category": "学校紹介", "work": 47}, {"no": 8, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "アンケートのご協力もありがとうございました😊", "views": 5584, "likes": 41, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7698705971245223189", "thumb": "", "category": "学校紹介", "work": 48}, {"no": 7, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "中津東高校のキャラクター作成を頑張ってくれています‼️", "views": 3623, "likes": 12, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7698705652079725825", "thumb": "", "category": "挑戦", "work": 49}, {"no": 6, "platform": "TikTok", "type": "動画", "date": "2026-10-18", "title": "中津東高校の部活動の様子です！", "views": 16000, "likes": 166, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7697783348655050005", "thumb": "", "category": "学校紹介", "work": 50}, {"no": 5, "platform": "TikTok", "type": "動画", "date": "2026-10-11", "title": "体育祭", "views": 15000, "likes": 221, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7695333834618883348", "thumb": "", "category": "学校紹介", "work": 51}, {"no": 4, "platform": "TikTok", "type": "動画", "date": "2026-10-08", "title": "こんにちは‼️ 中津東高校では8月からオリジナルキャラクター作成を行っています👏", "views": 5937, "likes": 47, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7694261497081498900", "thumb": "", "category": "挑戦", "work": 2}, {"no": 3, "platform": "TikTok", "type": "動画", "date": "2026-10-07", "title": "クイズチャレンジ", "views": 8388, "likes": 65, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7693887637815332116", "thumb": "", "category": "挑戦", "work": 20}, {"no": 2, "platform": "TikTok", "type": "動画", "date": "2026-10-01", "title": "ダンス", "views": 9713, "likes": 79, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7691641473250397461", "thumb": "", "category": "エンタメ", "work": 53}, {"no": 1, "platform": "TikTok", "type": "動画", "date": "2026-08-19", "title": "中津東高校 学校紹介", "views": 9432, "likes": 105, "comments": null, "saves": null, "url": "https://www.tiktok.com/@user803840144506/video/7675697705791884565", "thumb": "", "category": "学校紹介", "work": 1}];
 var state = { platform: "all", type: "all", q: "", sort: "no", dir: 1 };
 var viewMode = "platform";
 var wstate = { sort: "repdate", dir: 1 };
@@ -1024,10 +2287,11 @@ function fmtDate(d){
 function esc(s){
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-function tileHtml(p){
-  var cls = p.platform === "Instagram" ? "ig" : "tt";
-  return '<span class="text-tile ' + cls + '"><span class="tt-pf">' + p.platform +
-    '</span><span class="tt-no">No.' + p.no + "</span></span>";
+function thumbHtml(p){
+  if(p.thumb){
+    return '<img class="thumb" src="' + esc(p.thumb) + '" alt="" loading="lazy" width="52" height="68" />';
+  }
+  return '<span class="thumb-none">画像<br>なし</span>';
 }
 function badges(p){
   var cls = p.platform === "Instagram" ? "ig" : "tt";
@@ -1080,7 +2344,7 @@ function renderPosts(){
     var excl = isExcluded(p);
     rows += '<tr' + (excl ? ' class="excluded"' : "") + ">" +
       '<td class="no-cell">' + p.no + "</td>" +
-      '<td class="tile-cell">' + tileHtml(p) + "</td>" +
+      '<td class="thumb-cell">' + thumbHtml(p) + "</td>" +
       '<td class="date">' + fmtDate(p.date) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
       (p.category ? "<td>" + categorySelectHtml(p) + "</td>" : '<td class="cat-na">—</td>') +
@@ -1092,7 +2356,7 @@ function renderPosts(){
       '<td><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></td>" +
       "</tr>";
     cardHtml += '<article class="card' + (excl ? " excluded" : "") + '">' +
-      '<div class="card-head">' + tileHtml(p) +
+      '<div class="card-head">' + thumbHtml(p) +
       '<div class="main">' +
       '<div class="badges"><span class="badge no">No.' + p.no + "</span>" + badges(p) + '<span class="date">' + fmtDate(p.date) + "</span></div>" +
       '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
@@ -1239,7 +2503,7 @@ function renderWorks(){
     var cat = categoryOf(w.rep);
     var catBadge = cat ? '<span class="badge type">' + esc(cat) + "</span>" : "";
     rows += "<tr>" +
-      '<td class="tile-cell">' + tileHtml(w.rep) + "</td>" +
+      '<td class="thumb-cell">' + thumbHtml(w.rep) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + "</span></td>" +
       "<td>" + catCellHtml(w.rep) + "</td>" +
       '<td class="rep-date">' + fmtDate(w.repDate) + "</td>" +
@@ -1247,7 +2511,7 @@ function renderWorks(){
       '<td class="pf-cell">' + pfCellHtml(w.tt) + "</td>" +
       "</tr>";
     cardHtml += '<article class="card">' +
-      '<div class="card-head">' + tileHtml(w.rep) +
+      '<div class="card-head">' + thumbHtml(w.rep) +
       '<div class="main">' +
       '<div class="badges">' + catBadge + '<span class="date">' + fmtDate(w.repDate) + "</span></div>" +
       '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
@@ -1345,7 +2609,7 @@ function topPostHtml(st){
   if(!st.top) return "";
   var p = st.top;
   var t = cleanTitle(p.title);
-  return '<div class="top-post">' + tileHtml(p) +
+  return '<div class="top-post">' + thumbHtml(p) +
     '<div><div class="tp-k">期間内トップ投稿</div>' +
     '<div class="tp-t">' + (t ? esc(t) : "（タイトルなし）") + "</div>" +
     '<div class="tp-v">' + (fmt(p.views) || "—") + ' <small>回再生</small></div>' +
@@ -1639,7 +2903,8 @@ function categoryHbarHtml(list){
 /* 定期スナップショット（記録ファイル nakatsu_higashi_history.json と同じ内容）。
    スナップショットが増えたらここに1件ずつ追加する。合計は自動計算。 */
 var FOLLOWER_SNAPSHOTS = [
-  { date: "2026-11-30", instagram: 176, tiktok: 286 }
+  { date: "2026-11-30", instagram: 176, tiktok: 286 },
+  { date: "2026-12-14", instagram: null, tiktok: 343 }
 ];
 function niceStep(raw){
   var steps = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
@@ -1655,11 +2920,19 @@ function followerChartHtml(){
     { key: "instagram", name: "Instagram", color: "#b02a6e" }
   ];
   function val(s, key){
-    return key === "total" ? s.instagram + s.tiktok : s[key];
+    if(key === "total"){
+      return (s.instagram === null || s.instagram === undefined || s.tiktok === null || s.tiktok === undefined)
+        ? null : s.instagram + s.tiktok;
+    }
+    var v = s[key];
+    return (v === null || v === undefined) ? null : v;
   }
   var maxV = 0;
   snaps.forEach(function(s){
-    series.forEach(function(se){ maxV = Math.max(maxV, val(s, se.key)); });
+    series.forEach(function(se){
+      var v = val(s, se.key);
+      if(v !== null) maxV = Math.max(maxV, v);
+    });
   });
   if(maxV <= 0) return "";
   var step = niceStep(maxV / 5);
@@ -1685,12 +2958,22 @@ function followerChartHtml(){
     s += '<text x="' + X(i) + '" y="' + (base + 24) + '" text-anchor="middle" font-size="12.5" fill="currentColor">' + Number(p[1]) + "/" + Number(p[2]) + "</text>";
   });
   series.forEach(function(se){
-    if(snaps.length > 1){
-      var pts = snaps.map(function(sn, i){ return X(i).toFixed(1) + "," + Y(val(sn, se.key)).toFixed(1); }).join(" ");
-      s += '<polyline points="' + pts + '" fill="none" stroke="' + se.color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    var seg = [];
+    function flushSeg(){
+      if(seg.length > 1){
+        s += '<polyline points="' + seg.join(" ") + '" fill="none" stroke="' + se.color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
+      seg = [];
     }
     snaps.forEach(function(sn, i){
       var v = val(sn, se.key);
+      if(v === null){ flushSeg(); return; }
+      seg.push(X(i).toFixed(1) + "," + Y(v).toFixed(1));
+    });
+    flushSeg();
+    snaps.forEach(function(sn, i){
+      var v = val(sn, se.key);
+      if(v === null) return;
       s += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="4.5" fill="' + se.color + '" style="stroke:var(--surface)" stroke-width="1.5"/>';
       s += '<text x="' + X(i) + '" y="' + (Y(v) - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">' + v.toLocaleString("ja-JP") + "</text>";
     });
@@ -1698,15 +2981,147 @@ function followerChartHtml(){
   s += "</svg>";
   var last = snaps[snaps.length - 1];
   var legend = '<div class="chart-legend">' + series.slice().reverse().map(function(se){
-    return '<span class="li"><span class="sw" style="background:' + se.color + '"></span>' + se.name + " " + val(last, se.key).toLocaleString("ja-JP") + "人</span>";
+    var v = val(last, se.key);
+    var label;
+    if(v !== null){
+      label = se.name + " " + v.toLocaleString("ja-JP") + "人";
+    } else {
+      var known = null;
+      snaps.forEach(function(sn){
+        var kv = val(sn, se.key);
+        if(kv !== null) known = { date: sn.date, v: kv };
+      });
+      label = se.name + " 未取得" + (known
+        ? "（" + Number(known.date.split("-")[1]) + "/" + Number(known.date.split("-")[2]) + "は" + known.v.toLocaleString("ja-JP") + "人）"
+        : "");
+    }
+    return '<span class="li"><span class="sw" style="background:' + se.color + '"></span>' + label + "</span>";
   }).join("") + '<span class="li">' + fmtDate(last.date) + "時点</span></div>";
+  var missingNote = (last.instagram === null || last.instagram === undefined)
+    ? '<p class="f-note">※' + fmtDate(last.date) + "はTikTokのみ取得したため、Instagramと合計の点は表示していません。</p>"
+    : "";
   return '<div class="chart-panel"><h3>フォロワー数の推移</h3>' + legend +
-    '<div class="chart-scroll">' + s + "</div></div>";
+    '<div class="chart-scroll">' + s + "</div>" + missingNote + "</div>";
+}
+
+/* ----- オーディエンス（フォロワー属性・全体のみ） ----- */
+/* Instagramインサイト「オーディエンス」タブの値。対象期間：2026年11月1日〜11月30日（30日間）。
+   出典：画面録画「11月分析」からの読み取り。 */
+var AUDIENCE = {
+  followers: 176,
+  followersDeltaPct: 12.8,
+  gender: [
+    { name: "女性", pct: 55.3, color: "#b02a6e" },
+    { name: "男性", pct: 44.7, color: "#2f7fd1" }
+  ],
+  ages: [
+    { label: "13-17歳", pct: 12.9 },
+    { label: "18-24歳", pct: 18.8 },
+    { label: "25-34歳", pct: 17.6 },
+    { label: "35-44歳", pct: 21.2 },
+    { label: "45-54歳", pct: 24.7 },
+    { label: "55-64歳", pct: 3.5 },
+    { label: "65歳以上", pct: 1.2 }
+  ],
+  languages: [
+    { name: "日本語", pct: 98.9, color: "#0e7a6d" },
+    { name: "中国語", pct: 0.6, color: "#d97a2b" },
+    { name: "ロシア語", pct: 0.6, color: "#4a6fd4" }
+  ],
+  activeTimes: [
+    { day: "日曜日", time: "18時〜21時" },
+    { day: "月曜日", time: "18時〜21時" },
+    { day: "土曜日", time: "21時〜0時" }
+  ],
+  bestTimes: [
+    { day: "月曜", time: "18時〜21時" },
+    { day: "土曜", time: "21時〜24時" },
+    { day: "日曜", time: "18時〜21時" }
+  ]
+};
+function genderDonutSvg(){
+  var cx = 110, cy = 110, r = 100, ir = 58;
+  var angle = -Math.PI / 2;
+  var paths = "";
+  function pt(rad, a){ return (cx + rad * Math.cos(a)).toFixed(2) + " " + (cy + rad * Math.sin(a)).toFixed(2); }
+  AUDIENCE.gender.forEach(function(g){
+    var frac = g.pct / 100;
+    var a2 = angle + frac * Math.PI * 2;
+    var large = frac > 0.5 ? 1 : 0;
+    paths += '<path d="M ' + pt(r, angle) + " A " + r + " " + r + " 0 " + large + " 1 " + pt(r, a2) +
+      " L " + pt(ir, a2) + " A " + ir + " " + ir + " 0 " + large + " 0 " + pt(ir, angle) + ' Z" fill="' + g.color + '"/>';
+    angle = a2;
+  });
+  return '<svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="フォロワーの性別比率（女性55.3%、男性44.7%）">' + paths +
+    '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">' + AUDIENCE.followers + "</text>" +
+    '<text x="' + cx + '" y="' + (cy + 21) + '" text-anchor="middle" font-size="12.5" fill="currentColor">人</text></svg>';
+}
+function ageChartSvg(){
+  var max = 0;
+  AUDIENCE.ages.forEach(function(a){ max = Math.max(max, a.pct); });
+  var W = 640, H = 272, base = 232, topPad = 30, plotH = base - topPad;
+  var groupW = W / AUDIENCE.ages.length, barW = Math.min(52, groupW - 30);
+  var fill = "#0e7a6d", fillTop = "#b02a6e";
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="フォロワーの年齢分布グラフ">';
+  s += '<line x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/>';
+  AUDIENCE.ages.forEach(function(a, i){
+    var cx = groupW * i + groupW / 2;
+    var x = cx - barW / 2;
+    var h = a.pct / max * plotH;
+    var y = base - h;
+    s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + h.toFixed(1) + '" rx="3" fill="' + (a.pct === max ? fillTop : fill) + '"/>';
+    s += '<text x="' + cx + '" y="' + (y - 8) + '" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">' + a.pct.toFixed(1) + "%</text>";
+    s += '<text x="' + cx + '" y="' + (base + 24) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">' + a.label + "</text>";
+  });
+  s += "</svg>";
+  return s;
+}
+function audienceHtml(){
+  var genderLegend = '<div class="cat-legend">' + AUDIENCE.gender.map(function(g){
+    return '<div class="li"><span class="sw" style="background:' + g.color + '"></span><span class="nm">' + g.name + '</span><span class="vl">' + g.pct.toFixed(1) + "%</span></div>";
+  }).join("") + "</div>";
+  var langRows = AUDIENCE.languages.map(function(l){
+    return '<div class="aud-bar-row"><span class="aud-bar-label">' + l.name + "</span>" +
+      '<div class="aud-bar-track"><div class="aud-bar-fill" style="width:' + l.pct + "%;background:" + l.color + '"></div></div>' +
+      '<span class="aud-bar-val">' + l.pct.toFixed(1) + "%</span></div>";
+  }).join("");
+  var activeList = AUDIENCE.activeTimes.map(function(t){
+    return '<li><span class="aud-day">' + t.day + '</span><span class="aud-time">' + t.time + "</span></li>";
+  }).join("");
+  var bestList = AUDIENCE.bestTimes.map(function(t){
+    return '<li class="best"><span class="aud-day">' + t.day + '</span><span class="aud-time">' + t.time + "</span></li>";
+  }).join("");
+  return '<div class="aud-section">' +
+    '<div class="aud-head"><h3>オーディエンス（フォロワー属性）</h3>' +
+    '<p>Instagram インサイト「オーディエンス」タブのフォロワー属性です。対象期間：2026年11月1日〜11月30日（30日間）／出典：画面録画「11月分析」からの読み取り</p></div>' +
+    '<div class="aud-grid">' +
+      '<div class="dash-panel"><h3>フォロワー数</h3>' +
+        '<div class="aud-followers"><span class="big">' + AUDIENCE.followers + '<small>人</small></span>' +
+        '<span class="aud-up">期間比 +' + AUDIENCE.followersDeltaPct.toFixed(1) + '%</span></div>' +
+        '<p class="aud-note">対象期間（11月1日〜11月30日）におけるフォロワー数と、前期間との比較です。</p></div>' +
+      '<div class="dash-panel"><h3>性別</h3><div class="pie-wrap">' + genderDonutSvg() + genderLegend + "</div></div>" +
+      '<div class="chart-panel aud-wide"><h3>年齢分布</h3>' +
+        '<div class="chart-scroll">' + ageChartSvg() + "</div>" +
+        '<p class="aud-note">最も多いのは45-54歳（24.7%）、次いで35-44歳（21.2%）です。合計が99.9%になるのは、画面表示の丸めによるものです。</p></div>' +
+      '<div class="dash-panel"><h3>地域</h3>' +
+        '<div class="aud-bar-row"><span class="aud-bar-label">日本</span>' +
+        '<div class="aud-bar-track"><div class="aud-bar-fill" style="width:100%;background:#0e7a6d"></div></div>' +
+        '<span class="aud-bar-val">100.0%</span></div>' +
+        '<div class="aud-missing"><b>市区町村別の内訳は取得できませんでした。</b>今回の画面録画「11月分析」には市区町村別の表示が含まれていなかったため、国別の内訳（日本 100.0%）のみを掲載しています。</div></div>' +
+      '<div class="dash-panel"><h3>言語</h3>' + langRows +
+        '<p class="aud-note">フォロワーの使用言語の内訳です。日本語が98.9%を占めています。</p></div>' +
+      '<div class="chart-panel aud-wide"><h3>フォロワーがアクティブな時間</h3>' +
+        '<div class="aud-times">' +
+          '<div><h4>曜日・時間帯</h4><ul class="aud-time-list">' + activeList + "</ul></div>" +
+          '<div><h4>リーチに最適なタイミング（毎月のまとめ）</h4><ul class="aud-time-list">' + bestList + "</ul></div>" +
+        "</div>" +
+        '<p class="aud-note">夕方〜夜の時間帯にアクティブなフォロワーが集中しています。土曜日は21時〜0時（まとめ表示では21時〜24時）と遅い時間帯がピークです。</p></div>' +
+    "</div></div>";
 }
 
 /* ----- ファネル（全体のみ） ----- */
-/* フォロワー数はヘッダー表示と同じ値（2026年11月30日時点） */
-var FOLLOWERS = { Instagram: 176, TikTok: 286 };
+/* フォロワー数はヘッダー表示と同じ値（Instagramは2026年11月30日時点、TikTokは2026年12月14日時点） */
+var FOLLOWERS = { Instagram: 176, TikTok: 343 };
 function funnelPct(part, whole){
   if(!whole) return "—";
   return (Math.round(part / whole * 1000) / 10).toLocaleString("ja-JP") + "%";
@@ -1726,7 +3141,7 @@ function funnelHtml(list){
     '<div class="f-sub">いいね数 合計（Instagram ' + ig.totalLikes.toLocaleString("ja-JP") + "件 ＋ TikTok " + tt.totalLikes.toLocaleString("ja-JP") + '件）<br><span class="f-pct">「しる」の ' + funnelPct(likes, views) + "</span></div></div>";
   s += '<div class="f-stage s3"><div class="f-main"><span class="f-name">好きになる</span>' +
     '<span class="f-num">' + fol.toLocaleString("ja-JP") + "<small>人</small></span></div>" +
-    '<div class="f-sub">フォロワー数（Instagram ' + FOLLOWERS.Instagram.toLocaleString("ja-JP") + "人 ＋ TikTok " + FOLLOWERS.TikTok.toLocaleString("ja-JP") + '人）<br><span class="f-pct">「きになる」の ' + funnelPct(fol, likes) + "</span></div></div>";
+    '<div class="f-sub">フォロワー数（Instagram ' + FOLLOWERS.Instagram.toLocaleString("ja-JP") + "人（11/30時点）＋ TikTok " + FOLLOWERS.TikTok.toLocaleString("ja-JP") + '人（12/14時点））<br><span class="f-pct">「きになる」の ' + funnelPct(fol, likes) + "</span></div></div>";
   s += '<div class="f-stage s4"><div class="f-main"><span class="f-name">選ぶ</span></div>' +
     '<div class="f-sub">ゴール（受験者数はSNSでは測れません）</div></div>';
   s += "</div>" +
@@ -1747,7 +3162,7 @@ function top3ItemHtml(p, rank, kind){
   return '<div class="top3-item' + (rank === 1 ? " first" : "") + '">' +
     '<div class="rank-wrap">' + (rank === 1 ? crownSvg : "") +
     '<span class="rank-badge r' + rank + '">' + rank + "</span></div>" +
-    tileHtml(p) +
+    thumbHtml(p) +
     '<div class="top3-info">' +
     '<div class="top3-title">' + (t ? esc(t) : "（タイトルなし）") + "</div>" +
     '<div class="top3-meta"><span class="badge ' + pfCls + '">' + p.platform + "</span>" +
@@ -1796,7 +3211,7 @@ function monthlyListHtml(list, key){
     var titleCls = t ? "t" : "t none";
     rows += "<tr>" +
       '<td class="no-cell">' + p.no + "</td>" +
-      '<td class="tile-cell">' + tileHtml(p) + "</td>" +
+      '<td class="thumb-cell">' + thumbHtml(p) + "</td>" +
       '<td class="date">' + fmtDate(p.date) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
       "<td>" + catCellHtml(p) + "</td>" +
@@ -1805,7 +3220,7 @@ function monthlyListHtml(list, key){
       '<td><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></td>" +
       "</tr>";
     cards += '<article class="card">' +
-      '<div class="card-head">' + tileHtml(p) +
+      '<div class="card-head">' + thumbHtml(p) +
       '<div class="main">' +
       '<div class="badges"><span class="badge no">No.' + p.no + "</span>" + badges(p) +
       (categoryOf(p) ? '<span class="badge type">' + esc(categoryOf(p)) + "</span>" : "") +
@@ -1821,7 +3236,7 @@ function monthlyListHtml(list, key){
   });
   return '<div class="dash-list"><h3>' + monthLabel(key) + "の投稿リスト（" + sorted.length + '本）</h3>' +
     '<div class="table-card"><table><thead><tr>' +
-    '<th scope="col">No.</th><th scope="col">区分</th><th scope="col">投稿日</th><th scope="col">タイトル</th>' +
+    '<th scope="col">No.</th><th scope="col">サムネイル</th><th scope="col">投稿日</th><th scope="col">タイトル</th>' +
     '<th scope="col">カテゴリ</th><th class="num" scope="col">再生数</th><th class="num" scope="col">いいね</th>' +
     '<th scope="col"><span class="sr-only">リンク</span></th>' +
     "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
@@ -1836,6 +3251,11 @@ var ANALYSIS_ENTRIES = [
     month: "2026-11",
     title: "11月30日〜12月6日の週",
     body: "TikTok分析（全13本）：再生合計107,192回、1本あたり平均8,245回。11月は投稿3本ながら平均9,852回で過去最高。本数は減ったが1本あたりは強くなっている。伸びたのは部活動の様子（約15,000回）、体育祭（約14,000回・いいね221で全投稿最多）、野球部インタビュー（約12,000回）。行事・部活系が強く、生徒が多く映る動画が本人・友達・保護者に広がっている。弱いのはキャラクター作成の経過報告（2,595回）で、学校の外の人には文脈が伝わりにくい。最終投稿は11月9日で止まっている。"
+  },
+  {
+    month: "2026-12",
+    title: "12/14週",
+    body: "12/14週分析（TikTokのみ更新、IGは11/30時点のまま）\n・TikTokフォロワー286→343（+57、+20%）。2週間で着実に増加。\n・新規2件：4人の投稿が約2.2万回で全投稿中トップ（従来トップの部活動・野球部紹介の約1.6万回を上回る）。女子バレーボール部突撃インタビューは4,629回でスタート。\n・既存13件も全件伸び続け、合計は約10.7万→約12.9万回（万表記の概数含む）。伸びが大きいのは30秒チャレンジ（9,867→約1.4万）、野球部紹介（1.2万→約1.6万）、校訓クイズ（7,689→約1万）。\n・人物が出る企画（30秒チャレンジ・部活インタビュー・4人の投稿）が上位を占める傾向が続いている。\n・次回はIGスクショも揃えて両PFで比較する。新規2件の投稿日・タイトル・いいね数・個別URLは未確認のため次回確認する。"
   }
 ];
 var chevIcon = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1847,7 +3267,7 @@ function analysisHtml(monthKey){
   }
   entries.forEach(function(e){
     html += '<details class="analysis-item"><summary>' + esc(e.title) + chevIcon + "</summary>" +
-      '<div class="analysis-body"><p>' + esc(e.body) + "</p></div></details>";
+      '<div class="analysis-body"><p>' + esc(e.body).replace(/\n/g, "<br>") + "</p></div></details>";
   });
   return html + "</div>";
 }
@@ -1899,10 +3319,302 @@ function renderDashboard(){
     dashPanelHtml("Instagram", "ig", platformStats(list, "Instagram"), prevIg) +
     dashPanelHtml("TikTok", "tt", platformStats(list, "TikTok"), prevTt) +
     "</div>";
-  if(dashPeriod === "all") html += top3Html(all) + funnelHtml(all) + followerChartHtml() + monthlyChartHtml(all) + monthlyCountChartHtml(all) + '<div class="chart-row">' + weekdayChartHtml(all) + timeChartHtml(all) + "</div>" + categoryPieHtml(all);
+  if(dashPeriod === "all") html += top3Html(all) + funnelHtml(all) + followerChartHtml() + audienceHtml() + monthlyChartHtml(all) + monthlyCountChartHtml(all) + '<div class="chart-row">' + weekdayChartHtml(all) + timeChartHtml(all) + "</div>" + categoryPieHtml(all);
   else html += categoryHbarHtml(list) + monthlyListHtml(list, dashPeriod) + analysisHtml(dashPeriod);
   body.innerHTML = html;
 }
+
+/* ----- 蝋燭人狼 @rosoku_jinro ----- */
+/* 正本: 公開キュー（publish_queue.md）と週次メトリクス記録（metrics_log.md、2026-11-30時点） */
+function addDaysStr(base, n){
+  var p = base.split("-");
+  var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n));
+  function z(x){ return (x < 10 ? "0" : "") + x; }
+  return d.getUTCFullYear() + "-" + z(d.getUTCMonth() + 1) + "-" + z(d.getUTCDate());
+}
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+var ROSOKU_ROLES = ["村人","人狼","占い師","霊媒師","騎士","共有者","多重人格","妖狐","キューピッド","パン屋","狩人","狂信者","侍","独裁者","プリンス","老人","怪盗","犬","サンタクロース","中二病","マッドサイエンティスト","背徳者","ヴァンパイア","ドラキュラ","カルトリーダー"];
+/* 公開済みカルーセルの記録（いいね・コメント・閲覧数は週次記録の最新値） */
+var ROSOKU_CAROUSEL_META = {
+  1:{url:"https://www.instagram.com/p/Df1y8TlDnCp/", views:null, likes:0, comments:0},
+  2:{url:"https://www.instagram.com/p/Df9fq-Kjqxe/", views:7, likes:0, comments:0, note:"実際は11月20日に投稿"},
+  3:{url:"https://www.instagram.com/p/Df9fjQZDsm0/", views:4, likes:0, comments:0},
+  4:{url:"https://www.instagram.com/p/DgAElpMguAw/", views:10, likes:0, comments:0},
+  5:{url:"https://www.instagram.com/p/DgCpS-KDk0W/", views:3, likes:0, comments:0},
+  6:{url:"https://www.instagram.com/p/DgFOEBsjmaI/", views:8, likes:0, comments:0},
+  7:{url:"https://www.instagram.com/p/DgHy4MzjNcC/", views:13, likes:0, comments:0},
+  8:{url:"https://www.instagram.com/p/DgKXrCSjNax/", views:5, likes:0, comments:0},
+  9:{url:"https://www.instagram.com/p/DgM8strjisk/", views:13, likes:0, comments:0},
+  10:{url:"https://www.instagram.com/p/DgPheiJCVUw/", views:14, likes:0, comments:0},
+  11:{url:"https://www.instagram.com/p/DgSGRAFDkj_/", views:9, likes:0, comments:0},
+  12:{url:"https://www.instagram.com/p/DgUq1yajp6p/", views:9, likes:0, comments:0, turl:"https://www.threads.com/@rosoku_jinro/post/DgU4X42jvvl"},
+  13:{url:"https://www.instagram.com/p/DgXPpx_DpwA/", views:null, likes:null, comments:null, turl:"https://www.threads.com/@rosoku_jinro/post/DgXQRGuDrN2"}
+};
+var ROSOKU_POSTS = [
+  {date:"2026-11-15", type:"カルーセル", title:"1投稿目（ゲーム紹介）", role:null, status:"published", url:null, turl:null, views:null, likes:0, comments:0, note:null, thumb:""},
+  {date:"2026-11-16", type:"リール", title:"1投稿目（ゲーム紹介）", role:null, status:"published", url:"https://www.instagram.com/reel/DfzRPBbjuO0/", turl:null, views:92, likes:1, comments:0, note:null, thumb:""}
+];
+ROSOKU_ROLES.forEach(function(role, idx){
+  var i = idx + 1;
+  var meta = ROSOKU_CAROUSEL_META[i] || null;
+  ROSOKU_POSTS.push({
+    date: i === 1 ? "2026-11-17" : addDaysStr("2026-11-17", i),
+    type:"カルーセル",
+    title:"役職紹介 " + pad2(i) + " " + role, role:i,
+    status: meta ? "published" : "scheduled",
+    url: meta ? meta.url : null,
+    turl: meta && meta.turl ? meta.turl : null,
+    views: meta ? meta.views : null,
+    likes: meta ? meta.likes : null,
+    comments: meta ? meta.comments : null,
+    note: meta && meta.note ? meta.note : null,
+    thumb:"assets/rosoku/role" + pad2(i) + ".webp"
+  });
+});
+ROSOKU_POSTS.push({date:"2026-11-18", type:"リール", title:"役職紹介 01 村人", role:1, status:"published", url:"https://www.instagram.com/reel/Df4W_uMDvK3/", turl:null, views:29, likes:0, comments:0, note:null, thumb:""});
+ROSOKU_ROLES.forEach(function(role, idx){
+  var i = idx + 1;
+  if(i < 2) return;
+  ROSOKU_POSTS.push({
+    date: addDaysStr("2026-12-11", i),
+    type:"リール",
+    title:"役職紹介 " + pad2(i) + " " + role, role:i, status:"scheduled",
+    url:null, turl:null, views:null, likes:null, comments:null, note:null,
+    thumb:"assets/rosoku/role" + pad2(i) + ".webp"
+  });
+});
+[["2027-01-06","影が狼になる",""],
+ ["2027-01-07","蝋燭が歩く",""],
+ ["2027-01-08","炎が役職に変わる",""]].forEach(function(pr){
+  ROSOKU_POSTS.push({date:pr[0], type:"PRリール", title:"PRリール " + pr[1], role:null, status:"scheduled", url:null, turl:null, views:null, likes:null, comments:null, note:null, thumb:pr[2]});
+});
+ROSOKU_POSTS.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+
+var ROSOKU_FOLLOWERS = [
+  {date:"2026-11-17", followers:2, posts:2},
+  {date:"2026-11-23", followers:4, posts:7},
+  {date:"2026-11-30", followers:4, posts:14}
+];
+var ROSOKU_COMPETITORS = [
+  {handle:"anajin_boardgame.cafe", name:"あなたは人狼です｜ボードゲームカフェ&ショップ", followers:842, delta:3, posts:314},
+  {handle:"jogooita", name:"ボードゲームカフェJOGO", followers:1394, delta:0, posts:567},
+  {handle:"bodoge_inst", name:"ぼーどいん / board-in", followers:1876, delta:-2, posts:45}
+];
+var ROSOKU_REEL_QUALITY = [
+  {title:"1投稿目リール（11/16公開）", views:92, avgWatch:"2.3秒", skip:"88%", replay:5},
+  {title:"役職紹介 01 村人リール（11/18公開）", views:29, avgWatch:"3.0秒", skip:"79%", replay:6}
+];
+
+var rstate = { status:"all", type:"all", q:"", sort:"date", dir:1 };
+function rIsPub(p){ return p.status === "published"; }
+function rThumbHtml(p){ return '<img class="thumb" src="' + p.thumb + '" alt="" loading="lazy" />'; }
+function rStatusBadges(p){
+  var h = rIsPub(p) ? '<span class="badge pub">公開済み</span>' : '<span class="badge sched">公開予定</span>';
+  if(p.turl) h += ' <span class="badge thr">Threads公開済み</span>';
+  return h;
+}
+var R_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>';
+function rLinksHtml(p){
+  var h = "";
+  if(p.url) h += '<a class="open-link" href="' + p.url + '" target="_blank" rel="noopener">投稿を見る ' + R_OPEN_SVG + "</a>";
+  if(p.turl) h += '<a class="open-link" href="' + p.turl + '" target="_blank" rel="noopener">Threads ' + R_OPEN_SVG + "</a>";
+  return h;
+}
+function rMetric(k, v){
+  return '<div class="metric"><div class="v">' + (v === null || v === undefined ? '<span class="dash">—</span>' : fmt(v)) + '</div><div class="k">' + k + "</div></div>";
+}
+function getFilteredRosoku(){
+  var list = ROSOKU_POSTS.filter(function(p){
+    if(rstate.status !== "all" && p.status !== rstate.status) return false;
+    if(rstate.type !== "all" && p.type !== rstate.type) return false;
+    if(rstate.q && p.title.indexOf(rstate.q) === -1) return false;
+    return true;
+  });
+  list.sort(function(a, b){
+    if(rstate.sort === "date") return (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) * rstate.dir;
+    var va = a[rstate.sort], vb = b[rstate.sort];
+    if(va === null && vb === null) return 0;
+    if(va === null) return 1;
+    if(vb === null) return -1;
+    return (va - vb) * rstate.dir;
+  });
+  return list;
+}
+function renderRosokuSummary(){
+  var pub = ROSOKU_POSTS.filter(rIsPub);
+  var carAll = ROSOKU_POSTS.filter(function(p){ return p.type === "カルーセル"; });
+  var carPub = pub.filter(function(p){ return p.type === "カルーセル"; });
+  var reelAll = ROSOKU_POSTS.filter(function(p){ return p.type !== "カルーセル"; });
+  var reelPub = pub.filter(function(p){ return p.type !== "カルーセル"; });
+  var viewsSum = 0, viewsCnt = 0;
+  pub.forEach(function(p){ if(p.views !== null){ viewsSum += p.views; viewsCnt++; } });
+  var next = null;
+  for(var i = 0; i < ROSOKU_POSTS.length; i++){ if(!rIsPub(ROSOKU_POSTS[i])){ next = ROSOKU_POSTS[i]; break; } }
+  function stat(num, lbl){ return '<div class="stat"><div class="num">' + num + '</div><div class="lbl">' + lbl + "</div></div>"; }
+  var np = next.date.split("-");
+  document.getElementById("rSummary").innerHTML =
+    stat(pub.length + "<small>件</small>", "公開済み（公開キュー全" + ROSOKU_POSTS.length + "件中）") +
+    stat(carPub.length + "<small>件</small>", "カルーセル公開済み<br>（全" + carAll.length + "件中）") +
+    stat(reelPub.length + "<small>件</small>", "リール公開済み<br>（PRリール含む全" + reelAll.length + "件中）") +
+    stat(fmt(viewsSum) + "<small>回</small>", "再生・閲覧数の合計<br>（記録済み" + viewsCnt + "件分）") +
+    stat(Number(np[1]) + "/" + Number(np[2]) + "<small> 20:00</small>", "次回公開<br>" + esc(next.title));
+}
+function renderRosokuPosts(){
+  document.getElementById("rCntAll").textContent = ROSOKU_POSTS.length;
+  document.getElementById("rCntPub").textContent = ROSOKU_POSTS.filter(rIsPub).length;
+  document.getElementById("rCntSch").textContent = ROSOKU_POSTS.filter(function(p){ return !rIsPub(p); }).length;
+  var list = getFilteredRosoku();
+  var rows = "", cards = "";
+  list.forEach(function(p){
+    var dateLabel = fmtDate(p.date) + " 20:00";
+    var links = rLinksHtml(p);
+    rows += "<tr>" +
+      '<td class="thumb-cell">' + rThumbHtml(p) + "</td>" +
+      '<td class="date">' + dateLabel + "</td>" +
+      '<td class="title-cell"><span class="t">' + esc(p.title) + "</span>" +
+        '<span class="badges"><span class="badge type">' + esc(p.type) + "</span></span>" +
+        (p.note ? '<span class="mini-note" style="display:block; margin-top:4px;">' + esc(p.note) + "</span>" : "") + "</td>" +
+      "<td>" + rStatusBadges(p) + "</td>" +
+      '<td class="num">' + numCell(p.views) + "</td>" +
+      '<td class="num">' + numCell(p.likes) + "</td>" +
+      '<td class="num">' + numCell(p.comments) + "</td>" +
+      "<td>" + (links || '<span class="dash" style="color:var(--muted);">—</span>') + "</td></tr>";
+    cards += '<article class="card">' +
+      '<div class="card-head">' + rThumbHtml(p) + '<div class="main">' +
+      '<div class="badges"><span class="badge type">' + esc(p.type) + "</span>" + rStatusBadges(p) + '<span class="date">' + dateLabel + "</span></div>" +
+      "<h2>" + esc(p.title) + "</h2></div></div>" +
+      '<div class="metrics">' + rMetric("再生・閲覧", p.views) + rMetric("いいね", p.likes) + rMetric("コメント", p.comments) +
+      '<div class="metric"><div class="v">' + (rIsPub(p) ? "公開済" : "予定") + '</div><div class="k">状態</div></div></div>' +
+      (links ? '<div class="foot">' + links + "</div>" : "") +
+      "</article>";
+  });
+  document.getElementById("rTbody").innerHTML = rows;
+  document.getElementById("rCards").innerHTML = cards;
+  document.getElementById("rEmpty").hidden = list.length > 0;
+  document.getElementById("rTableCard").style.display = list.length === 0 ? "none" : "";
+  document.getElementById("rResultLine").innerHTML = "全" + ROSOKU_POSTS.length + "件中 <b>" + list.length + "</b> 件を表示しています";
+}
+function rosokuFollowerChartHtml(){
+  var snaps = ROSOKU_FOLLOWERS;
+  var W = 640, H = 240, padL = 40, padR = 20, padT = 24, padB = 36;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var maxF = 0;
+  snaps.forEach(function(s){ maxF = Math.max(maxF, s.followers); });
+  var yMax = maxF + 1;
+  function X(i){ return padL + plotW * i / (snaps.length - 1); }
+  function Y(v){ return padT + plotH - (v / yMax) * plotH; }
+  var grid = "";
+  for(var g = 0; g <= yMax; g++){
+    grid += '<line x1="' + padL + '" y1="' + Y(g).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(g).toFixed(1) + '" style="stroke:var(--line)" stroke-width="1"/>' +
+      '<text x="' + (padL - 8) + '" y="' + (Y(g) + 4).toFixed(1) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + g + "</text>";
+  }
+  var pts = snaps.map(function(s, i){ return X(i).toFixed(1) + "," + Y(s.followers).toFixed(1); }).join(" ");
+  var dots = snaps.map(function(s, i){
+    return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(s.followers).toFixed(1) + '" r="4.5" style="fill:var(--accent); stroke:var(--surface)" stroke-width="2"/>' +
+      '<text x="' + X(i).toFixed(1) + '" y="' + (Y(s.followers) - 10).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--ink)">' + s.followers + "人</text>" +
+      '<text x="' + X(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">' + fmtDate(s.date) + "</text>";
+  }).join("");
+  return '<div class="chart-panel"><h3>フォロワー推移（Instagram）</h3>' +
+    '<div class="chart-scroll"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="フォロワー推移グラフ">' + grid +
+    '<polyline points="' + pts + '" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' + dots + "</svg></div>" +
+    '<p class="mini-note">週次記録のたびに1点追加されます（11月17日 2人 → 11月23日 4人 → 11月30日 4人）。</p></div>';
+}
+function renderRosokuDash(){
+  var pub = ROSOKU_POSTS.filter(rIsPub);
+  function cnt(list, t){ return list.filter(function(p){ return p.type === t; }).length; }
+  var last = ROSOKU_FOLLOWERS[ROSOKU_FOLLOWERS.length - 1];
+  var prev = ROSOKU_FOLLOWERS[ROSOKU_FOLLOWERS.length - 2];
+  var fDelta = last.followers - prev.followers;
+  var fDeltaTxt = fDelta > 0 ? "+" + fDelta : fDelta < 0 ? "−" + Math.abs(fDelta) : "±0";
+  var pct = Math.round(pub.length / ROSOKU_POSTS.length * 100);
+  var viewsKnown = pub.filter(function(p){ return p.views !== null; });
+  var carViews = viewsKnown.filter(function(p){ return p.type === "カルーセル"; });
+  var reelViews = viewsKnown.filter(function(p){ return p.type === "リール"; });
+  function sumV(list){ var s = 0; list.forEach(function(p){ s += p.views; }); return s; }
+  function avgV(list){ return list.length ? (sumV(list) / list.length).toFixed(1).replace(/\.0$/, "") : "—"; }
+  var likesSum = 0, commentsSum = 0;
+  pub.forEach(function(p){ if(p.likes !== null) likesSum += p.likes; if(p.comments !== null) commentsSum += p.comments; });
+  var top3 = viewsKnown.slice().sort(function(a, b){ return b.views - a.views; }).slice(0, 3);
+  var topHtml = top3.map(function(p, i){
+    return '<li><span class="k">' + (i + 1) + "位　" + esc(p.title) + "（" + fmtDate(p.date) + "）</span>" +
+      '<span class="v">' + fmt(p.views) + "回</span></li>";
+  }).join("");
+  var qualityHtml = ROSOKU_REEL_QUALITY.map(function(q){
+    return '<li><span class="k">' + esc(q.title) + "<br>平均視聴 " + q.avgWatch + " ・ スキップ率 " + q.skip + " ・ リプレイ " + q.replay + '回</span>' +
+      '<span class="v">' + fmt(q.views) + "回</span></li>";
+  }).join("");
+  var compRows = ROSOKU_COMPETITORS.map(function(c){
+    var d = c.delta > 0 ? '<span style="color:var(--up); font-weight:700;">+' + c.delta + "</span>"
+      : c.delta < 0 ? '<span style="color:var(--down); font-weight:700;">−' + Math.abs(c.delta) + "</span>"
+      : '<span style="color:var(--muted); font-weight:700;">±0</span>';
+    return "<tr><td><span class=\"handle\">@" + esc(c.handle) + '</span><span class="sub">' + esc(c.name) + "</span></td>" +
+      '<td class="num">' + fmt(c.followers) + "</td><td class=\"num\">" + d + "</td>" +
+      '<td class="num">' + fmt(c.posts) + "</td></tr>";
+  }).join("");
+  var html =
+  '<div class="dash-grid">' +
+    '<div class="dash-panel"><h3>アカウント（Instagram）</h3><div class="dash-metrics">' +
+      '<div class="dash-metric"><div class="v">' + last.followers + '<small>人</small></div><div class="k">フォロワー</div><div class="delta">前週比 <span class="sg">' + fDeltaTxt + "</span></div></div>" +
+      '<div class="dash-metric"><div class="v">' + last.posts + '<small>件</small></div><div class="k">投稿数（プロフィール表示）</div></div>' +
+      '<div class="dash-metric"><div class="v">' + pub.length + '<small>件</small></div><div class="k">公開済み（キュー消化）</div></div>' +
+      '<div class="dash-metric"><div class="v">8<small>アカウント</small></div><div class="k">フォロー中</div></div>' +
+    "</div>" +
+    '<p class="mini-note">' + fmtDate(last.date) + '時点の週次記録です。Threads は同じキューで公開中です。</p></div>' +
+    '<div class="dash-panel"><h3>公開キューの進み具合</h3>' +
+      '<div class="prog-line"><div class="prog"><i style="width:' + pct + '%"></i></div><span class="prog-num">' + pub.length + " / " + ROSOKU_POSTS.length + "件（" + pct + '%）</span></div>' +
+      '<ul class="kv-list" style="margin-top:8px;">' +
+      '<li><span class="k">カルーセル</span><span class="v">' + cnt(pub, "カルーセル") + " / " + cnt(ROSOKU_POSTS, "カルーセル") + "件</span></li>" +
+      '<li><span class="k">リール</span><span class="v">' + cnt(pub, "リール") + " / " + cnt(ROSOKU_POSTS, "リール") + "件</span></li>" +
+      '<li><span class="k">PRリール</span><span class="v">' + cnt(pub, "PRリール") + " / " + cnt(ROSOKU_POSTS, "PRリール") + "件</span></li>" +
+      '<li><span class="k">残り</span><span class="v">' + (ROSOKU_POSTS.length - pub.length) + "件（最終は2027年1月8日）</span></li>" +
+      "</ul></div>" +
+  "</div>" +
+  rosokuFollowerChartHtml() +
+  '<div class="dash-grid">' +
+    '<div class="dash-panel"><h3>種別パフォーマンス（記録済み）</h3><ul class="kv-list">' +
+      '<li><span class="k">リール 平均再生数（' + reelViews.length + '件）</span><span class="v">' + avgV(reelViews) + '回</span></li>' +
+      '<li><span class="k">リール 再生数 合計</span><span class="v">' + fmt(sumV(reelViews)) + '回</span></li>' +
+      '<li><span class="k">カルーセル 平均閲覧数（' + carViews.length + '件）</span><span class="v">' + avgV(carViews) + '回</span></li>' +
+      '<li><span class="k">カルーセル 閲覧数 合計</span><span class="v">' + fmt(sumV(carViews)) + '回</span></li>' +
+      '<li><span class="k">いいね 合計（公開済み）</span><span class="v">' + fmt(likesSum) + '件</span></li>' +
+      '<li><span class="k">コメント 合計（公開済み）</span><span class="v">' + fmt(commentsSum) + '件</span></li>' +
+    "</ul>" +
+    '<p class="mini-note">カルーセルは閲覧数、リールは再生数で記録しています。</p></div>' +
+    '<div class="dash-panel"><h3>リールの視聴の質</h3><ul class="kv-list">' + qualityHtml + "</ul>" +
+    '<p class="mini-note">平均視聴時間・スキップ率・リプレイ数は週次記録（11月30日時点）の値です。</p></div>' +
+  "</div>" +
+  '<div class="chart-panel"><h3>再生・閲覧数が多い投稿 TOP3</h3><ul class="kv-list">' + topHtml + "</ul></div>" +
+  '<div class="chart-panel"><h3>競合アカウント（2026年11月30日時点）</h3>' +
+    '<table class="comp-table"><thead><tr><th scope="col">アカウント</th><th class="num" scope="col">フォロワー</th><th class="num" scope="col">前週比</th><th class="num" scope="col">投稿数</th></tr></thead>' +
+    "<tbody>" + compRows + "</tbody></table>" +
+    '<p class="mini-note">同ジャンル（人狼・ボードゲーム系）のアカウントの週次スナップショットです。</p></div>';
+  document.getElementById("rDashBody").innerHTML = html;
+}
+document.querySelectorAll("#rTabs .tab").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("#rTabs .tab").forEach(function(b){ b.setAttribute("aria-selected", "false"); });
+    btn.setAttribute("aria-selected", "true");
+    rstate.status = btn.getAttribute("data-rstatus");
+    renderRosokuPosts();
+  });
+});
+document.getElementById("rq").addEventListener("input", function(e){ rstate.q = e.target.value; renderRosokuPosts(); });
+document.getElementById("rTypeSel").addEventListener("change", function(e){ rstate.type = e.target.value; renderRosokuPosts(); });
+document.getElementById("rSortSel").addEventListener("change", function(e){
+  rstate.sort = e.target.value;
+  rstate.dir = rstate.sort === "date" ? 1 : -1;
+  syncRDirBtn();
+  renderRosokuPosts();
+});
+function syncRDirBtn(){ document.getElementById("rDirBtn").textContent = rstate.dir === 1 ? "昇順 ↑" : "降順 ↓"; }
+document.getElementById("rDirBtn").addEventListener("click", function(){
+  rstate.dir *= -1;
+  syncRDirBtn();
+  renderRosokuPosts();
+});
+renderRosokuSummary();
+renderRosokuPosts();
 
 /* ----- モバイル用ドロワー ----- */
 var menuBtn = document.getElementById("menuBtn");
@@ -1947,7 +3659,11 @@ function activateView(v, keepScroll){
   document.getElementById("viewPosts").hidden = v !== "posts";
   document.getElementById("viewDashboard").hidden = v !== "dashboard";
   document.getElementById("viewLessons").hidden = v !== "lessons";
+  document.getElementById("viewReports").hidden = v !== "reports";
+  document.getElementById("viewRosokuPosts").hidden = v !== "rposts";
+  document.getElementById("viewRosokuDash").hidden = v !== "rdash";
   if(v === "dashboard") renderDashboard();
+  if(v === "rdash") renderRosokuDash();
   if(v === "lessons") showLessonList();
   if(v !== "lessons" && /^#lesson-/.test(window.location.hash || "")){
     try{ history.replaceState(null, "", window.location.href.replace(/#.*$/, "")); }catch(e){}
@@ -1957,6 +3673,26 @@ function activateView(v, keepScroll){
 document.querySelectorAll(".side-btn").forEach(function(btn){
   btn.addEventListener("click", function(){
     activateView(btn.getAttribute("data-view"));
+    closeDrawer();
+  });
+});
+
+/* ----- アカウント切替 ----- */
+var account = "nakatsu";
+function setAccount(a){
+  account = a;
+  document.querySelectorAll(".acct-btn").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-account") === a ? "true" : "false");
+  });
+  document.getElementById("navNakatsu").hidden = a !== "nakatsu";
+  document.getElementById("navRosoku").hidden = a !== "rosoku";
+  document.getElementById("headerNakatsu").hidden = a !== "nakatsu";
+  document.getElementById("headerRosoku").hidden = a !== "rosoku";
+  activateView(a === "rosoku" ? "rposts" : "posts");
+}
+document.querySelectorAll(".acct-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    setAccount(btn.getAttribute("data-account"));
     closeDrawer();
   });
 });
@@ -2186,6 +3922,317 @@ window.addEventListener("hashchange", function(){
 renderLessonList();
 var initialLesson = lessonFromHash();
 if(initialLesson) openLesson(initialLesson.no, initialLesson.page, false);
+
+/* ----- レポート（インサイト 9月・コンテンツ別一覧16件） ----- */
+/* 数値はスプレッドシート「インサイト9月」タブの記録どおり。空欄は「（空欄）」と表記する。 */
+var REP_ROWS = [
+  { n:1, title:"いよいよ今週末!! 中津東高…", type:"リール・投稿", date:"9/29", elapsed:"1日", views:346, likes:18, comments:"0", reposts:"0", shares:0, replies:"（空欄）", match:"応援練習", target:"FALSE", react:18, likeRate:"5.2%", shareRate:"0.0%", reactRate:"5.2%" },
+  { n:2, title:"中津東高校の魅力、生徒…", type:"リール・投稿", date:"9/26", elapsed:"4日", views:697, likes:30, comments:"0", reposts:"1", shares:10, replies:"（空欄）", match:"生徒インタビュー", target:"TRUE", react:41, likeRate:"4.3%", shareRate:"1.4%", reactRate:"5.9%" },
+  { n:3, title:"大分県立中津東高等学校の部…", type:"リール・投稿", date:"9/24", elapsed:"6日", views:468, likes:11, comments:"0", reposts:"0", shares:0, replies:"（空欄）", match:"部活動を覗いてみた", target:"TRUE", react:11, likeRate:"2.4%", shareRate:"0.0%", reactRate:"2.4%" },
+  { n:4, title:"…（先頭の文字なし）", type:"リール・投稿", date:"9/20", elapsed:"1週", views:454, likes:9, comments:"0", reposts:"0", shares:0, replies:"（空欄）", match:"ローカル・インパクト報告会（サムネイルから推定）", target:"FALSE", react:9, likeRate:"2.0%", shareRate:"0.0%", reactRate:"2.0%" },
+  { n:5, title:"本日、体育大会の勝利を誓う…", type:"リール・投稿", date:"9/18", elapsed:"1週", views:950, likes:20, comments:"0", reposts:"0", shares:1, replies:"（空欄）", match:"体育大会の結団式「気合十分!」", target:"FALSE", react:21, likeRate:"2.1%", shareRate:"0.1%", reactRate:"2.2%" },
+  { n:6, title:"（文字なし・画像）", type:"ストーリーズ", date:"（空欄）", elapsed:"2週", views:153, likes:21, comments:"（空欄）", reposts:"（空欄）", shares:0, replies:"1", match:"ストーリーズ「皆さんこんにちはマーケティング部です!」", target:"FALSE", react:21, likeRate:"13.7%", shareRate:"0.0%", reactRate:"13.7%" },
+  { n:7, title:"#中津東高校 …", type:"リール・投稿", date:"9/10", elapsed:"2週", views:1007, likes:27, comments:"0", reposts:"1", shares:2, replies:"（空欄）", match:"撮影の裏側公開", target:"TRUE", react:30, likeRate:"2.7%", shareRate:"0.2%", reactRate:"3.0%" },
+  { n:8, title:"現在、中津東高校のキャラク…", type:"リール・投稿", date:"9/7", elapsed:"3週", views:741, likes:21, comments:"0", reposts:"0", shares:1, replies:"（空欄）", match:"Character creation", target:"TRUE", react:22, likeRate:"2.8%", shareRate:"0.1%", reactRate:"3.0%" },
+  { n:9, title:"ウィンターカップ予選…", type:"ストーリーズ", date:"（空欄）", elapsed:"3週", views:142, likes:11, comments:"（空欄）", reposts:"（空欄）", shares:0, replies:"0", match:"ストーリーズ", target:"FALSE", react:11, likeRate:"7.7%", shareRate:"0.0%", reactRate:"7.7%" },
+  { n:10, title:"中津東高等学校でたくさんの…", type:"リール・投稿", date:"9/2", elapsed:"4週", views:2809, likes:66, comments:"0", reposts:"1", shares:22, replies:"（空欄）", match:"4人のダンス", target:"TRUE", react:89, likeRate:"2.3%", shareRate:"0.8%", reactRate:"3.2%" },
+  { n:11, title:"中津東高校 Instagram、Ti…", type:"リール・投稿", date:"（空欄）", elapsed:"4週", views:1745, likes:52, comments:"0", reposts:"0", shares:18, replies:"（空欄）", match:"開設の告知（リール一覧に該当なし・要確認）", target:"FALSE", react:70, likeRate:"3.0%", shareRate:"1.0%", reactRate:"4.0%" },
+  { n:12, title:"書道という伝統文化の美しさ…", type:"リール・投稿", date:"9/1", elapsed:"4週", views:784, likes:10, comments:"0", reposts:"0", shares:0, replies:"（空欄）", match:"揮毫大会の表彰", target:"FALSE", react:10, likeRate:"1.3%", shareRate:"0.0%", reactRate:"1.3%" },
+  { n:13, title:"「大分県高等学校ロボット競…", type:"リール・投稿", date:"9/1", elapsed:"4週", views:622, likes:11, comments:"0", reposts:"0", shares:0, replies:"（空欄）", match:"ロボット競技大会の表彰", target:"FALSE", react:11, likeRate:"1.8%", shareRate:"0.0%", reactRate:"1.8%" },
+  { n:14, title:"こ…", type:"リール・投稿", date:"9/1", elapsed:"4週", views:605, likes:8, comments:"0", reposts:"0", shares:0, replies:"（空欄）", match:"吹奏楽の表彰", target:"FALSE", react:8, likeRate:"1.3%", shareRate:"0.0%", reactRate:"1.3%" },
+  { n:15, title:"中津東高校マー…", type:"リール・投稿", date:"9/1", elapsed:"4週", views:713, likes:16, comments:"0", reposts:"0", shares:2, replies:"（空欄）", match:"商業研究発表大会の表彰", target:"FALSE", react:18, likeRate:"2.2%", shareRate:"0.3%", reactRate:"2.5%" },
+  { n:16, title:"ワープロ競技…", type:"リール・投稿", date:"9/1", elapsed:"4週", views:646, likes:14, comments:"0", reposts:"0", shares:3, replies:"（空欄）", match:"ワープロ競技大会の表彰", target:"FALSE", react:17, likeRate:"2.2%", shareRate:"0.5%", reactRate:"2.6%" }
+];
+function repNum(v){ return typeof v === "number" ? v.toLocaleString("ja-JP") : v; }
+function renderReportRows(){
+  var tb = "", cards = "";
+  REP_ROWS.forEach(function(r){
+    tb += "<tr>" +
+      '<td class="no-cell">' + r.n + "</td>" +
+      "<td>" + esc(r.title) + "</td>" +
+      "<td>" + esc(r.type) + "</td>" +
+      '<td class="date">' + esc(r.date) + "</td>" +
+      "<td>" + esc(r.elapsed) + "</td>" +
+      '<td class="num">' + repNum(r.views) + "</td>" +
+      '<td class="num">' + repNum(r.likes) + "</td>" +
+      '<td class="num">' + repNum(r.comments) + "</td>" +
+      '<td class="num">' + repNum(r.reposts) + "</td>" +
+      '<td class="num">' + repNum(r.shares) + "</td>" +
+      '<td class="num">' + repNum(r.replies) + "</td>" +
+      "<td>" + esc(r.match) + "</td>" +
+      '<td class="' + (r.target === "TRUE" ? "tf-true" : "tf-false") + '">' + r.target + "</td>" +
+      '<td class="num">' + repNum(r.react) + "</td>" +
+      '<td class="num">' + r.likeRate + "</td>" +
+      '<td class="num">' + r.shareRate + "</td>" +
+      '<td class="num">' + r.reactRate + "</td>" +
+      "</tr>";
+    cards += '<div class="card rep-card"><h3><span class="no">#' + r.n + "</span>" + esc(r.title) + "</h3><dl>" +
+      "<dt>種別</dt><dd>" + esc(r.type) + "</dd>" +
+      "<dt>投稿日</dt><dd>" + esc(r.date) + "</dd>" +
+      "<dt>経過（画面の表示）</dt><dd>" + esc(r.elapsed) + "</dd>" +
+      "<dt>再生数</dt><dd>" + repNum(r.views) + "</dd>" +
+      "<dt>いいね</dt><dd>" + repNum(r.likes) + "</dd>" +
+      "<dt>コメント</dt><dd>" + repNum(r.comments) + "</dd>" +
+      "<dt>再投稿</dt><dd>" + repNum(r.reposts) + "</dd>" +
+      "<dt>シェア</dt><dd>" + repNum(r.shares) + "</dd>" +
+      "<dt>返信</dt><dd>" + repNum(r.replies) + "</dd>" +
+      "<dt>リール一覧との対応</dt><dd>" + esc(r.match) + "</dd>" +
+      "<dt>9月レポート対象</dt><dd>" + r.target + "</dd>" +
+      "<dt>反応数（計算値）</dt><dd>" + repNum(r.react) + "</dd>" +
+      "<dt>いいね率（計算値）</dt><dd>" + r.likeRate + "</dd>" +
+      "<dt>シェア率（計算値）</dt><dd>" + r.shareRate + "</dd>" +
+      "<dt>反応率（計算値）</dt><dd>" + r.reactRate + "</dd>" +
+      "</dl></div>";
+  });
+  document.getElementById("repBigTbody").innerHTML = tb;
+  document.getElementById("repCards").innerHTML = cards;
+}
+renderReportRows();
+
+/* ----- レポート（10月・11月の一覧表） ----- */
+/* 数値は各月の正本ファイル（スプレッドシート／録画読み取り＋投稿管理データ）の記録どおり。 */
+function repWideTable(tbodyId, cardsId, cols, rows, titleIdx, noIdx){
+  var tb = "", cards = "";
+  rows.forEach(function(r){
+    tb += "<tr>";
+    cols.forEach(function(c, j){
+      tb += c.num ? '<td class="num">' + r[j] + "</td>" : "<td>" + r[j] + "</td>";
+    });
+    tb += "</tr>";
+    cards += '<div class="card rep-card"><h3>' +
+      (noIdx >= 0 ? '<span class="no">#' + r[noIdx] + "</span>" : "") + r[titleIdx] + "</h3><dl>";
+    cols.forEach(function(c, j){
+      if(j === titleIdx || j === noIdx) return;
+      cards += "<dt>" + c.label + "</dt><dd>" + r[j] + "</dd>";
+    });
+    cards += "</dl></div>";
+  });
+  document.getElementById(tbodyId).innerHTML = tb;
+  document.getElementById(cardsId).innerHTML = cards;
+}
+/* 10月 5-1：対象の投稿一覧（14件） */
+repWideTable("repOct1Tbody", "repOct1Cards",
+  [{label:"投稿日"},{label:"題名"},{label:"テーマ"},{label:"3本柱"},{label:"再生数",num:1},{label:"いいね",num:1},{label:"コメント",num:1},{label:"再投稿",num:1},{label:"シェア",num:1},{label:"フォロー",num:1}],
+  [
+    ["10/21〜22（推定）","ソフトテニス部 突撃インタビュー","部活","学校紹介","319","12","0","0","0","0"],
+    ["10/17（推定）","オリジナルキャラクター最終案","授業・研修・地域活動","挑戦","500","13","0","0","1","0"],
+    ["10/14","オリジナルキャラクター総選挙（VOTE）","授業・研修・地域活動","挑戦","1,058","8","2","0","3","0"],
+    ["10/10","中学生体験入学","学校行事","学校紹介","863","25","2","0","0","1"],
+    ["10/8","キャラクターデザインの様子（投票の呼びかけ）","授業・研修・地域活動","挑戦","1,234","19","0","0","2","0"],
+    ["10/7","中津東高校クイズ","クイズ企画","エンタメ","612","19","0","0","0","0"],
+    ["10/7","放課後の演舞（体育祭後）","体育大会","挑戦","802","33","0","0","1","0"],
+    ["10/6","機械科演舞","体育大会","挑戦","973","25","0","1","1","1"],
+    ["10/6","電気科演舞","体育大会","挑戦","871","32","0","0","0","0"],
+    ["10/4","土木科演舞","体育大会","挑戦","1,082","37","0","1","5","3"],
+    ["10/4","ビジネス会計科演舞","体育大会","挑戦","1,156","29","1","1","1","0"],
+    ["10/3","生産システム科演舞","体育大会","挑戦","1,012","30","0","0","0","0"],
+    ["10/3","ビジネス情報科演舞","体育大会","挑戦","1,059","26","0","0","1","0"],
+    ["10/2","体育大会 短距離走（一瞬の静寂からのスタート）","体育大会","挑戦","1,259","30","0","0","0","0"]
+  ], 1, -1);
+/* 10月 5-2：反応で見る（14本＋合計） */
+repWideTable("repOct2Tbody", "repOct2Cards",
+  [{label:"内容"},{label:"投稿日"},{label:"再生数",num:1},{label:"いいね",num:1},{label:"シェア",num:1},{label:"反応率（計算値）",num:1},{label:"シェア率（計算値）",num:1},{label:"順位（再生数→反応率）"}],
+  [
+    ["放課後の演舞","10/7","802","33","1","4.20%","0.10%","10→1"],
+    ["土木科演舞","10/4","1,082","37","5","4.00%","0.50%","5→2"],
+    ["ソフトテニス部インタビュー","10/21〜22","319","12","0","3.80%","0.00%","14→3"],
+    ["電気科演舞","10/6","871","32","0","3.70%","0.00%","9→4"],
+    ["中津東高校クイズ","10/7","612","19","0","3.10%","0.00%","12→5"],
+    ["生産システム科演舞","10/3","1,012","30","0","3.00%","0.00%","7→6"],
+    ["中学生体験入学","10/10","863","25","0","2.90%","0.00%","11→7"],
+    ["機械科演舞","10/6","973","25","1","2.80%","0.10%","8→8"],
+    ["キャラクター最終案","10/17","500","13","1","2.80%","0.20%","13→9"],
+    ["ビジネス会計科演舞","10/4","1,156","29","1","2.70%","0.10%","3→10"],
+    ["ビジネス情報科演舞","10/3","1,059","26","1","2.50%","0.10%","4→11"],
+    ["体育大会 短距離走","10/2","1,259","30","0","2.40%","0.00%","1→12"],
+    ["キャラクターデザインの様子","10/8","1,234","19","2","1.70%","0.20%","2→13"],
+    ["キャラクター総選挙（VOTE）","10/14","1,058","8","3","1.00%","0.30%","6→14"],
+    ["合計（14本）","","12,800","338","15","2.80%","0.10%","再投稿3を含む"]
+  ], 0, -1);
+/* 10月 5-4：コンテンツ別の一覧（PDFより・7件） */
+repWideTable("repOct4Tbody", "repOct4Cards",
+  [{label:"#"},{label:"内容"},{label:"種別"},{label:"投稿日"},{label:"経過（画面の表示）"},{label:"再生数",num:1},{label:"いいね",num:1},{label:"コメント",num:1},{label:"再投稿",num:1},{label:"シェア",num:1},{label:"反応数（計算値）",num:1},{label:"いいね率（計算値）",num:1},{label:"シェア率（計算値）",num:1},{label:"反応率（計算値）",num:1}],
+  [
+    ["1","ソフトテニス部インタビュー","リール・投稿","10/21〜22","1日","319","12","0","0","0","12","3.8%","0.0%","3.8%"],
+    ["2","オリジナルキャラクター最終案","リール・投稿","10/17","5日","500","13","0","0","1","14","2.6%","0.2%","2.8%"],
+    ["3","キャラクター総選挙（VOTE）","リール・投稿","10/14","（空欄）","1,058","8","2","0","3","11","0.8%","0.3%","1.0%"],
+    ["4","キャラクターデザインの様子","リール・投稿","10/8","（空欄）","1,234","19","0","0","2","21","1.5%","0.2%","1.7%"],
+    ["5","中津東高校クイズ","リール・投稿","10/7","（空欄）","612","19","0","0","0","19","3.1%","0.0%","3.1%"],
+    ["6","生徒インタビュー","リール・投稿","9/26","（空欄）","1,272","34","0","1","11","46","2.7%","0.9%","3.6%"],
+    ["7","部活動を覗いてみた","リール・投稿","9/24","（空欄）","911","13","0","0","0","13","1.4%","0.0%","1.4%"]
+  ], 1, 0);
+/* 11月 3：コンテンツ別の一覧（11件） */
+repWideTable("repNovTbody", "repNovCards",
+  [{label:"#"},{label:"内容"},{label:"プラットフォーム"},{label:"種別"},{label:"投稿日"},{label:"再生数",num:1},{label:"いいね",num:1},{label:"コメント",num:1}],
+  [
+    ["1","先生30秒チャレンジ","Instagram","リール","11/26","426","20","0"],
+    ["2","先生への30秒チャレンジ 第2弾","Instagram","リール","11/18","537","24","0"],
+    ["3","中津東高校クイズ","Instagram","リール","11/10","523","8","0"],
+    ["4","野球部のキャプテンとマネージャーにインタビュー","TikTok","動画","11/9","12,000","165","データなし"],
+    ["5","野球部キャプテン、マネージャーに直撃インタビュー","Instagram","リール","11/8","585","17","0"],
+    ["6","「30秒チャレンジ」やってみた！","Instagram","リール","11/5","965","55","0"],
+    ["7","食育出前講座を開催しました！","Instagram","リール","11/5","729","19","0"],
+    ["8","部活動の大会・コンテストの成果報告","Instagram","リール","11/5","841","19","0"],
+    ["9","「30秒チャレンジ」やってみた！","TikTok","動画","11/5","9,867","139","データなし"],
+    ["10","ソフトテニス部 大分県大会で団体優勝（10年ぶりの快挙）","Instagram","写真","11/2","データなし","38","0"],
+    ["11","中津東高校のことをもっと知って欲しいです","TikTok","動画","11/2","7,689","82","データなし"]
+  ], 1, 0);
+
+/* ----- レポートの月タブ切替 ----- */
+var REP_MONTHS = {
+  "9":  { panel: "repMonth9",  file: "インサイト9月レポート" },
+  "10": { panel: "repMonth10", file: "インサイト10月レポート" },
+  "11": { panel: "repMonth11", file: "インサイト11月レポート" }
+};
+var repMonth = "9";
+function setRepMonth(m){
+  if(!REP_MONTHS[m]) return;
+  repMonth = m;
+  document.querySelectorAll(".rep-mtab").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-repmonth") === m ? "true" : "false");
+  });
+  Object.keys(REP_MONTHS).forEach(function(k){
+    document.getElementById(REP_MONTHS[k].panel).hidden = k !== m;
+  });
+  var note = document.getElementById("repDlNote");
+  if(note) note.textContent = "表示中の" + m + "月レポートだけがPDFでダウンロードされます（ファイル名：" + REP_MONTHS[m].file + ".pdf／通常はダウンロードフォルダに保存されます）";
+}
+document.querySelectorAll(".rep-mtab").forEach(function(b){
+  b.addEventListener("click", function(){ setRepMonth(b.getAttribute("data-repmonth")); });
+});
+
+/* ----- レポートのPDFダウンロード（表示中の月だけ・実ファイルで保存） ----- */
+/* 以前は印刷ダイアログ経由で「PDFとして保存」させていたが、アプリ内ブラウザでは
+   印刷機能自体が無反応で、押しても何も起きなかった。ここでは表示中の月の
+   レポートをその場でPDFファイルに変換し、通常のダウンロードとして保存する
+   （保存先はブラウザのダウンロード設定に従い、通常はダウンロードフォルダ）。
+   生成中・完了・失敗をボタンとステータス表示で必ず伝える。 */
+var repDlBusy = false;
+function repSetStatus(html, isError){
+  var st = document.getElementById("repDlStatus");
+  if(!st) return;
+  st.hidden = !html;
+  st.classList.toggle("is-error", !!isError);
+  st.innerHTML = html || "";
+}
+function repSetBtn(mode){
+  var btn = document.getElementById("repPdfBtn");
+  var label = document.getElementById("repPdfBtnLabel");
+  var icon = document.getElementById("repPdfBtnIcon");
+  if(!btn || !label) return;
+  btn.classList.remove("is-done");
+  var spin = btn.querySelector(".dl-spin");
+  if(spin) spin.remove();
+  if(icon) icon.style.display = "";
+  if(mode === "busy"){
+    btn.disabled = true;
+    if(icon) icon.style.display = "none";
+    var s = document.createElement("span");
+    s.className = "dl-spin"; s.setAttribute("aria-hidden", "true");
+    btn.insertBefore(s, label);
+    label.textContent = "PDFを作成中…";
+  } else if(mode === "done"){
+    btn.disabled = false;
+    btn.classList.add("is-done");
+    label.textContent = "ダウンロードしました";
+  } else {
+    btn.disabled = false;
+    label.textContent = "PDFダウンロード";
+  }
+}
+/* PDF化に失敗したときの予備：レポートをHTMLファイルとしてダウンロードする */
+function repFallbackDownload(panel, baseName){
+  var docHtml = "<!doctype html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\" />" +
+    "<title>" + baseName + "</title>" +
+    "<style>body{font-family:sans-serif;color:#16222f;line-height:1.6;margin:24px;}" +
+    "table{border-collapse:collapse;width:100%;font-size:12px;}" +
+    "th,td{border:1px solid #b9c5d6;padding:6px 8px;text-align:left;vertical-align:top;}" +
+    "th{background:#f4f6f9;}td.num{text-align:right;}" +
+    ".rep-cards,.lv-dl{display:none;}</style></head><body>" +
+    panel.outerHTML + "</body></html>";
+  var blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = baseName + ".html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+document.getElementById("repPdfBtn").addEventListener("click", function(){
+  if(repDlBusy) return;
+  var info = REP_MONTHS[repMonth];
+  var panel = document.getElementById(info.panel);
+  var fileName = info.file + ".pdf";
+  repDlBusy = true;
+  repSetBtn("busy");
+  repSetStatus("PDFを作成しています…（レポートが長い月は少し時間がかかります）", false);
+
+  var finishOk = function(){
+    repDlBusy = false;
+    repSetBtn("done");
+    repSetStatus(
+      "<span class=\"ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></span>" +
+      "<span>「" + fileName + "」をダウンロードしました。" +
+      "<small>通常はブラウザの「ダウンロード」フォルダに保存されます。もう一度押すと再ダウンロードできます。</small></span>", false);
+    setTimeout(function(){ if(!repDlBusy) repSetBtn("idle"); }, 5000);
+  };
+  var finishFallback = function(){
+    try { repFallbackDownload(panel, info.file); } catch(e) {}
+    repDlBusy = false;
+    repSetBtn("done");
+    repSetStatus(
+      "<span class=\"ok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></span>" +
+      "<span>「" + info.file + ".html」をダウンロードしました（PDF変換が使えなかったためHTML版です）。" +
+      "<small>通常はブラウザの「ダウンロード」フォルダに保存されます。開いて印刷すればPDFとして保存もできます。</small></span>", false);
+    setTimeout(function(){ if(!repDlBusy) repSetBtn("idle"); }, 5000);
+  };
+
+  if(typeof html2pdf === "undefined"){ finishFallback(); return; }
+
+  /* 画面外に書き出し専用のクローンを組み立てる（常に明色・A4幅794px） */
+  var wrap = document.createElement("div");
+  wrap.className = "pdf-export";
+  wrap.style.cssText = "position:fixed; left:-10000px; top:0; width:794px; z-index:-1;";
+  var clone = panel.cloneNode(true);
+  clone.removeAttribute("hidden");
+  clone.removeAttribute("id");
+  clone.querySelectorAll("[id]").forEach(function(el){ el.removeAttribute("id"); });
+  wrap.appendChild(clone);
+  document.body.appendChild(wrap);
+
+  var cleanup = function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); };
+  var height = Math.max(wrap.scrollHeight, 1);
+  var scale = Math.min(1.6, Math.max(1, 15000 / height));
+  var opt = {
+    margin: 0,
+    filename: fileName,
+    image: { type: "jpeg", quality: 0.96 },
+    html2canvas: { scale: scale, useCORS: true, windowWidth: 1280, backgroundColor: "#ffffff", logging: false },
+    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+    pagebreak: { mode: ["css", "legacy"] }
+  };
+  var done = false;
+  var timer = setTimeout(function(){
+    if(done) return; done = true; cleanup(); finishFallback();
+  }, 90000);
+  try {
+    html2pdf().set(opt).from(wrap).save().then(function(){
+      if(done) return; done = true; clearTimeout(timer); cleanup(); finishOk();
+    }).catch(function(){
+      if(done) return; done = true; clearTimeout(timer); cleanup(); finishFallback();
+    });
+  } catch(e) {
+    if(!done){ done = true; clearTimeout(timer); cleanup(); finishFallback(); }
+  }
+});
+
+/* ----- 授業PDFリンクのフィードバック ----- */
+document.getElementById("lvDl").addEventListener("click", function(){
+  var st = document.getElementById("lvDlStatus");
+  if(!st) return;
+  var name = lessonCur ? lessonCur.file : "PDF";
+  st.textContent = "「" + name + "」のダウンロードを開始しました（通常はダウンロードフォルダに保存されます）";
+  setTimeout(function(){ st.textContent = ""; }, 6000);
+});
 
 render();
 </script>
