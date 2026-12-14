@@ -596,6 +596,27 @@
     .vt-btn[aria-selected="true"]{background:var(--accent); color:#08231f;}
   }
   .table-card[hidden], .cards[hidden]{display:none;}
+  .save-note{
+    background:var(--surface); border:1.5px solid var(--line-strong); border-radius:12px;
+    box-shadow:var(--shadow); padding:16px 18px; margin:4px 0 16px;
+  }
+  .save-note[hidden]{display:none;}
+  .save-note h2{margin:0 0 6px; font-size:16px; font-weight:900;}
+  .save-note p{margin:0; font-size:14px; line-height:1.75; color:var(--ink-2);}
+  .save-note-actions{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px;}
+  .copy-changes-btn{
+    appearance:none; cursor:pointer; font-weight:700; font-size:15px;
+    background:var(--navy); border:1.5px solid var(--navy); color:var(--navy-ink);
+    border-radius:9px; padding:10px 20px; min-height:48px;
+  }
+  .copy-changes-btn:hover{opacity:.88;}
+  @media (prefers-color-scheme: dark){
+    .copy-changes-btn{background:var(--accent); border-color:var(--accent); color:#08231f;}
+  }
+  .change-count{font-size:13.5px; font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums;}
+  .copy-status{font-size:14px; font-weight:700; color:var(--accent);}
+  .copy-status:empty{display:none;}
+  .cat-display{font-weight:700; white-space:nowrap;}
   td.pf-cell{min-width:138px;}
   .pf-date{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap;}
   .pf-num{font-size:13.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; margin-top:2px; white-space:nowrap;}
@@ -1110,10 +1131,10 @@
 
   <div class="controls">
     <div class="view-toggle" role="tablist" aria-label="表示単位切替">
-      <button class="vt-btn" type="button" role="tab" data-vmode="platform" aria-selected="true">プラットフォーム別</button>
-      <button class="vt-btn" type="button" role="tab" data-vmode="works" aria-selected="false">作品別</button>
+      <button class="vt-btn" type="button" role="tab" data-vmode="works" aria-selected="true">制作リスト</button>
+      <button class="vt-btn" type="button" role="tab" data-vmode="platform" aria-selected="false">SNS別</button>
     </div>
-    <div class="tabs" id="platformTabs" role="tablist" aria-label="プラットフォーム切替">
+    <div class="tabs" id="platformTabs" role="tablist" aria-label="SNS切替" style="display:none">
       <button class="tab" role="tab" data-platform="all" aria-selected="true">すべて <span class="cnt">83</span></button>
       <button class="tab" role="tab" data-platform="Instagram" aria-selected="false">Instagram <span class="cnt">68</span></button>
       <button class="tab" role="tab" data-platform="TikTok" aria-selected="false">TikTok <span class="cnt">15</span></button>
@@ -1124,8 +1145,8 @@
         <input type="search" id="q" placeholder="タイトルで検索" aria-label="タイトルで検索" />
       </div>
       <div class="sortbox">
-        <label for="typeSel">種別</label>
-        <select id="typeSel" aria-label="種別で絞り込み">
+        <label for="typeSel" style="display:none">種別</label>
+        <select id="typeSel" aria-label="種別で絞り込み" style="display:none">
           <option value="all">すべて</option>
           <option value="リール">リール</option>
           <option value="動画">動画</option>
@@ -1134,21 +1155,27 @@
         </select>
         <label for="sortSel">並び替え</label>
         <select id="sortSel" aria-label="並び替えの項目">
-          <option value="no" selected>No.（投稿順）</option>
-          <option value="date">投稿日</option>
-          <option value="views">再生数</option>
-          <option value="likes">いいね数</option>
-          <option value="comments">コメント数</option>
-          <option value="saves">保存数</option>
-          <option value="shares">シェア数</option>
+          <option value="repdate" selected>代表日</option>
+          <option value="views">再生数（合計）</option>
+          <option value="likes">いいね（合計）</option>
         </select>
-        <button class="dirbtn" id="dirBtn" type="button" aria-label="並び順を切り替え">降順 ↓</button>
+        <button class="dirbtn" id="dirBtn" type="button" aria-label="並び順を切り替え">昇順 ↑</button>
       </div>
     </div>
     <p class="result-line" id="resultLine" aria-live="polite"></p>
   </div>
 
-  <div class="table-card" id="tableCard">
+  <div class="save-note" id="saveNote">
+    <h2>変更の保存について</h2>
+    <p>この画面でのカテゴリ・対象外の変更はこのブラウザ内に保存されます。別の端末や共有リンク先には反映されません。全員に見える形で残すには、下の「変更内容をコピー」を押して、はちに送ってください。正本データに反映して再公開します。</p>
+    <div class="save-note-actions">
+      <button class="copy-changes-btn" id="copyChangesBtn" type="button">変更内容をコピー</button>
+      <span class="change-count" id="changeCount"></span>
+      <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="table-card" id="tableCard" style="display:none">
     <table>
       <thead>
         <tr>
@@ -1162,7 +1189,6 @@
           <th class="num sortable" data-sort="comments" scope="col">コメント<span class="arrow" data-arrow="comments"></span></th>
           <th class="num sortable" data-sort="saves" scope="col">保存数<span class="arrow" data-arrow="saves"></span></th>
           <th class="num sortable" data-sort="shares" scope="col">シェア数<span class="arrow" data-arrow="shares"></span></th>
-          <th class="exclude-head" scope="col">対象外</th>
           <th scope="col"><span class="sr-only">リンク</span></th>
         </tr>
       </thead>
@@ -1172,7 +1198,7 @@
 
   <div class="cards" id="cards"></div>
 
-  <div class="table-card" id="worksTableCard" hidden>
+  <div class="table-card" id="worksTableCard">
     <table>
       <thead>
         <tr>
@@ -1182,6 +1208,7 @@
           <th scope="col">代表日</th>
           <th scope="col">Instagram</th>
           <th scope="col">TikTok</th>
+          <th class="exclude-head" scope="col">対象外</th>
         </tr>
       </thead>
       <tbody id="worksTbody"></tbody>
@@ -2201,7 +2228,7 @@
 <script>
 var POSTS = [{"no": 61, "platform": "Instagram", "type": "リール", "date": "2026-12-02", "title": "今流行りのTikTok、中津東でも撮ってみたよ〜！🔥✨ ノリと勢いで踊ったけど、楽しすぎてずっと笑ってた😂🙌 みんなの全", "views": 910, "likes": 37, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dgca_enowfb/", "thumb": "", "category": "エンタメ", "work": 54}, {"no": 62, "platform": "Instagram", "type": "リール", "date": "2026-12-03", "title": "⁡ ⁡ 🌟 商業高校生MICE 出店のお知らせ！  商業高校生MICEに、本校マーケティング部が参加します！  今回のブ", "views": 963, "likes": 18, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DgezIXCyZLK/", "thumb": "", "category": "学校紹介", "work": 55}, {"no": 63, "platform": "Instagram", "type": "リール", "date": "2026-12-04", "title": "⁡ 🌱 令和8年度 グリーンアップおおいたデイ🌱‬‪  令和8年度グリーンアップおおいたデイに、本校機械科の 生徒が「か", "views": 733, "likes": 25, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DghURFdoMUL/", "thumb": "", "category": "学校紹介", "work": 56}, {"no": 64, "platform": "Instagram", "type": "リール", "date": "2026-12-04", "title": "⁡ ⁡ 🌟 はもっちオリジナルステッカー販売！  かわいい「はもっち」がオリジナルステッカーになりました♡  思わず手に", "views": 737, "likes": 22, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DghVTXaIQKV/", "thumb": "", "category": "学校紹介", "work": 57}, {"no": 65, "platform": "Instagram", "type": "リール", "date": "2026-12-06", "title": "⁡ ⁡ 🎥 商業高校生MICEの裏側を公開！  動画制作に向けて、生徒も先生も一緒になって アイデアを出し合い、試行錯誤", "views": 796, "likes": 20, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DgmuijqoBRC/", "thumb": "", "category": "学校紹介", "work": 58}, {"no": 66, "platform": "Instagram", "type": "リール", "date": "2026-12-07", "title": "TikTok撮ってみた📹 みんなダンスが上手い‼️  次は面白いTikTokの撮影します🫡 ぜひTikTok撮ってみたい", "views": 1086, "likes": 41, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DgpKb6Ko629/", "thumb": "", "category": "エンタメ", "work": 59}, {"no": 67, "platform": "Instagram", "type": "リール", "date": "2026-12-08", "title": "【部活動インタビュー🏐✨】 今回は、中津東高校 女子バレーボール部にお邪魔しました！ 体育館に入った瞬間から響く元気な声", "views": 498, "likes": 12, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DgsxyraSwrJ/", "thumb": "", "category": "学校紹介", "work": 60}, {"no": 68, "platform": "Instagram", "type": "リール", "date": "2026-12-10", "title": "【先生への30秒チャレンジ 第4弾⏱️✨】 今回のチャレンジャーは、高倉先生！ 専門は「理科」なのに、なぜか「土木科」に", "views": 573, "likes": 30, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dgw1_5GIsjk/", "thumb": "", "category": "挑戦", "work": 61}, {"no": 15, "platform": "TikTok", "type": "動画", "date": "2026-12-14", "title": "女子バレーボール部に突撃インタビュー！（投稿日未確認・12/14確認）", "views": 4629, "likes": 87, "comments": 0, "saves": 4, "shares": 7, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7717021357279661332", "thumb": "", "category": "学校紹介", "work": 60}, {"no": 14, "platform": "TikTok", "type": "動画", "date": "2026-12-14", "title": "新規投稿（4人・放課後・タイトル未確認・12/14確認）", "views": 22000, "likes": 424, "comments": 2, "saves": 56, "shares": 56, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7716502078973037844", "thumb": "", "category": "エンタメ", "work": 59}, {"no": 60, "platform": "Instagram", "type": "リール", "date": "2026-11-26", "title": "先生30秒チャレンジ【第3弾】スタート！⏱️🔥 今回の主役は、商業科の美しい佐藤先生✨ 「厳しいけど", "views": 791, "likes": 26, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DgMslPeIRjd/", "thumb": "", "category": "挑戦", "work": 7}, {"no": 59, "platform": "Instagram", "type": "リール", "date": "2026-11-18", "title": "【先生への30秒チャレンジ 第2弾！⏱️✨】 大好評企画の第2弾がやってきました👏 今回チャレンジし", "views": 785, "likes": 26, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Df4Oftooigl/", "thumb": "", "category": "挑戦", "work": 8}, {"no": 58, "platform": "Instagram", "type": "リール", "date": "2026-11-10", "title": "＼ 中津東高校クイズ🎓 ／ 【問題】 中津東高校には『工業科4つ・商業科2つ』がある。 ⭕️マルか❌", "views": 686, "likes": 9, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfkIlipIqcs/", "thumb": "", "category": "挑戦", "work": 9}, {"no": 57, "platform": "Instagram", "type": "リール", "date": "2026-11-08", "title": "【突撃インタビュー🎤】 大分県立中津東高校 野球部キャプテン、マネージャーに直撃⚾️ 野球部の魅力や", "views": 746, "likes": 18, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfeqTQ5IJWx/", "thumb": "", "category": "学校紹介", "work": 4}, {"no": 56, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️ 今回は、いつもお世話になっている先生に「30秒で何問質問に答", "views": 1139, "likes": 56, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfW7QUKos-I/", "thumb": "", "category": "挑戦", "work": 3}, {"no": 55, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "【食育出前講座を開催しました！】 中津市の食文化を学び、栄養バランスを実践する食育講座を開催！ 漁協", "views": 911, "likes": 22, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfWRwikIXXU/", "thumb": "", "category": "学校紹介", "work": 10}, {"no": 54, "platform": "Instagram", "type": "リール", "date": "2026-11-05", "title": "最近行われた部活動の大会やコンテストなど、日頃の努力の成果を発揮し、素晴らしい成績を収めました！ 文", "views": 1016, "likes": 20, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfV1AGizqFe/", "thumb": "", "category": "学校紹介", "work": 11}, {"no": 52, "platform": "Instagram", "type": "リール", "date": "2026-10-30", "title": "またまたクイズです🫡 中津東高校の校訓はどれでしょう😳", "views": 778, "likes": 16, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfHjzYMzicn/", "thumb": "", "category": "挑戦", "work": 6}, {"no": 51, "platform": "Instagram", "type": "リール", "date": "2026-10-28", "title": "またまたクイズです‼️ 中津東高等学校として開校した年はいつでしょうか😊 ぜひ答えてみてください‼️", "views": 590, "likes": 16, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DfCT3kOoewq/", "thumb": "", "category": "挑戦", "work": 5}, {"no": 50, "platform": "Instagram", "type": "リール", "date": "2026-10-27", "title": "中津東高校の教室紹介！✨️ 今日は多目的教室を紹介します！ ⁡", "views": 689, "likes": 20, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/De_qmv8TJjO/", "thumb": "", "category": "学校紹介", "work": 12}, {"no": 49, "platform": "Instagram", "type": "リール", "date": "2026-10-26", "title": "中津東高校の教室紹介！✨️ 今日は総合実践室を紹介します！ ⁡", "views": 682, "likes": 20, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/De9HYjRIiEP/", "thumb": "", "category": "学校紹介", "work": 13}, {"no": 48, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "今日はからフェスなのでからあげクイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 651, "likes": 20, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/De6QOIOIEpV/", "thumb": "", "category": "挑戦", "work": 14}, {"no": 47, "platform": "Instagram", "type": "リール", "date": "2026-10-25", "title": "中津東高校クイズ😊 当たってた人はぜひいいね👍してください🙋‍♀️ ⁡", "views": 762, "likes": 16, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/De5uQ7gIq90/", "thumb": "", "category": "挑戦", "work": 15}, {"no": 46, "platform": "Instagram", "type": "リール", "date": "2026-10-21", "title": "今回は中津東高校のソフトテニス部に突撃インタビューしてみました‼️ ソフトテニス部は日々努力して多く", "views": 846, "likes": 21, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DewQcqToPjP/", "thumb": "", "category": "学校紹介", "work": 16}, {"no": 45, "platform": "Instagram", "type": "リール", "date": "2026-10-17", "title": "✨中津東高校オリジナルキャラクター✨ こんにちは‼️ 中津東高校マーケティング部です😊 オリジナルキ", "views": 787, "likes": 15, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DelzKEqIgCZ/", "thumb": "", "category": "挑戦", "work": 17}, {"no": 44, "platform": "Instagram", "type": "リール", "date": "2026-10-14", "title": "📣✨中津東高校オリジナルキャラクター総選挙✨ こんにちは‼️ 中津東高校マーケティング部です😊 8月", "views": 1299, "likes": 9, "comments": 2, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Ded3c-soPGd/", "thumb": "", "category": "挑戦", "work": 18}, {"no": 43, "platform": "Instagram", "type": "リール", "date": "2026-10-10", "title": "本日10月10日(土)、中津東高校の「中学生体験入学」を実施しました！ 秋晴れの心地よい気候の中、本", "views": 1152, "likes": 26, "comments": 2, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeTCwH7zd0C/", "thumb": "", "category": "学校紹介", "work": 19}, {"no": 42, "platform": "Instagram", "type": "リール", "date": "2026-10-08", "title": "こんにちは‼️ ⁡ 中津東高校では8月からオリジナルキャラクターの 制作をおこなっています✨️ ⁡ ", "views": 1433, "likes": 19, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeOcQpiTxe_/", "thumb": "", "category": "挑戦", "work": 2}, {"no": 41, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "中津東高校クイズ😊当たってた人はぜひいいね👍してください🙋‍♀️", "views": 789, "likes": 19, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeMSXz6z0lp/", "thumb": "", "category": "挑戦", "work": 20}, {"no": 40, "platform": "Instagram", "type": "リール", "date": "2026-10-07", "title": "体育祭は終わってしまいましたが、放課後の演舞の様子も生徒が作成してくれました😳😳 当日はどの学科も素", "views": 1116, "likes": 33, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeMRJV-zpDF/", "thumb": "", "category": "エンタメ", "work": 21}, {"no": 39, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "機械科演舞⚜️", "views": 1495, "likes": 28, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeJsOlzTuNl/", "thumb": "", "category": "エンタメ", "work": 22}, {"no": 38, "platform": "Instagram", "type": "リール", "date": "2026-10-06", "title": "電気が演舞⚜️", "views": 1333, "likes": 35, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeJlXrBTfIk/", "thumb": "", "category": "エンタメ", "work": 23}, {"no": 37, "platform": "Instagram", "type": "リール", "date": "2026-10-04", "title": "土木科演舞⚜️", "views": 1467, "likes": 37, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeEQcBSzpzx/", "thumb": "", "category": "エンタメ", "work": 24}, {"no": 36, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス会計科演舞⚜️", "views": 1628, "likes": 31, "comments": 1, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeC9HvPTTIR/", "thumb": "", "category": "エンタメ", "work": 25}, {"no": 35, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "生産システム科演舞⚜️", "views": 1342, "likes": 30, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeBopw6Tkha/", "thumb": "", "category": "エンタメ", "work": 26}, {"no": 34, "platform": "Instagram", "type": "リール", "date": "2026-10-03", "title": "ビジネス情報科演舞⚜️", "views": 1392, "likes": 27, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DeAk0JuzTzG/", "thumb": "", "category": "エンタメ", "work": 27}, {"no": 33, "platform": "Instagram", "type": "リール", "date": "2026-10-02", "title": "一瞬の静寂からのスタートダッシュ。 これまでの練習の成果をぶつける、生徒たちの真剣な表情が最高にカッ", "views": 1548, "likes": 31, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dd-LKWYzbBm/", "thumb": "", "category": "学校紹介", "work": 28}, {"no": 32, "platform": "Instagram", "type": "リール", "date": "2026-09-28", "title": "いよいよ今週末‼️中津東高校体育大会 放課後も一生懸命応援団が演舞の練習をしています😳 6学科の迫力", "views": 1294, "likes": 24, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dd0_uKJz2qH/", "thumb": "", "category": "エンタメ", "work": 29}, {"no": 31, "platform": "Instagram", "type": "リール", "date": "2026-09-26", "title": "🎤中津東高校の魅力、生徒に直撃インタビュー！ 普段の学校生活や中津東ならではの「良いところ」を、生徒", "views": 1464, "likes": 35, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Ddu2An2Tl4A/", "thumb": "", "category": "学校紹介", "work": 30}, {"no": 30, "platform": "Instagram", "type": "リール", "date": "2026-09-24", "title": "大分県立中津東高等学校の部活動は、運動部、文化部のほか、専門高校（工業科・商業科）の特性を活かした工", "views": 1080, "likes": 12, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DdqYU8MTE0e/", "thumb": "", "category": "学校紹介", "work": 31}, {"no": 29, "platform": "Instagram", "type": "リール", "date": "2026-09-20", "title": "ローカル・インパクト発掘事業報告会に参加しました！ 中津青年会議所主催の報告会で、本校生徒が地域の方", "views": 876, "likes": 10, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DdfyCPlz35Z/", "thumb": "", "category": "学校紹介", "work": 32}, {"no": 28, "platform": "Instagram", "type": "リール", "date": "2026-09-18", "title": "本日、体育大会の勝利を誓う「学科別結団式」が行われました！各学科のリーダーたちによる熱い決意表明のあ", "views": 1836, "likes": 21, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DdavMAPzu-r/", "thumb": "", "category": "学校紹介", "work": 33}, {"no": 27, "platform": "Instagram", "type": "リール", "date": "2026-09-09", "title": "撮影の裏側公開！（ダンス撮影の裏側）", "views": 1477, "likes": 27, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DdFXX6-ztfT/", "thumb": "", "category": "エンタメ", "work": 34}, {"no": 26, "platform": "Instagram", "type": "リール", "date": "2026-09-07", "title": "現在、中津東高校のキャラクター作成にマーケティング部が頑張ってくれています💪 ⁡ 講座で学んだことを", "views": 1149, "likes": 22, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dc_EAleTxSZ/", "thumb": "", "category": "挑戦", "work": 35}, {"no": 25, "platform": "Instagram", "type": "リール", "date": "2026-09-02", "title": "中津東高等学校でたくさんの思い出作りませんか？😳 ぜひ沢山フォローしてください🙏", "views": 3634, "likes": 68, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dcx49lmzjXa/", "thumb": "", "category": "学校紹介", "work": 36}, {"no": 24, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "書道という伝統文化の美しさと、専門学科の最先端のものづくり・研究の力。中津東の多様性と強みが爆発した", "views": 1228, "likes": 14, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcvKpeuouFQ/", "thumb": "", "category": "学校紹介", "work": 37}, {"no": 23, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "「大分県高等学校ロボット競技大会」にて、中津東高のロボットたちが大躍進を見せてくれました！日頃の試行", "views": 961, "likes": 15, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcvJA2DoMZW/", "thumb": "", "category": "学校紹介", "work": 38}, {"no": 22, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【W受賞のご報告＆感謝】この夏、私たちの挑戦が大きな形となりました！沖縄の素晴らしい舞台で、中津東ら", "views": 968, "likes": 10, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcvHbUYIFbb/", "thumb": "", "category": "学校紹介", "work": 39}, {"no": 21, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】中津東高校マーケティング部、全国大会へ！日頃の研究とチームの絆が結実し、素晴らしい結果", "views": 1054, "likes": 19, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcvFJQmIokv/", "thumb": "", "category": "学校紹介", "work": 40}, {"no": 20, "platform": "Instagram", "type": "リール", "date": "2026-09-01", "title": "【祝・快挙！】ワープロ競技大会 九州＆全国の舞台で輝く！日頃の努力が実を結び、素晴らしい結果を残すこ", "views": 999, "likes": 17, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcvClmCIzoB/", "thumb": "", "category": "学校紹介", "work": 41}, {"no": 19, "platform": "Instagram", "type": "リール", "date": "2026-08-26", "title": "💻 先生たちが本気で「生成AI」を学ぶ！ 💻 校内で【教員向け生成AI研修】を実施しました✨「学校で", "views": 1219, "likes": 20, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcfeH35IjVw/", "thumb": "", "category": "学校紹介", "work": 42}, {"no": 18, "platform": "Instagram", "type": "リール", "date": "2026-08-25", "title": "こんにちは！ 今日の動画は中津東高校の校内ツアー‼️✨️ ⁡ 第1パソコン室はこの日は空いてませんで", "views": 1240, "likes": 24, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/Dcc3L7WIhOg/", "thumb": "", "category": "学校紹介", "work": 43}, {"no": 17, "platform": "Instagram", "type": "リール", "date": "2026-08-23", "title": "🏆 大分県高校ロボット競技大会 🏆 中津東ロボット部、1位〜3位を独占受賞しました！🥇🥈🥉これまで応", "views": 982, "likes": 10, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcX7tHOoqS0/", "thumb": "", "category": "学校紹介", "work": 44}, {"no": 16, "platform": "Instagram", "type": "リール", "date": "2026-08-21", "title": "中津東高校はなんとトイレも綺麗🤩 綺麗な手洗い場と音姫までついています😌 綺麗なトイレを伝えたいと、", "views": 1418, "likes": 16, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcS824co1YK/", "thumb": "", "category": "学校紹介", "work": 45}, {"no": 15, "platform": "Instagram", "type": "リール", "date": "2026-08-20", "title": "今日は体育館を紹介します‼️ 空調設備も整っており、暑い夏でも快適に集会が行われます😳 中津東高校で", "views": 1530, "likes": 22, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcQLCMuI5TH/", "thumb": "", "category": "学校紹介", "work": 46}, {"no": 12, "platform": "Instagram", "type": "リール", "date": "2026-08-19", "title": "みなさんに中津東高校を知ってもらうために学校紹介動画をマーケティング部が作成しました‼️ 今日から沢", "views": 981, "likes": 21, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/reel/DcM94V_o4aC/", "thumb": "", "category": "学校紹介", "work": 1}, {"no": 53, "platform": "Instagram", "type": "写真", "date": "2026-11-02", "title": "🎾🏆 【10年ぶりの快挙！ソフトテニス部 大分県大会で団体優勝！】 🏆🎾 本校ソフトテニス部が、大分", "views": null, "likes": 38, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DfPGkCkIcKt/", "thumb": "", "category": null, "work": null}, {"no": 14, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "大分県高等学校ロボット競技大会への出場に向けて最終調整中！毎日1分1秒を惜しんでマシンを動かしていま", "views": null, "likes": 5, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcQN3b2GDgS/", "thumb": "", "category": null, "work": null}, {"no": 13, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-20", "title": "最近職員室では、３年生が先生方に面接練習のアポイントを取りに訪れる姿が頻繁に見られます！驚くほど礼儀", "views": null, "likes": 13, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcQMo-KGChs/", "thumb": "", "category": null, "work": null}, {"no": 11, "platform": "Instagram", "type": "写真", "date": "2026-08-19", "title": "久しぶりのクラスメイトと、あちこちで会話が弾んだひと時でした。「課題終わった？」など話しながら、きっ", "views": null, "likes": 8, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcQKn4RoV25/", "thumb": "", "category": null, "work": null}, {"no": 10, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-17", "title": "【卓球部！一球入魂！】今日の練習風景をお届けします 実力アップに向けて、基礎打ちから一人ひとりが課題", "views": null, "likes": 8, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcKnwcQmN3n/", "thumb": "", "category": null, "work": null}, {"no": 9, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "8月4日・5日、東京都で開催された「高校生ボランティア・アワード2026」に、本校「からエネプロジェ", "views": null, "likes": 6, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcFb7cYmLdU/", "thumb": "", "category": null, "work": null}, {"no": 8, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-15", "title": "6月27日（土）、中津東高校の生徒たちが中津市議会を訪れ、これまで研究を重ねてきた「からエネ」につい", "views": null, "likes": 6, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcFZL8MGHah/", "thumb": "", "category": null, "work": null}, {"no": 7, "platform": "Instagram", "type": "写真", "date": "2026-08-15", "title": "7月19日（日）、大分県課題研究発表会。 工業科と商業科が連携して取り組んできた「からエネ」が、**", "views": null, "likes": 8, "comments": 1, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DcFYWP9mBCx/", "thumb": "", "category": null, "work": null}, {"no": 6, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-06", "title": "いよいよ明日から、新チーム最初の公式戦となる「県北久大支部予選」が幕を開けます！新体制となってから、", "views": null, "likes": 6, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DbuiH7eGKV1/", "thumb": "", "category": null, "work": null}, {"no": 5, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-04", "title": "【南九州小編成吹奏楽コンテストに向けて最後の追い込み練習中！】部員一丸となって、中津東らしい最高の音", "views": null, "likes": 8, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/Dbpeg4nmEHF/", "thumb": "", "category": null, "work": null}, {"no": 4, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-03", "title": "【猛暑✕重機✕土木科3年生＝熱血実習中！】 「小型車両系建設機械」の実技講習がスタート！立っているだ", "views": null, "likes": 8, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DbmbWb6mCy3/", "thumb": "", "category": null, "work": null}, {"no": 3, "platform": "Instagram", "type": "カルーセル", "date": "2026-08-02", "title": "【令和8年熊本地震 街頭募金活動】 この度の熊本地震により被災された皆様に心よりお見舞い申し上げます", "views": null, "likes": 7, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DbkF3F2GC0_/", "thumb": "", "category": null, "work": null}, {"no": 2, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-30", "title": "野球部新チーム素敵な行動 本日午後2時前、猛暑のなか練習直後にもかかわらず、野球部の新チームが、校内", "views": null, "likes": 8, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DbckJ-gmG9I/", "thumb": "", "category": null, "work": null}, {"no": 1, "platform": "Instagram", "type": "カルーセル", "date": "2026-07-29", "title": "夏休み中も元気に活動しているソフトテニス部です。コートいっぱいに響く大きな声を出しながら、厳しい練習", "views": null, "likes": 6, "comments": 0, "saves": null, "shares": null, "url": "https://www.instagram.com/p/DbZsa_iGEek/", "thumb": "", "category": null, "work": null}, {"no": 13, "platform": "TikTok", "type": "動画", "date": "2026-11-09", "title": "野球部のキャプテンとマネージャーにインタビュー🎤 ご協力ありがとうございました😊", "views": 16000, "likes": 184, "comments": null, "saves": 21, "shares": 37, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7705912746973334804", "thumb": "", "category": "学校紹介", "work": 4}, {"no": 12, "platform": "TikTok", "type": "動画", "date": "2026-11-05", "title": "「30秒チャレンジ」やってみた！🔥⏱️", "views": 14000, "likes": 172, "comments": null, "saves": 26, "shares": 40, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7704666758153522438", "thumb": "", "category": "挑戦", "work": 3}, {"no": 11, "platform": "TikTok", "type": "動画", "date": "2026-11-02", "title": "中津東高校のことをもっと知って欲しいです🙋‍♀️", "views": 10000, "likes": 89, "comments": 0, "saves": 8, "shares": 13, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7703540438774615317", "thumb": "", "category": "学校紹介", "work": 6}, {"no": 10, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "ぜひ答えてみてね‼️（クイズ）", "views": 8732, "likes": 58, "comments": 1, "saves": 7, "shares": 1, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7701678888912424213", "thumb": "", "category": "挑戦", "work": 5}, {"no": 9, "platform": "TikTok", "type": "動画", "date": "2026-10-28", "title": "中津東高校のいいところ（マーケティング部）", "views": 6588, "likes": 56, "comments": 0, "saves": 2, "shares": 2, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7701678595290320149", "thumb": "", "category": "学校紹介", "work": 47}, {"no": 8, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "アンケートのご協力もありがとうございました😊", "views": 5584, "likes": 44, "comments": null, "saves": 4, "shares": 1, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7698705971245223189", "thumb": "", "category": "学校紹介", "work": 48}, {"no": 7, "platform": "TikTok", "type": "動画", "date": "2026-10-20", "title": "中津東高校のキャラクター作成を頑張ってくれています‼️", "views": 3623, "likes": 13, "comments": null, "saves": 0, "shares": 0, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7698705652079725825", "thumb": "", "category": "挑戦", "work": 49}, {"no": 6, "platform": "TikTok", "type": "動画", "date": "2026-10-18", "title": "中津東高校の部活動の様子です！", "views": 16000, "likes": 169, "comments": null, "saves": 14, "shares": 13, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7697783348655050005", "thumb": "", "category": "学校紹介", "work": 50}, {"no": 5, "platform": "TikTok", "type": "動画", "date": "2026-10-11", "title": "体育祭", "views": 15000, "likes": 226, "comments": null, "saves": 26, "shares": 24, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7695333834618883348", "thumb": "", "category": "学校紹介", "work": 51}, {"no": 4, "platform": "TikTok", "type": "動画", "date": "2026-10-08", "title": "こんにちは‼️ 中津東高校では8月からオリジナルキャラクター作成を行っています👏", "views": 5937, "likes": 48, "comments": null, "saves": 4, "shares": 1, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7694261497081498900", "thumb": "", "category": "挑戦", "work": 2}, {"no": 3, "platform": "TikTok", "type": "動画", "date": "2026-10-07", "title": "クイズチャレンジ", "views": 8388, "likes": 67, "comments": 1, "saves": 8, "shares": 15, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7693887637815332116", "thumb": "", "category": "挑戦", "work": 20}, {"no": 2, "platform": "TikTok", "type": "動画", "date": "2026-10-01", "title": "ダンス", "views": 9713, "likes": 84, "comments": null, "saves": 10, "shares": 10, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7691641473250397461", "thumb": "", "category": "エンタメ", "work": 53}, {"no": 1, "platform": "TikTok", "type": "動画", "date": "2026-08-19", "title": "中津東高校 学校紹介", "views": 9432, "likes": 107, "comments": 6, "saves": 12, "shares": 8, "url": "https://www.tiktok.com/@nakatsu_higashi/video/7675697705791884565", "thumb": "", "category": "学校紹介", "work": 1}];
 var state = { platform: "all", type: "all", q: "", sort: "no", dir: 1 };
-var viewMode = "platform";
+var viewMode = "works";
 var wstate = { sort: "repdate", dir: 1 };
 
 /* ----- 対象外チェック（保存される） ----- */
@@ -2232,11 +2259,14 @@ function saveExcluded(){
   try{ window.localStorage.setItem(EXCLUDE_KEY, JSON.stringify(excludedMap)); }catch(e){}
 }
 function isExcluded(p){ return !!excludedMap[postKey(p)]; }
-function excludeCheckboxHtml(p){
-  var k = postKey(p);
-  var checked = isExcluded(p) ? " checked" : "";
-  return '<input type="checkbox" class="exclude-check" data-exclude-key="' + esc(k) + '"' + checked +
-    ' aria-label="' + esc(p.platform + " No." + p.no + " を対象外にする") + '" />';
+/* 対象外チェックは制作リストでのみ、作品単位で変更する（SNS別には出さない）。
+   その作品のIG・TikTok両投稿に同じ値を書き込む。片方だけ対象外の既存状態は
+   indeterminate（中間状態）で表示し、操作すると両投稿そろえて変更される。 */
+function workExcludeCheckboxHtml(w){
+  var checked = w.excluded ? " checked" : "";
+  var partial = w.partiallyExcluded ? ' data-partial="1"' : "";
+  return '<input type="checkbox" class="exclude-check" data-work-exclude-key="' + esc(w.key) + '"' + checked + partial +
+    ' aria-label="' + esc(w.rep.platform + " No." + w.rep.no + " の作品を対象外にする") + '" />';
 }
 
 /* ----- カテゴリ変更（保存される） ----- */
@@ -2263,17 +2293,13 @@ function categoryOf(p){
   var k = postKey(p);
   return (k in categoryOverrides) ? categoryOverrides[k] : p.category;
 }
-function categorySelectHtml(p){
-  if(!categoryOf(p)) return "—";
-  var cur = categoryOf(p);
-  var opts = "";
-  CATEGORY_NAMES.forEach(function(name){
-    opts += '<option value="' + name + '"' + (name === cur ? " selected" : "") + ">" + name + "</option>";
-  });
-  return '<select class="cat-select" data-cat-key="' + esc(postKey(p)) + '"' +
-    ' aria-label="' + esc(p.platform + " No." + p.no + " のカテゴリ") + '">' + opts + "</select>";
+/* SNS別ではカテゴリは表示のみ（変更は制作リストから作品単位で）。 */
+function categoryDisplayHtml(p){
+  var cat = categoryOf(p);
+  if(!cat) return '<span class="cat-na">—</span>';
+  return '<span class="cat-cell"><span class="sw" style="background:' + catColor(cat) + '"></span>' + esc(cat) + "</span>";
 }
-/* 作品単位のカテゴリ：表示値は代表投稿のカテゴリ（代表に無ければ同じ作品の他投稿）。
+/* 制作リストの作品単位カテゴリ：表示値は代表投稿のカテゴリ（代表に無ければ同じ作品の他投稿）。
    変更時は同じ保存先（categoryOverrides）へ、その作品の全投稿分を書き込む（change ハンドラ参照）。
    work 未設定の単独作品でも同じプルダウンを出す。カテゴリ未設定の作品は「未設定」から選べる。 */
 function workCategoryOf(w){
@@ -2351,6 +2377,7 @@ function getFiltered(){
 }
 
 function render(){
+  updateChangeCount();
   if(viewMode === "works"){ renderWorks(); return; }
   renderPosts();
 }
@@ -2373,13 +2400,12 @@ function renderPosts(){
       '<td class="thumb-cell">' + thumbHtml(p) + "</td>" +
       '<td class="date">' + fmtDate(p.date) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
-      (categoryOf(p) ? "<td>" + categorySelectHtml(p) + "</td>" : '<td class="cat-na">—</td>') +
+      "<td>" + categoryDisplayHtml(p) + "</td>" +
       '<td class="num">' + numCell(p.views) + "</td>" +
       '<td class="num">' + numCell(p.likes) + "</td>" +
       '<td class="num">' + numCell(p.comments) + "</td>" +
       '<td class="num">' + numCell(p.saves) + "</td>" +
       '<td class="num">' + numCell(p.shares) + "</td>" +
-      '<td class="exclude-cell">' + excludeCheckboxHtml(p) + "</td>" +
       '<td><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></td>" +
       "</tr>";
     cardHtml += '<article class="card' + (excl ? " excluded" : "") + '">' +
@@ -2395,9 +2421,7 @@ function renderPosts(){
         '<div class="metric"><div class="v">' + numCell(p.saves) + '</div><div class="k">保存数</div></div>' +
         '<div class="metric"><div class="v">' + numCell(p.shares) + '</div><div class="k">シェア数</div></div>' +
       "</div>" +
-      '<div class="cat-row"><span class="cat-row-label">カテゴリ</span>' +
-        (categoryOf(p) ? categorySelectHtml(p) : '<span class="cat-na">—</span>') + "</div>" +
-      '<div class="exclude-row"><label class="exclude-label">' + excludeCheckboxHtml(p) + '対象外</label><span class="excluded-tag">対象外</span></div>' +
+      '<div class="cat-row"><span class="cat-row-label">カテゴリ</span>' + categoryDisplayHtml(p) + "</div>" +
       '<div class="foot"><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>" +
       "</article>";
   });
@@ -2437,30 +2461,28 @@ document.addEventListener("change", function(e){
   if(target.classList.contains("cat-select")){
     if(CATEGORY_NAMES.indexOf(target.value) === -1) return;
     var wk = target.getAttribute("data-work-cat-key");
-    if(wk){
-      /* 作品別での変更：同じ作品に属する全投稿（IG/TikTok 両方、「対象外」中の投稿も含む）へ
-         同じ保存先に書き込む。単独作品はその投稿だけが対象になる。 */
-      var targets = POSTS.filter(function(p){
-        return isReelVideo(p) && workKeyOf(p) === wk;
-      });
-      if(!targets.length) return;
-      targets.forEach(function(p){ categoryOverrides[postKey(p)] = target.value; });
-      saveCategoryOverrides();
-      render();
-      return;
-    }
-    var ck = target.getAttribute("data-cat-key");
-    if(!ck) return;
-    categoryOverrides[ck] = target.value;
+    if(!wk) return;
+    /* 制作リストでの変更：同じ作品に属する全投稿（IG/TikTok 両方、「対象外」中の投稿も含む）へ
+       同じ保存先に書き込む。単独作品はその投稿だけが対象になる。 */
+    var targets = POSTS.filter(function(p){
+      return isReelVideo(p) && workKeyOf(p) === wk;
+    });
+    if(!targets.length) return;
+    targets.forEach(function(p){ categoryOverrides[postKey(p)] = target.value; });
     saveCategoryOverrides();
+    clearCopyStatus();
     render();
     return;
   }
   if(!target.classList.contains("exclude-check")) return;
-  var k = target.getAttribute("data-exclude-key");
-  if(!k) return;
-  excludedMap[k] = !!target.checked;
+  var ek = target.getAttribute("data-work-exclude-key");
+  if(!ek) return;
+  /* 対象外も作品単位：その作品のIG・TikTok両投稿に同じ値を書き込む。 */
+  POSTS.forEach(function(p){
+    if(isReelVideo(p) && workKeyOf(p) === ek) excludedMap[postKey(p)] = !!target.checked;
+  });
   saveExcluded();
+  clearCopyStatus();
   render();
 });
 document.querySelectorAll("th.sortable").forEach(function(th){
@@ -2472,20 +2494,21 @@ document.querySelectorAll("th.sortable").forEach(function(th){
   });
 });
 
-/* ----- 作品別表示 ----- */
+/* ----- 制作リスト表示 ----- */
 function isReelVideo(p){
   return (p.platform === "Instagram" && p.type === "リール") ||
          (p.platform === "TikTok" && p.type === "動画");
 }
 /*
   作品は投稿データ（POSTS）から毎回自動生成する。手作業で作品リストは持たない。
-  - work 設定済み：同じ work の投稿は、両プラットフォームに出ていても1作品。
+  - work 設定済み：同じ work の投稿は、両方のSNSに出ていても1作品。
   - work 未設定（null / undefined / ""）：その投稿だけの単独作品として自動で1作品に数える。
-    → 新規投稿を POSTS に追加するだけで、work を付け忘れても作品別表示と制作数に必ず入る。
-  - リール・動画以外（カルーセル・写真など）と「対象外」チェック済みの投稿は、
-    work 未設定でも作品にしない。
+    → 新規投稿を POSTS に追加するだけで、work を付け忘れても制作リストと制作数に必ず入る。
+  - リール・動画以外（カルーセル・写真など）は作品にしない。「対象外」チェック済みの投稿は
+    制作数・集計からは除くが、制作リスト（includeExcluded=true）には対象外として表示し、
+    そこでチェックを外して戻せるようにする。
   代表は早い方の投稿（同日なら Instagram）。作品の月は代表日（最も早い投稿日）で判定する。
-  作品別表示（renderWorks）と制作数（renderDashboard）は、どちらもこの buildWorks() を使う。
+  制作リスト（renderWorks）と制作数（renderDashboard）は、どちらもこの buildWorks() を使う。
 */
 function workKeyOf(p){
   if(p.work !== null && p.work !== undefined && p.work !== "") return "work:" + p.work;
@@ -2502,15 +2525,17 @@ function compareWorkTie(a, b){
   if(aw === null && bw !== null) return 1;
   return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0);
 }
-function buildWorks(){
+function buildWorks(includeExcluded){
   var map = {};
   POSTS.forEach(function(p){
-    if(!isReelVideo(p) || isExcluded(p)) return;
+    if(!isReelVideo(p)) return;
+    if(!includeExcluded && isExcluded(p)) return;
     var key = workKeyOf(p);
     var w = map[key];
     if(!w){
-      w = map[key] = { key: key, work: (p.work === undefined ? null : p.work), ig: null, tt: null, rep: null, repDate: null, totalViews: 0, totalLikes: 0 };
+      w = map[key] = { key: key, work: (p.work === undefined ? null : p.work), ig: null, tt: null, rep: null, repDate: null, totalViews: 0, totalLikes: 0, posts: [] };
     }
+    w.posts.push(p);
     if(p.platform === "Instagram") w.ig = p; else w.tt = p;
     if(!w.rep || p.date < w.repDate ||
        (p.date === w.repDate && p.platform === "Instagram" && w.rep.platform !== "Instagram")){
@@ -2519,10 +2544,16 @@ function buildWorks(){
     w.totalViews += p.views || 0;
     w.totalLikes += p.likes || 0;
   });
-  return Object.keys(map).map(function(k){ return map[k]; });
+  return Object.keys(map).map(function(k){
+    var w = map[k];
+    var exCount = w.posts.filter(function(p){ return isExcluded(p); }).length;
+    w.excluded = exCount > 0 && exCount === w.posts.length;
+    w.partiallyExcluded = exCount > 0 && exCount < w.posts.length;
+    return w;
+  });
 }
 function getFilteredWorks(){
-  var works = buildWorks();
+  var works = buildWorks(true);
   if(state.q){
     var q = state.q.toLowerCase();
     works = works.filter(function(w){
@@ -2563,22 +2594,25 @@ function workPfRowHtml(name, cls, p){
 function renderWorks(){
   document.getElementById("tableCard").style.display = "none";
   document.getElementById("cards").style.display = "none";
-  var total = buildWorks().length;
+  var allWorks = buildWorks(true);
+  var total = allWorks.length;
+  var excludedTotal = allWorks.filter(function(w){ return w.excluded; }).length;
   var works = getFilteredWorks();
   var rows = "", cardHtml = "";
   works.forEach(function(w){
     var t = cleanTitle(w.rep.title);
     var titleHtml = t ? esc(t) : "（タイトルなし）";
     var titleCls = t ? "t" : "t none";
-    rows += "<tr>" +
+    rows += '<tr' + (w.excluded ? ' class="excluded"' : "") + ">" +
       '<td class="thumb-cell">' + thumbHtml(w.rep) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + "</span></td>" +
       "<td>" + workCategorySelectHtml(w) + "</td>" +
       '<td class="rep-date">' + fmtDate(w.repDate) + "</td>" +
       '<td class="pf-cell">' + pfCellHtml(w.ig) + "</td>" +
       '<td class="pf-cell">' + pfCellHtml(w.tt) + "</td>" +
+      '<td class="exclude-cell">' + workExcludeCheckboxHtml(w) + "</td>" +
       "</tr>";
-    cardHtml += '<article class="card">' +
+    cardHtml += '<article class="card' + (w.excluded ? " excluded" : "") + '">' +
       '<div class="card-head">' + thumbHtml(w.rep) +
       '<div class="main">' +
       '<div class="badges"><span class="date">' + fmtDate(w.repDate) + "</span></div>" +
@@ -2587,6 +2621,7 @@ function renderWorks(){
       '<div class="cat-row"><span class="cat-row-label">カテゴリ</span>' + workCategorySelectHtml(w) + "</div>" +
       workPfRowHtml("Instagram", "ig", w.ig) +
       workPfRowHtml("TikTok", "tt", w.tt) +
+      '<div class="exclude-row"><label class="exclude-label">' + workExcludeCheckboxHtml(w) + '対象外</label><span class="excluded-tag">対象外</span></div>' +
       "</article>";
   });
   document.getElementById("worksTbody").innerHTML = rows;
@@ -2594,8 +2629,10 @@ function renderWorks(){
   document.getElementById("worksTableCard").hidden = works.length === 0;
   document.getElementById("worksCards").hidden = false;
   document.getElementById("empty").hidden = works.length > 0;
+  document.querySelectorAll('.exclude-check[data-partial="1"]').forEach(function(el){ el.indeterminate = true; });
   document.getElementById("resultLine").innerHTML =
-    "全 <b>" + total + "</b> 作品中 <b>" + works.length + "</b> 作品を表示";
+    "全 <b>" + total + "</b> 作品中 <b>" + works.length + "</b> 作品を表示" +
+    (excludedTotal ? "（うち対象外 <b>" + excludedTotal + "</b> 作品）" : "");
   document.getElementById("dirBtn").textContent = wstate.dir === -1 ? "降順 ↓" : "昇順 ↑";
 }
 function setViewMode(mode){
@@ -2604,6 +2641,7 @@ function setViewMode(mode){
     b.setAttribute("aria-selected", b.getAttribute("data-vmode") === mode ? "true" : "false");
   });
   var works = mode === "works";
+  document.getElementById("saveNote").hidden = !works;
   document.getElementById("platformTabs").style.display = works ? "none" : "";
   var typeSel = document.getElementById("typeSel");
   typeSel.style.display = works ? "none" : "";
@@ -2630,6 +2668,103 @@ function setViewMode(mode){
 }
 document.querySelectorAll(".vt-btn").forEach(function(btn){
   btn.addEventListener("click", function(){ setViewMode(btn.getAttribute("data-vmode")); });
+});
+
+/* ----- 変更内容のコピー（正本データ反映用） ----- */
+/* このブラウザに保存された上書きのうち、正本データ（POSTS）の初期値と
+   異なるものだけを「変更」として集める。 */
+function collectChanges(){
+  var defs = defaultExcluded();
+  var category = [], excluded = [];
+  POSTS.forEach(function(p){
+    var k = postKey(p);
+    var title = cleanTitle(p.title);
+    if(k in categoryOverrides && categoryOverrides[k] !== p.category){
+      category.push({ platform: p.platform, no: p.no, title: title, from: p.category || null, to: categoryOverrides[k], work: (p.work === undefined ? null : p.work) });
+    }
+    if(!!excludedMap[k] !== !!defs[k]){
+      excluded.push({ platform: p.platform, no: p.no, title: title, excluded: !!excludedMap[k], work: (p.work === undefined ? null : p.work) });
+    }
+  });
+  var byPost = function(a, b){
+    if(a.platform !== b.platform) return a.platform < b.platform ? -1 : 1;
+    return a.no - b.no;
+  };
+  category.sort(byPost);
+  excluded.sort(byPost);
+  return { category: category, excluded: excluded };
+}
+function titleHead(t){
+  var s = t || "（タイトルなし）";
+  return s.length > 40 ? s.slice(0, 40) + "…" : s;
+}
+function changesText(ch){
+  var lines = [];
+  lines.push("【中津東SNS カテゴリ・対象外の変更内容】");
+  lines.push("このブラウザで変更した内容です。正本データへの反映をお願いします。");
+  lines.push("");
+  lines.push("■カテゴリ変更（" + ch.category.length + "件）");
+  if(!ch.category.length) lines.push("- なし");
+  ch.category.forEach(function(c){
+    lines.push("- " + c.platform + " No." + c.no + "「" + titleHead(c.title) + "」: " +
+      (c.from || "未設定") + " → " + c.to + (c.work !== null ? "（work: " + c.work + "）" : ""));
+  });
+  lines.push("");
+  lines.push("■対象外変更（" + ch.excluded.length + "件）");
+  if(!ch.excluded.length) lines.push("- なし");
+  ch.excluded.forEach(function(c){
+    lines.push("- " + c.platform + " No." + c.no + "「" + titleHead(c.title) + "」: " +
+      (c.excluded ? "対象外にする" : "対象外を解除する（集計に含める）") +
+      (c.work !== null ? "（work: " + c.work + "）" : ""));
+  });
+  lines.push("");
+  lines.push("■JSON");
+  lines.push(JSON.stringify({ categoryOverrides: ch.category, excludedOverrides: ch.excluded }, null, 2));
+  return lines.join("\n");
+}
+function updateChangeCount(){
+  var ch = collectChanges();
+  var n = ch.category.length + ch.excluded.length;
+  var el = document.getElementById("changeCount");
+  if(el) el.textContent = n ? "現在の変更：" + n + "件（カテゴリ " + ch.category.length + "件・対象外 " + ch.excluded.length + "件）" : "現在の変更：0件";
+  return ch;
+}
+function clearCopyStatus(){
+  var el = document.getElementById("copyStatus");
+  if(el) el.textContent = "";
+}
+function copyTextFallback(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+document.getElementById("copyChangesBtn").addEventListener("click", function(){
+  var ch = updateChangeCount();
+  var n = ch.category.length + ch.excluded.length;
+  var status = document.getElementById("copyStatus");
+  if(!n){
+    status.textContent = "変更はまだありません。カテゴリや対象外を変更してから押してください。";
+    return;
+  }
+  var text = changesText(ch);
+  var done = function(ok){
+    status.textContent = ok
+      ? "コピーしました（" + n + "件）。はちに送ってください。"
+      : "コピーできませんでした。もう一度押してみてください。";
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(copyTextFallback(text)); });
+  } else {
+    done(copyTextFallback(text));
+  }
 });
 
 /* ----- ダッシュボード ----- */
@@ -2739,15 +2874,15 @@ function dashPanelHtml(name, dotCls, st, prev){
     topPostHtml(st) + "</div>";
 }
 /* ----- 制作数（作品単位） ----- */
-/* 制作数は buildWorks()（作品別表示と同じ自動生成）から数える。月は代表日で判定する。 */
+/* 制作数は buildWorks()（制作リストと同じ自動生成）から数える。月は代表日で判定する。 */
 function worksPanelHtml(count, prev, bothCount){
   var both = bothCount || 0;
   return '<div class="chart-panel works-panel"><h3>制作数</h3>' +
     '<div class="works-count"><span class="wc-num">' + count.toLocaleString("ja-JP") + "<small>作品</small></span>" +
     deltaHtml(count, prev, "作品", 0) + "</div>" +
-    '<p class="wc-note">内訳：両プラットフォームに出ている作品 ' + both.toLocaleString("ja-JP") +
+    '<p class="wc-note">内訳：両方のSNSに出ている作品 ' + both.toLocaleString("ja-JP") +
     "作品＋片方のみの作品 " + (count - both).toLocaleString("ja-JP") +
-    "作品。同じ動画は両プラットフォームに出ていても1作品、片方だけでも1作品として数えています。作品の月は、早い方の投稿日（代表日）で判定します。月次表示の作品リストも同じ作品単位です。</p></div>";
+    "作品。同じ動画は両方のSNSに出ていても1作品、片方だけでも1作品として数えています。作品の月は、早い方の投稿日（代表日）で判定します。月次表示の制作リストも同じ作品単位です。</p></div>";
 }
 function monthlyChartHtml(all){
   var months = {};
@@ -3274,9 +3409,9 @@ function top3Html(list){
     "</div>";
 }
 
-/* ----- 月次作品リスト（月次表示のみ） ----- */
+/* ----- 月次制作リスト（月次表示のみ） ----- */
 /* 制作数と同じ作品単位（buildWorks の代表日がその月の作品）で表示する。
-   両プラットフォームに出ている作品は1行／1カードにまとめ、
+   両方のSNSに出ている作品は1行／1カードにまとめ、
    Instagram・TikTokそれぞれの投稿日と数値を並べる。 */
 function catColor(name){
   for(var i = 0; i < CATEGORIES.length; i++){
@@ -3313,11 +3448,11 @@ function monthlyWorksListHtml(works, key){
     return compareWorkTie(a, b);
   });
   var bothCount = sorted.filter(function(w){ return w.ig && w.tt; }).length;
-  var head = '<div class="dash-list"><h3>' + monthLabel(key) + "の作品リスト（" + sorted.length + "作品）</h3>" +
+  var head = '<div class="dash-list"><h3>' + monthLabel(key) + "の制作リスト（" + sorted.length + "作品）</h3>" +
     '<p class="dash-list-note">制作数と同じ作品単位です。' +
     (bothCount
       ? "うち" + bothCount + "作品はInstagramとTikTokの両方に出ているため、投稿2本を1件にまとめ、両方の数値を表示しています。"
-      : "両プラットフォームに出ている作品はありません。") +
+      : "両方のSNSに出ている作品はありません。") +
     "</p>";
   if(!sorted.length){
     return head + '<div class="dash-empty">この月に制作した作品はありません。</div></div>';
@@ -3469,8 +3604,8 @@ var ROSOKU_CAROUSEL_META = {
   13:{url:"https://www.instagram.com/p/DgXPpx_DpwA/", views:null, likes:null, comments:null, turl:"https://www.threads.com/@rosoku_jinro/post/DgXQRGuDrN2"}
 };
 var ROSOKU_POSTS = [
-  {date:"2026-11-15", type:"カルーセル", title:"1投稿目（ゲーム紹介）", role:null, status:"published", url:null, turl:null, views:null, likes:0, comments:0, note:null, thumb:"data:image/webp;base64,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"},
-  {date:"2026-11-16", type:"リール", title:"1投稿目（ゲーム紹介）", role:null, status:"published", url:"https://www.instagram.com/reel/DfzRPBbjuO0/", turl:null, views:92, likes:1, comments:0, note:null, thumb:"data:image/webp;base64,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"}
+  {date:"2026-11-15", type:"カルーセル", title:"1投稿目（ゲーム紹介）", role:null, status:"published", url:null, turl:null, views:null, likes:0, comments:0, note:null, thumb:""},
+  {date:"2026-11-16", type:"リール", title:"1投稿目（ゲーム紹介）", role:null, status:"published", url:"https://www.instagram.com/reel/DfzRPBbjuO0/", turl:null, views:92, likes:1, comments:0, note:null, thumb:""}
 ];
 ROSOKU_ROLES.forEach(function(role, idx){
   var i = idx + 1;
@@ -3489,7 +3624,7 @@ ROSOKU_ROLES.forEach(function(role, idx){
     thumb:"assets/rosoku/role" + pad2(i) + ".webp"
   });
 });
-ROSOKU_POSTS.push({date:"2026-11-18", type:"リール", title:"役職紹介 01 村人", role:1, status:"published", url:"https://www.instagram.com/reel/Df4W_uMDvK3/", turl:null, views:29, likes:0, comments:0, note:null, thumb:"data:image/webp;base64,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"});
+ROSOKU_POSTS.push({date:"2026-11-18", type:"リール", title:"役職紹介 01 村人", role:1, status:"published", url:"https://www.instagram.com/reel/Df4W_uMDvK3/", turl:null, views:29, likes:0, comments:0, note:null, thumb:""});
 ROSOKU_ROLES.forEach(function(role, idx){
   var i = idx + 1;
   if(i < 2) return;
@@ -3783,7 +3918,7 @@ function activateView(v, keepScroll){
   if(v === "rdash") renderRosokuDash();
   if(v === "lessons") showLessonList();
   if(v !== "lessons" && /^#lesson-/.test(window.location.hash || "")){
-    try{ history.replaceState(null, "", window.location.href.replace(/#.*$/, "")); }catch(e){}
+    try{ history.replaceState(null, "", window.location.pathname + window.location.search); }catch(e){}
   }
   if(!keepScroll) window.scrollTo(0, 0);
 }
@@ -4351,7 +4486,7 @@ document.getElementById("lvDl").addEventListener("click", function(){
   setTimeout(function(){ st.textContent = ""; }, 6000);
 });
 
-render();
+setViewMode("works");
 </script>
 </body>
 </html>
