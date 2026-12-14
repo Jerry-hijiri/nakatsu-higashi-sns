@@ -2263,7 +2263,7 @@ function categoryOf(p){
   return (k in categoryOverrides) ? categoryOverrides[k] : p.category;
 }
 function categorySelectHtml(p){
-  if(!p.category) return "—";
+  if(!categoryOf(p)) return "—";
   var cur = categoryOf(p);
   var opts = "";
   CATEGORY_NAMES.forEach(function(name){
@@ -2271,6 +2271,27 @@ function categorySelectHtml(p){
   });
   return '<select class="cat-select" data-cat-key="' + esc(postKey(p)) + '"' +
     ' aria-label="' + esc(p.platform + " No." + p.no + " のカテゴリ") + '">' + opts + "</select>";
+}
+/* 作品単位のカテゴリ：表示値は代表投稿のカテゴリ（代表に無ければ同じ作品の他投稿）。
+   変更時は同じ保存先（categoryOverrides）へ、その作品の全投稿分を書き込む（change ハンドラ参照）。
+   work 未設定の単独作品でも同じプルダウンを出す。カテゴリ未設定の作品は「未設定」から選べる。 */
+function workCategoryOf(w){
+  var cat = categoryOf(w.rep);
+  if(cat) return cat;
+  var posts = [w.ig, w.tt];
+  for(var i = 0; i < posts.length; i++){
+    if(posts[i] && categoryOf(posts[i])) return categoryOf(posts[i]);
+  }
+  return null;
+}
+function workCategorySelectHtml(w){
+  var cur = workCategoryOf(w);
+  var opts = cur ? "" : '<option value="" selected>未設定</option>';
+  CATEGORY_NAMES.forEach(function(name){
+    opts += '<option value="' + name + '"' + (name === cur ? " selected" : "") + ">" + name + "</option>";
+  });
+  return '<select class="cat-select" data-work-cat-key="' + esc(w.key) + '"' +
+    ' aria-label="' + esc(w.rep.platform + " No." + w.rep.no + " の作品のカテゴリ") + '">' + opts + "</select>";
 }
 
 function fmt(n){ return n === null || n === undefined ? null : n.toLocaleString("ja-JP"); }
@@ -2351,7 +2372,7 @@ function renderPosts(){
       '<td class="thumb-cell">' + thumbHtml(p) + "</td>" +
       '<td class="date">' + fmtDate(p.date) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + '</span><span class="badges">' + badges(p) + "</span></td>" +
-      (p.category ? "<td>" + categorySelectHtml(p) + "</td>" : '<td class="cat-na">—</td>') +
+      (categoryOf(p) ? "<td>" + categorySelectHtml(p) + "</td>" : '<td class="cat-na">—</td>') +
       '<td class="num">' + numCell(p.views) + "</td>" +
       '<td class="num">' + numCell(p.likes) + "</td>" +
       '<td class="num">' + numCell(p.comments) + "</td>" +
@@ -2374,7 +2395,7 @@ function renderPosts(){
         '<div class="metric"><div class="v">' + numCell(p.shares) + '</div><div class="k">シェア数</div></div>' +
       "</div>" +
       '<div class="cat-row"><span class="cat-row-label">カテゴリ</span>' +
-        (p.category ? categorySelectHtml(p) : '<span class="cat-na">—</span>') + "</div>" +
+        (categoryOf(p) ? categorySelectHtml(p) : '<span class="cat-na">—</span>') + "</div>" +
       '<div class="exclude-row"><label class="exclude-label">' + excludeCheckboxHtml(p) + '対象外</label><span class="excluded-tag">対象外</span></div>' +
       '<div class="foot"><a class="open-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">投稿を見る ' + extIcon + "</a></div>" +
       "</article>";
@@ -2413,8 +2434,22 @@ document.addEventListener("change", function(e){
   var target = e.target;
   if(!target || !target.classList) return;
   if(target.classList.contains("cat-select")){
+    if(CATEGORY_NAMES.indexOf(target.value) === -1) return;
+    var wk = target.getAttribute("data-work-cat-key");
+    if(wk){
+      /* 作品別での変更：同じ作品に属する全投稿（IG/TikTok 両方、「対象外」中の投稿も含む）へ
+         同じ保存先に書き込む。単独作品はその投稿だけが対象になる。 */
+      var targets = POSTS.filter(function(p){
+        return isReelVideo(p) && workKeyOf(p) === wk;
+      });
+      if(!targets.length) return;
+      targets.forEach(function(p){ categoryOverrides[postKey(p)] = target.value; });
+      saveCategoryOverrides();
+      render();
+      return;
+    }
     var ck = target.getAttribute("data-cat-key");
-    if(!ck || CATEGORY_NAMES.indexOf(target.value) === -1) return;
+    if(!ck) return;
     categoryOverrides[ck] = target.value;
     saveCategoryOverrides();
     render();
@@ -2441,15 +2476,39 @@ function isReelVideo(p){
   return (p.platform === "Instagram" && p.type === "リール") ||
          (p.platform === "TikTok" && p.type === "動画");
 }
-/* 対象外を除いたリール・動画を work（作品ID）でまとめる。代表は早い方の投稿（同日なら Instagram）。 */
+/*
+  作品は投稿データ（POSTS）から毎回自動生成する。手作業で作品リストは持たない。
+  - work 設定済み：同じ work の投稿は、両プラットフォームに出ていても1作品。
+  - work 未設定（null / undefined / ""）：その投稿だけの単独作品として自動で1作品に数える。
+    → 新規投稿を POSTS に追加するだけで、work を付け忘れても作品別表示と制作数に必ず入る。
+  - リール・動画以外（カルーセル・写真など）と「対象外」チェック済みの投稿は、
+    work 未設定でも作品にしない。
+  代表は早い方の投稿（同日なら Instagram）。作品の月は代表日（最も早い投稿日）で判定する。
+  作品別表示（renderWorks）と制作数（renderDashboard）は、どちらもこの buildWorks() を使う。
+*/
+function workKeyOf(p){
+  if(p.work !== null && p.work !== undefined && p.work !== "") return "work:" + p.work;
+  return "solo:" + postKey(p);
+}
+/* 並び替えの同値時の順序：work 設定済みは work 番号順、単独作品はその後ろで投稿キー順。 */
+function compareWorkTie(a, b){
+  var aw = (a.work === null || a.work === undefined || a.work === "") ? null : Number(a.work);
+  var bw = (b.work === null || b.work === undefined || b.work === "") ? null : Number(b.work);
+  if(aw !== null && isNaN(aw)) aw = null;
+  if(bw !== null && isNaN(bw)) bw = null;
+  if(aw !== null && bw !== null && aw !== bw) return aw - bw;
+  if(aw !== null && bw === null) return -1;
+  if(aw === null && bw !== null) return 1;
+  return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0);
+}
 function buildWorks(){
   var map = {};
   POSTS.forEach(function(p){
     if(!isReelVideo(p) || isExcluded(p)) return;
-    if(p.work === null || p.work === undefined) return;
-    var w = map[p.work];
+    var key = workKeyOf(p);
+    var w = map[key];
     if(!w){
-      w = map[p.work] = { work: p.work, ig: null, tt: null, rep: null, repDate: null, totalViews: 0, totalLikes: 0 };
+      w = map[key] = { key: key, work: (p.work === undefined ? null : p.work), ig: null, tt: null, rep: null, repDate: null, totalViews: 0, totalLikes: 0 };
     }
     if(p.platform === "Instagram") w.ig = p; else w.tt = p;
     if(!w.rep || p.date < w.repDate ||
@@ -2477,7 +2536,7 @@ function getFilteredWorks(){
     var bv = key === "repdate" ? b.repDate : (key === "views" ? b.totalViews : b.totalLikes);
     if(av < bv) return -1 * dir;
     if(av > bv) return 1 * dir;
-    return a.work - b.work;
+    return compareWorkTie(a, b);
   });
   return works;
 }
@@ -2510,12 +2569,10 @@ function renderWorks(){
     var t = cleanTitle(w.rep.title);
     var titleHtml = t ? esc(t) : "（タイトルなし）";
     var titleCls = t ? "t" : "t none";
-    var cat = categoryOf(w.rep);
-    var catBadge = cat ? '<span class="badge type">' + esc(cat) + "</span>" : "";
     rows += "<tr>" +
       '<td class="thumb-cell">' + thumbHtml(w.rep) + "</td>" +
       '<td class="title-cell"><span class="' + titleCls + '">' + titleHtml + "</span></td>" +
-      "<td>" + catCellHtml(w.rep) + "</td>" +
+      "<td>" + workCategorySelectHtml(w) + "</td>" +
       '<td class="rep-date">' + fmtDate(w.repDate) + "</td>" +
       '<td class="pf-cell">' + pfCellHtml(w.ig) + "</td>" +
       '<td class="pf-cell">' + pfCellHtml(w.tt) + "</td>" +
@@ -2523,9 +2580,10 @@ function renderWorks(){
     cardHtml += '<article class="card">' +
       '<div class="card-head">' + thumbHtml(w.rep) +
       '<div class="main">' +
-      '<div class="badges">' + catBadge + '<span class="date">' + fmtDate(w.repDate) + "</span></div>" +
+      '<div class="badges"><span class="date">' + fmtDate(w.repDate) + "</span></div>" +
       '<h2 class="' + (t ? "" : "none") + '">' + titleHtml + "</h2>" +
       "</div></div>" +
+      '<div class="cat-row"><span class="cat-row-label">カテゴリ</span>' + workCategorySelectHtml(w) + "</div>" +
       workPfRowHtml("Instagram", "ig", w.ig) +
       workPfRowHtml("TikTok", "tt", w.tt) +
       "</article>";
@@ -2577,9 +2635,7 @@ document.querySelectorAll(".vt-btn").forEach(function(btn){
 var dashPeriod = "all";
 function eligiblePosts(){
   return POSTS.filter(function(p){
-    var reel = (p.platform === "Instagram" && p.type === "リール") ||
-               (p.platform === "TikTok" && p.type === "動画");
-    return reel && !isExcluded(p);
+    return isReelVideo(p) && !isExcluded(p);
   });
 }
 function monthKeyOf(d){ return d ? d.slice(0, 7) : ""; }
@@ -2682,15 +2738,7 @@ function dashPanelHtml(name, dotCls, st, prev){
     topPostHtml(st) + "</div>";
 }
 /* ----- 制作数（作品単位） ----- */
-/* 作品の代表日＝その作品の早い方の投稿日。月は代表日で判定する。 */
-function workRepDates(list){
-  var map = {};
-  list.forEach(function(p){
-    if(p.work === null || p.work === undefined) return;
-    if(!map[p.work] || p.date < map[p.work]) map[p.work] = p.date;
-  });
-  return map;
-}
+/* 制作数は buildWorks()（作品別表示と同じ自動生成）から数える。月は代表日で判定する。 */
 function worksPanelHtml(count, prev){
   return '<div class="chart-panel works-panel"><h3>制作数</h3>' +
     '<div class="works-count"><span class="wc-num">' + count.toLocaleString("ja-JP") + "<small>作品</small></span>" +
@@ -3338,16 +3386,14 @@ function renderDashboard(){
     return;
   }
   var prevIg, prevTt;
-  var repDates = workRepDates(all);
+  var allWorks = buildWorks();
   var worksCount, worksPrev;
   if(dashPeriod === "all"){
-    worksCount = Object.keys(repDates).length;
+    worksCount = allWorks.length;
     worksPrev = undefined;
   } else {
     var countWorksIn = function(k){
-      var n = 0;
-      Object.keys(repDates).forEach(function(w){ if(monthKeyOf(repDates[w]) === k) n++; });
-      return n;
+      return allWorks.filter(function(w){ return monthKeyOf(w.repDate) === k; }).length;
     };
     worksCount = countWorksIn(dashPeriod);
     var pk = prevMonthKey(dashPeriod);
